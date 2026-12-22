@@ -11,16 +11,14 @@ jobs:
           python3 - <<'PY'
           import re
           s=open('index.html').read()
-          s=s.replace("this page has no form, no tracking cookies and no analytics — I don't collect data from visitors",'this page has no form and no tracking cookies; visits are counted anonymously with GoatCounter')
-          s=re.sub(r'esta página não tem formulário[^<]*?visitantes\.','esta página não tem formulário nem cookies de rastreamento; as visitas são contadas de forma anônima com o GoatCounter.',s)
-          assert 'no analytics' not in s
-          assert 'GoatCounter' in s
+          s=re.sub(r'não tem formulário, cookies de rastreamento nem analytics[^<]*','não tem formulário nem cookies de rastreamento; as visitas são contadas de forma anônima com o GoatCounter.',s)
+          assert 'nem analytics' not in s
           open('index.html','w').write(s)
-          print('privacidade ok')
+          print('ok')
           PY
       - run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add index.html
-          git commit -m 'Atualiza nota de privacidade GoatCounter'
+          git commit -m 'Atualiza nota privacidade PT'
           git push
