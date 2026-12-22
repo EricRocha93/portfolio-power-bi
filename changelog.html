@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de mudanças — Eric Rocha</title>
+<meta name="description" content="Registro de mudanças do portfólio de Eric Rocha.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1f3a">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1f3a;color:#eef2f7;margin:0;padding:2rem 1rem;line-height:1.6}
+main{max-width:760px;margin:0 auto}h1{color:#f5b301;margin-bottom:.25rem}h2{margin-top:2rem}
+a{color:#f5b301}li{margin:.4rem 0}.muted{opacity:.8}.lang{margin:1rem 0}
+</style>
+</head>
+<body>
+<main>
+<p><a id="back" href="index.html">← Voltar ao portfólio</a></p>
+<h1 id="title">Registro de mudanças</h1>
+<p class="muted" id="sub">Mudanças publicadas neste portfólio, da mais recente para a mais antiga.</p>
+<p class="lang"><a href="changelog.html">PT</a> · <a href="changelog.html?lang=en">EN</a></p>
+<h2>22/12/2026</h2>
+<ul id="items">
+<li>Versão em inglês completa da página principal (menu, cases, Como eu trabalho, docência, glossário, Sobre e contato), com alternador PT/EN nos dois sentidos e currículo em inglês no modo EN.</li>
+<li>Glossário traduzido para o inglês (acessível pelo modo EN).</li>
+<li>Sitemap do portfólio (<a href="sitemap.xml">sitemap.xml</a>) com as páginas em português e inglês.</li>
+<li>Favicon com as iniciais ER, em azul-marinho e âmbar.</li>
+<li>Esta página de registro de mudanças.</li>
+<li>Versão offline no celular (PWA): as páginas principais, o glossário, este registro e os currículos ficam em cache para abrir sem internet, por exemplo em uma entrevista.</li>
+</ul>
+<p class="muted" id="note">Os cases seguem usando dados sintéticos, declarados na página principal. Contato apenas pelo LinkedIn.</p>
+</main>
+<script>
+(function(){
+var en=new URLSearchParams(location.search).get("lang")==="en";
+if(en){
+document.documentElement.lang="en";
+document.title="Changelog — Eric Rocha";
+document.getElementById("back").textContent="← Back to the portfolio";
+document.getElementById("back").href="index.html?lang=en";
+document.getElementById("title").textContent="Changelog";
+document.getElementById("sub").textContent="Changes published on this portfolio, newest first.";
+document.getElementById("items").innerHTML=
+"<li>Complete English version of the home page (menu, cases, How I work, Teaching, Glossary, About and Contact), with a two-way PT/EN switcher and the English resume in EN mode.</li>"+
+"<li>Glossary translated into English (reachable from EN mode).</li>"+
+"<li>Portfolio sitemap (<a href='sitemap.xml'>sitemap.xml</a>) with the Portuguese and English pages.</li>"+
+"<li>Favicon with the ER initials, in navy blue and amber.</li>"+
+"<li>This changelog page.</li>"+
+"<li>Offline version on mobile (PWA): the main pages, the glossary, this changelog and the resumes are cached so they open without internet, for example in an interview.</li>";
+document.getElementById("note").textContent="The cases still use synthetic data, as stated on the home page. Contact via LinkedIn only.";
+}
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+})();
+</script>
+</body>
+</html>
