@@ -27,7 +27,7 @@ labels();
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 /* Modo apresentação: um case por vez, tela cheia, setas/teclas */
 var overlay=null,slides=[],idx=0,lastFocus=null;
-function cleanText(el,sel,max){var out=[];el.querySelectorAll(sel).forEach(function(n){var t=(n.textContent||'').trim().replace(/\s+/g,' ');if(t&&out.indexOf(t)<0&&out.length<max)out.push(t);});return out;}
+function cleanText(el,sel,max){var out=[];el.querySelectorAll(sel).forEach(function(n){var t=(n.textContent||'').trim().replace(/\s+/g,' ');if(t&&out.indexOf(t)<0&&out.length<max&&!/sintetic|demonstrativ|inventad|synthetic|R\$|%/.test(t))out.push(t);});return out;}
 function buildSlides(){
  var en=isEN();slides=[];
  slides.push({kicker:en?'Portfolio':'Portfolio',title:'Eric Rocha',lines:[en?'Data and BI Analyst - Power BI and HTML BI':'Analista de Dados e BI - Power BI e BI em HTML',en?'Cases, method and contact, one at a time. Use the arrow keys.':'Cases, metodo e contato, um por vez. Use as setas do teclado.']});
