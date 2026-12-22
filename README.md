@@ -2,7 +2,7 @@
 
 Portfólio em formato de site com exemplos do meu trabalho com dados e Business Intelligence no varejo alimentar.
 
-**Site:** [ericvrocha](https://ericvrocha.github.io/portfolio-power-bi/)
+**Site:** [ericvrocha](https://ericvrocha.github.io/portfolio/)
 
 ## Sobre
 
