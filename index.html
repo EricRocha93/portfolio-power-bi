@@ -1905,3 +1905,33 @@ document.addEventListener("click",function(){
  [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+var PT={
+"Method and tools":"Método e ferramentas",
+"Previous experience":"Experiência anterior",
+"Current work":"Atuação atual",
+"Background":"Sobre",
+"How I work · process in detail":"Como eu trabalho · processo em detalhes",
+"About":"Sobre"
+};
+function apply(){
+ var en=new URLSearchParams(location.search).get("lang")==="en";
+ if(en)return;
+ document.querySelectorAll("p,h2").forEach(function(el){
+  var t=el.textContent.trim();
+  if(PT[t])el.textContent=PT[t];
+ });
+ document.querySelectorAll("[aria-label]").forEach(function(el){
+  if(el.getAttribute("aria-label")==="Portfolio tools")
+   el.setAttribute("aria-label","Ferramentas do portfólio");
+ });
+}
+apply();
+[60,300,1000].forEach(function(t){setTimeout(apply,t);});
+document.addEventListener("click",function(){
+ [0,60,300,800,1500].forEach(function(t){setTimeout(apply,t);});},true);
+})();
+</script>
