@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'
 a{color:var(--yellow)}
 .wrap{max-width:860px;margin:0 auto;padding:0 22px}
 nav{position:sticky;top:0;background:rgba(16,21,29,.95);border-bottom:1px solid var(--line);z-index:10}
-.nav-in{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:14px 0}
+.nav-in{display:flex;flex-wrap:nowrap;gap:4px 14px;align-items:center;padding:14px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav-in::-webkit-scrollbar{display:none}.nav-in a{flex:0 0 auto;white-space:nowrap}
 .nav-in a{color:var(--muted);text-decoration:none;font-size:.93rem}.nav-in a:hover{color:var(--ink)}
 .brand{color:var(--ink);font-weight:700;margin-right:auto}
 main{padding:48px 0 64px}h1{font-size:2rem;line-height:1.15;margin-bottom:12px}
