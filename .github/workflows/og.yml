@@ -18,15 +18,15 @@ jobs:
           teal=[c for c in region if c[1]>120 and c[2]>100 and c[0]<120]
           color=Counter(teal).most_common(1)[0][0] if teal else (31,214,192)
           d=ImageDraw.Draw(im)
-          d.rectangle([40,265,840,415],fill=bg)
+          d.rectangle([40,312,840,465],fill=bg)
           d.rectangle([40,485,700,555],fill=bg)
           font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',28)
           d.text((64,505),'ericvrocha.github.io/portfolio',font=font,fill=color)
-          im.save('assets/og-v2.png')
+          im.save('assets/og-v3.png')
           PY
       - run: |
           git config user.name github-actions
           git config user.email actions@github.com
-          git add assets/og-v2.png
-          git commit -m 'Nova imagem OG'
+          git add assets/og-v3.png
+          git commit -m 'Nova imagem OG v3'
           git push
