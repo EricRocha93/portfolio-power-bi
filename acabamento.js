@@ -1,4 +1,4 @@
-/* Acabamento: velocidade, acessibilidade, resumo PDF e modo apresentacao */
+/* Acabamento: velocidade, acessibilidade, resumo PDF e Modo apresentação */
 (function(){
 'use strict';
 function isEN(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
@@ -19,13 +19,13 @@ host.appendChild(tools);
 function labels(){
  var en=isEN();
  pdf.href=en?'resumo-en.html':'resumo.html';
- pdf.textContent=en?'One-page summary (PDF)':'Resumo em PDF (1 pagina)';
+ pdf.textContent=en?'One-page summary (PDF)':'Resumo em PDF (1 página)';
  pdf.setAttribute('aria-label',en?'Open one-page portfolio summary to download as PDF':'Abrir resumo do portfolio de uma pagina para baixar em PDF');
- presBtn.textContent=en?'Presentation mode':'Modo apresentacao';
+ presBtn.textContent=en?'Presentation mode':'Modo apresentação';
 }
 labels();
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-/* Modo apresentacao: um case por vez, tela cheia, setas/teclas */
+/* Modo apresentação: um case por vez, tela cheia, setas/teclas */
 var overlay=null,slides=[],idx=0,lastFocus=null;
 function cleanText(el,sel,max){var out=[];el.querySelectorAll(sel).forEach(function(n){var t=(n.textContent||'').trim().replace(/\s+/g,' ');if(t&&out.indexOf(t)<0&&out.length<max)out.push(t);});return out;}
 function buildSlides(){
@@ -38,7 +38,7 @@ function buildSlides(){
  });
  var metodo=document.querySelector('#metodo');
  if(metodo){var mh=metodo.querySelector('h2,h3');slides.push({kicker:en?'Method':'Metodo',title:mh?mh.textContent.trim():(en?'Method':'Metodo'),lines:cleanText(metodo,'p,li',5)});}
- slides.push({kicker:en?'Contact':'Contato',title:en?'Thank you':'Obrigado',lines:['ericvrocha.github.io/portfolio','github.com/ericvrocha','linkedin.com/in/ericvrocha']});
+ slides.push({kicker:en?'Contact':'Contato',title:en?'Thank you':'Obrigado',lines:['ericvrocha.github.io/portfolio','github.com/ericvrocha','linkedin.com/in/oericrocha']});
 }
 function render(){
  var en=isEN(),s=slides[idx];if(!s)return;
@@ -50,9 +50,9 @@ function render(){
  overlay.querySelector('.er-prev').disabled=idx===0;
  overlay.querySelector('.er-next').disabled=idx===slides.length-1;
  overlay.querySelector('.er-prev').textContent=en?'Previous':'Anterior';
- overlay.querySelector('.er-next').textContent=en?'Next':'Proximo';
+ overlay.querySelector('.er-next').textContent=en?'Next':'Próximo';
  overlay.querySelector('.er-close').textContent=en?'Close (Esc)':'Fechar (Esc)';
- overlay.querySelector('.er-hint').textContent=en?'Arrow keys, Space, Page Up/Down, Home/End':'Setas, Espaco, Page Up/Down, Home/End';
+ overlay.querySelector('.er-hint').textContent=en?'Arrow keys, Space, Page Up/Down, Home/End':'Setas, Espaço, Page Up/Down, Home/End';
 }
 function go(n){idx=Math.max(0,Math.min(slides.length-1,n));render();}
 function closePres(){
@@ -73,7 +73,7 @@ function onKey(e){
 function openPres(){
  buildSlides();idx=0;lastFocus=document.activeElement;
  if(!overlay){
-  overlay=document.createElement('div');overlay.className='er-pres';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',isEN()?'Presentation mode':'Modo apresentacao');
+  overlay=document.createElement('div');overlay.className='er-pres';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',isEN()?'Presentation mode':'Modo apresentação');
   overlay.innerHTML='<div class="er-pres-bar"><strong>Eric Rocha</strong><span class="er-count" aria-live="polite"></span><button type="button" class="er-close"></button></div><div class="er-slide" aria-live="polite"><p class="er-kicker"></p><h2 class="er-title" tabindex="-1"></h2><div class="er-lines"></div></div><div class="er-pres-nav"><button type="button" class="er-prev"></button><span class="er-hint"></span><button type="button" class="er-next"></button></div>';
   document.body.appendChild(overlay);
   overlay.querySelector('.er-close').addEventListener('click',closePres);
