@@ -8,7 +8,7 @@ Portfólio em formato de site com exemplos do meu trabalho com dados e Business 
 
 Sou analista de dados com foco em Business Intelligence. Meu trabalho é organizar dados de vendas, estoque, margem e cadastros para transformar informação solta em leitura prática para a operação e para a gestão.
 
-Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e três painéis que implementei em uma operação de supermercado, sem citar a empresa e sem exibir dados internos.
+Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e painéis que implementei em uma operação de supermercado, sem citar a empresa e sem exibir dados internos.
 
 ## Cases apresentados
 
@@ -34,6 +34,15 @@ cobertura em dias = estoque disponível ÷ venda média diária
 ```
 
 A venda média diária era calculada em uma janela móvel recente. A cobertura era interpretada junto do prazo de reposição, do intervalo entre pedidos e da necessidade de estoque de segurança, para antecipar risco de falta e também identificar excesso.
+
+### 4. Quebras: perda identificada × perda não identificada
+
+Também implementei o acompanhamento de quebras, separando dois tipos de perda que pedem leituras diferentes:
+
+- **Perda identificada:** registrada no controle de estoque com causa conhecida, como avaria, vencimento, deterioração, embalagem danificada ou produto sem condição de venda.
+- **Perda não identificada:** somente a diferença a menor entre o estoque do sistema e o estoque físico apurada no inventário.
+
+Separar as duas evita olhar só para a quebra lançada e perder o que o inventário revela. A perda identificada ajuda a atacar processo, manuseio, validade, compra e exposição. A não identificada também importa porque infla o estoque sistêmico, cria estoque fantasma e distorce as leituras de ruptura de vendas e cobertura.
 
 ## Privacidade e dados
 

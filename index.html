@@ -9,11 +9,11 @@
 <meta name="description" content="Sou Eric Rocha, analista de dados em Olímpia (SP). Trabalho com Business Intelligence e Power BI, principalmente com dados do varejo e de supermercados.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas e margem, ruptura de estoque e cobertura no varejo.">
+<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas e margem, ruptura de estoque, cobertura e quebras no varejo.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, ruptura de estoque zero e de vendas, e cobertura de estoque.">
+<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, ruptura de estoque zero e de vendas, cobertura de estoque e quebras.">
 <style>
   :root{
     --bg:#10151d; --bg2:#141b25; --panel:#171f2a; --panel2:#1a2431;
@@ -195,6 +195,37 @@
   .curve-row .days{color:var(--muted);white-space:nowrap}
   .curve-row .days b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
 
+  .loss-block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
+  @media(max-width:700px){.loss-block{padding:23px 19px}}
+  .loss-block[hidden]{display:none}
+  .loss-tag{font-size:.76rem;font-weight:600;color:var(--violet);border:1px solid rgba(165,143,214,.45);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .loss-block h3{font-size:clamp(1.32rem,2.8vw,1.7rem);font-weight:750;flex:1;min-width:200px}
+  .loss-block .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:26px}
+  .loss-block .problem strong{color:var(--ink);font-weight:600}
+  .loss-block h4{font-size:.92rem;color:var(--ink);margin-bottom:11px;font-weight:600}
+  .loss-block ul{list-style:none}
+  .loss-block li{position:relative;padding-left:20px;color:var(--muted);margin-bottom:10px;font-size:.96rem}
+  .loss-block li::before{content:"—";position:absolute;left:0;color:var(--yellow)}
+  .loss-block li strong{color:var(--ink);font-weight:600}
+  .rupture-type.loss-id{border-top-color:var(--yellow)}
+  .rupture-type.loss-unid{border-top-color:var(--violet)}
+  .loss-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:14px 0 12px;background:rgba(190,205,225,.1)}
+  .loss-stack i{display:block;height:100%}
+  .loss-stack .seg-id{background:var(--yellow)}
+  .loss-stack .seg-unid{background:var(--violet)}
+  .loss-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+  @media(max-width:480px){.loss-figures{grid-template-columns:minmax(0,1fr)}}
+  .loss-fig{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-width:0}
+  .loss-fig .l{font-size:.78rem;color:var(--faint)}
+  .loss-fig .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:1.22rem;margin-top:2px;white-space:nowrap}
+  .loss-fig .d{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .loss-note{color:var(--faint);font-size:.86rem;margin-top:14px}
+  .loss-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
+  @media(max-width:760px){.loss-links{grid-template-columns:minmax(0,1fr);gap:18px}}
+  .loss-link h5{font-size:.95rem;font-weight:700;margin-bottom:6px}
+  .loss-link p{color:var(--muted);font-size:.94rem}
+  .loss-link p strong{color:var(--ink);font-weight:600}
+
   .steps{max-width:860px}
   .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
   .step:first-child{border-top:1px solid var(--line)}
@@ -256,7 +287,7 @@
       <p class="hello">Olá, eu sou o Eric.</p>
       <h1>Trabalho com dados para responder perguntas bem concretas da <em>operação.</em></h1>
       <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, margem, cadastros — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
-      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Numa operação de supermercado, implementei três painéis que conto aqui embaixo: <strong>vendas e margem</strong>, um que separa a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, e outro para a <strong>cobertura de estoque</strong>. Cada um responde a uma pergunta diferente da operação — por isso cada um ganhou o seu case.</p>
+      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, um que separa a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, outro para a <strong>cobertura de estoque</strong> e um para as <strong>quebras</strong>, separando perda identificada de perda não identificada. Cada um responde a uma pergunta diferente da operação — por isso cada um ganhou o seu case.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos">Ver os exemplos</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Meu LinkedIn</a>
@@ -305,7 +336,7 @@
     <div class="about-grid">
       <div>
         <p>Minha formação é em <strong>Ciência da Computação</strong>, e nos últimos <strong>5 anos</strong> venho trabalhando com análise de dados e BI. Com o tempo, fui percebendo que a parte difícil raramente é o gráfico. É entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong>. As perguntas que aparecem são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quanto tempo o saldo de hoje aguenta até a próxima entrega? Foi tentando responder a perguntas assim que implementei três painéis: <strong>vendas e margem</strong>, um separando a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, e outro para a <strong>cobertura de estoque</strong> — porque resultado, falta instalada e risco de falta são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
+        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong>. As perguntas que aparecem são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quanto tempo o saldo de hoje aguenta até a próxima entrega? E quanto do estoque virou perda pelo caminho? Foi tentando responder a perguntas assim que implementei quatro acompanhamentos: <strong>vendas e margem</strong>, um separando a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, outro para a <strong>cobertura de estoque</strong> e um para as <strong>quebras</strong> — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
         <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
@@ -324,17 +355,18 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where">Exemplos do meu trabalho</p>
-      <h2>Três painéis que implementei no varejo alimentar</h2>
-      <p>Em vez de só listar ferramentas, preferi mostrar três painéis que implementei de verdade numa operação de supermercado: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong> e <strong>cobertura de estoque</strong>. Em cada um conto como estruturo o dashboard — de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. Ruptura e cobertura já estiveram juntas num case só, mas são decisões diferentes: uma trata do problema instalado, a outra antecipa o que vem. Por isso cada uma ganhou o seu.</p>
+      <h2>Quatro acompanhamentos que implementei no varejo alimentar</h2>
+      <p>Em vez de só listar ferramentas, preferi mostrar quatro acompanhamentos que implementei de verdade numa operação de supermercado: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras — perda identificada e perda não identificada</strong>. Em cada um conto como estruturo o dashboard — de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. Ruptura e cobertura já estiveram juntas num case só, mas são decisões diferentes: uma trata do problema instalado, a outra antecipa o que vem. E as quebras atravessam os outros três: mexem na margem, aparecem como estoque fantasma e distorcem a cobertura.</p>
     </div>
 
-    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três painéis são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação dos três painéis. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
+    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos quatro cases são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação dos quatro acompanhamentos. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
 
     <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
       <button type="button" data-filter="vendas" aria-pressed="false">Vendas e margem</button>
       <button type="button" data-filter="estoque" aria-pressed="false">Ruptura</button>
       <button type="button" data-filter="cobertura" aria-pressed="false">Cobertura de estoque</button>
+      <button type="button" data-filter="quebras" aria-pressed="false">Quebras</button>
     </div>
 
     <article class="case" data-area="vendas">
@@ -541,7 +573,100 @@
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>Juntando os três cases, a leitura fica completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A duração da janela da venda média e os dias do gráfico acima não são os da operação — o que mostro é a lógica do acompanhamento.)</em></p>
+        <p>Juntando os cases até aqui, a leitura fica quase completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A duração da janela da venda média e os dias do gráfico acima não são os da operação — o que mostro é a lógica do acompanhamento.)</em></p>
+      </div>
+    </article>
+
+    <article class="case loss-block" data-area="quebras">
+      <div class="case-top">
+        <span class="case-num">04</span>
+        <h3>Quebras: perda identificada × perda não identificada</h3>
+        <span class="real-tag">implementação real</span>
+        <span class="area">estoque e margem · varejo alimentar</span>
+      </div>
+      <p class="problem">Esse também é trabalho real: <strong>implementei o acompanhamento de quebras numa operação de supermercado</strong>, separando a <strong>perda identificada</strong> da <strong>perda não identificada</strong>. “Quebra” costuma virar um número só, mas ela tem duas naturezas bem diferentes. Uma parte a operação <strong>vê acontecer e lança</strong>, com causa conhecida. A outra é a que o <strong>inventário</strong> revela, ao comparar o estoque do sistema com o estoque físico. Se as duas viram um percentual único, não dá para saber quanto da perda foi registrada no caminho e quanto só apareceu no resultado do inventário — e é essa separação que o acompanhamento faz.</p>
+
+      <div class="rupture-types">
+        <div class="rupture-type loss-id">
+          <h4>1. Perda identificada (conhecida)</h4>
+          <p>É a quebra <strong>registrada no controle de estoque quando ocorre ou é constatada</strong>, com a causa conhecida. Entram aqui <strong>avaria, embalagem violada ou danificada, vencimento, deterioração de perecível, produto incompleto</strong> e o descarte sem aproveitamento, devolução ou troca.</p>
+          <div class="formula">perda identificada % = valor da quebra identificada a custo ÷ venda líquida</div>
+          <p>Como a causa está lançada, dá para atacar o processo: <strong>manuseio, armazenamento, controle de validade, tamanho da compra e exposição</strong>. Quebra identificada alta e concentrada num motivo ou numa seção costuma ser sintoma de operação — não de mistério.</p>
+          <p class="action"><b>O que ela pede:</b> corrigir o processo que gerou a perda, motivo a motivo.</p>
+        </div>
+        <div class="rupture-type loss-unid">
+          <h4>2. Perda não identificada (desconhecida)</h4>
+          <p>É só o que o <strong>inventário</strong> apura: a <strong>diferença a menor entre o estoque sistêmico e o estoque físico</strong>. O sistema indicava um saldo; o inventário encontrou menos. Essa diferença, valorizada a custo, é a perda não identificada — ela não vem de um lançamento de quebra, vem do <strong>resultado do inventário</strong>.</p>
+          <div class="formula">perda não identificada % = valor da diferença negativa de inventário a custo ÷ venda líquida</div>
+          <p>O que esse resultado revela é direto: até o inventário, o <strong>estoque sistêmico estava maior que o físico</strong>. Ou seja, parte do saldo que os outros painéis enxergavam era <strong>estoque fantasma</strong> — e isso distorce tanto a leitura da ruptura de vendas quanto a da cobertura, como conto mais abaixo.</p>
+          <p class="action"><b>O que ela pede:</b> ajustar o saldo sistêmico ao físico apurado no inventário e reler ruptura e cobertura com o estoque corrigido.</p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div>
+          <h4>Como implementei</h4>
+          <ul>
+            <li><strong>Duas fontes, duas medidas:</strong> de um lado, a <strong>quebra lançada</strong>, com causa conhecida; do outro, a <strong>diferença a menor apurada no inventário</strong> entre estoque sistêmico e físico. Nunca somadas num percentual só sem mostrar a composição.</li>
+            <li><strong>Valorização a custo:</strong> as duas perdas entram pelo <strong>valor a custo</strong> e são relacionadas à venda, para a leitura ser comparável com a margem. Quem olha só a quebra lançada pode achar a perda controlada — até o inventário revelar a outra parte dela.</li>
+            <li><strong>Participação na perda total:</strong> além dos dois percentuais, acompanho quanto da perda total é <strong>não identificada</strong>. É esse número que diz quanto da perda só apareceu no resultado do inventário.</li>
+            <li><strong>Base declarada:</strong> o denominador pode variar conforme a leitura gerencial — venda líquida, faturamento ou outra base. O que não pode é mudar de base sem avisar e comparar percentuais que não são comparáveis.</li>
+          </ul>
+          <div class="code">
+            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <pre><span class="cm">-- Quebra lançada, com causa conhecida</span>
+<span class="kw">Perda Identificada %</span> =
+<span class="fn2">DIVIDE</span>( [Quebra Identificada (custo)],
+        [Venda Líquida] )
+
+<span class="cm">-- Diferença negativa apurada no inventário</span>
+<span class="kw">Perda Não Identificada %</span> =
+<span class="fn2">DIVIDE</span>( [Diferença Inventário (custo)],
+        [Venda Líquida] )
+
+<span class="kw">Participação Não Identificada %</span> =
+<span class="fn2">DIVIDE</span>( [Diferença Inventário (custo)],
+    [Quebra Identificada (custo)]
+        + [Diferença Inventário (custo)] )</pre>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="vt"><b>Composição da perda total</b><span>% da venda líquida · dados sintéticos</span></div>
+          <div class="loss-stack" role="img" aria-label="Barra de composição demonstrativa da perda total: perda identificada de 0,62% da venda líquida e perda não identificada de 0,48%, somando 1,10%.">
+            <i class="seg-id" style="width:56%"></i>
+            <i class="seg-unid" style="width:44%"></i>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--yellow)"></i>Identificada — lançada, com causa</span>
+            <span><i style="background:var(--violet)"></i>Não identificada — diferença de inventário</span>
+          </div>
+          <div class="loss-figures">
+            <div class="loss-fig"><div class="l">Identificada</div><div class="v">0,62%</div><div class="d">da venda líquida</div></div>
+            <div class="loss-fig"><div class="l">Não identificada</div><div class="v">0,48%</div><div class="d">da venda líquida</div></div>
+            <div class="loss-fig"><div class="l">Perda total</div><div class="v">1,10%</div><div class="d">44% dela sem causa lançada</div></div>
+          </div>
+          <p class="loss-note">Números inventados só para mostrar a leitura: se a gestão olhasse apenas a quebra lançada, veria 0,62% e perderia quase metade da perda de vista. A base aqui é a venda líquida; em outra leitura gerencial, o denominador pode ser outro — o importante é declarar qual é.</p>
+        </div>
+      </div>
+
+      <div class="loss-links">
+        <div class="loss-link">
+          <h5>Ligação com a margem</h5>
+          <p>Quebra é custo sem venda correspondente: ela <strong>pressiona a margem</strong> do primeiro case. Separar identificada de não identificada diz quanto dessa pressão veio da <strong>quebra registrada no caminho</strong> e quanto só apareceu no <strong>resultado do inventário</strong>.</p>
+        </div>
+        <div class="loss-link">
+          <h5>Ligação com a ruptura</h5>
+          <p>Enquanto o inventário não apura a diferença, o <strong>estoque sistêmico fica maior que o físico</strong>: o sistema jura que tem saldo, a gôndola não tem produto. É o <strong>estoque fantasma</strong> que aparece na ruptura de vendas — item com saldo no sistema e sem venda pode ser, simplesmente, saldo que o físico não confirma.</p>
+        </div>
+        <div class="loss-link">
+          <h5>Ligação com a cobertura</h5>
+          <p>Cobertura longa demais vira <strong>validade vencendo e quebra identificada</strong>; e saldo fantasma faz a cobertura parecer confortável quando, no físico, ela já acabou. Quebra e cobertura se explicam mutuamente: <strong>excesso hoje, perda amanhã</strong>.</p>
+        </div>
+      </div>
+
+      <div class="decisions">
+        <h4>Para que serve, na prática</h4>
+        <p>Separando as duas perdas, cada uma pede uma resposta — igualzinho à lógica dos outros cases. <strong>Identificada alta</strong> pede revisão do processo que gerou a quebra registrada: compra, validade, armazenamento e manuseio. <strong>Não identificada</strong> é o resultado do inventário: ela pede o <strong>ajuste do saldo sistêmico ao físico</strong> e a releitura da ruptura de vendas e da cobertura com o estoque corrigido, porque até ali parte do saldo era fantasma. E as duas juntas explicam parte do que os outros painéis mostram: margem que aperta, item com saldo que não vende e cobertura que parecia folgada. <em>(O acompanhamento é o que implementei na prática; já os percentuais acima são demonstrativos e nenhum número real de empresa aparece aqui.)</em></p>
       </div>
     </article>
   </div>
@@ -802,7 +927,7 @@
   })();
 
   var filterBtns = document.querySelectorAll(".filters button");
-  var cases = document.querySelectorAll(".case");
+  var cases = document.querySelectorAll("[data-area]");
   filterBtns.forEach(function(b){
     b.addEventListener("click", function(){
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
