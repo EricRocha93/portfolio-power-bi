@@ -6,7 +6,7 @@ Portfólio em formato de site com exemplos do meu trabalho com dados e Business 
 
 ## Sobre
 
-Sou analista de dados com foco em Business Intelligence. Meu trabalho é organizar dados de vendas, estoque, margem e cadastros para transformar informação solta em leitura prática para a operação e para a gestão.
+Sou analista de dados com foco em Business Intelligence para o varejo, também professor de Power BI. Meu trabalho é organizar dados de compra, venda, estoque, margem, ruptura, inventário e perdas para transformar informação solta em leitura prática para diretoria, gestão, operação e áreas de negócio.
 
 Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e painéis que implementei em uma operação de supermercado, sem citar a empresa e sem exibir dados internos.
 
@@ -58,9 +58,14 @@ Parâmetros operacionais exatos também não são publicados aqui. A página nã
 - Modelagem de dados
 - Qualidade e tratamento de dados
 - Visualização de dados
+- SQL
 - Excel
 - Python
+- ETL e Power Automate
+- IA aplicada a negócios e BI
 - HTML, CSS e JavaScript para a apresentação do portfólio
+
+Formação em andamento: MBA em Inteligência Artificial e Big Data na ECA-USP. Certificado Profissional Microsoft Power BI.
 
 ## Estrutura
 

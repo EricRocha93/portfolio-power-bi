@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310151d'/%3E%3Crect x='14' y='36' width='9' height='16' rx='2' fill='%23e8bd2a' fill-opacity='.5'/%3E%3Crect x='28' y='26' width='9' height='26' rx='2' fill='%23e8bd2a' fill-opacity='.75'/%3E%3Crect x='42' y='14' width='9' height='38' rx='2' fill='%23e8bd2a'/%3E%3C/svg%3E">
 <title>Eric Rocha — Analista de Dados e BI · Power BI</title>
-<meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras.">
+<meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI, SQL e Python para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras. Também ensino Power BI.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eric Rocha — Analista de Dados e BI · Power BI">
 <meta property="og:description" content="5 anos de BI no varejo alimentar: vendas e margem, ruptura de estoque zero × ruptura de vendas, cobertura de estoque e quebras. Do dado bruto à decisão.">
@@ -232,6 +232,17 @@
   .loss-stack{display:flex;height:32px;border-radius:8px;overflow:hidden;margin:12px 0 11px;background:rgba(190,205,225,.1)}
   .loss-stack i{display:block;height:100%}
   .loss-stack .seg-id{background:var(--yellow)} .loss-stack .seg-unid{background:var(--violet)}
+  .audience{border:1px solid var(--line2);border-radius:14px;padding:24px 26px;margin-bottom:26px;background:var(--panel)}
+  @media(max-width:700px){.audience{padding:20px 18px}}
+  .audience h3{font-size:1.08rem;font-weight:750;margin-bottom:6px}
+  .audience>p{color:var(--muted);font-size:.97rem;max-width:52em;margin-bottom:16px}
+  .audience>p strong{color:var(--ink)}
+  .audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+  @media(max-width:920px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}}
+  @media(max-width:520px){.audience-grid{grid-template-columns:minmax(0,1fr)}}
+  .audience-grid div{border-top:2px solid var(--yellow);padding-top:11px}
+  .audience-grid b{display:block;font-size:.95rem;margin-bottom:4px}
+  .audience-grid span{color:var(--muted);font-size:.92rem}
   .links3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:24px;border-top:1px solid var(--line);padding-top:19px}
   @media(max-width:760px){.links3{grid-template-columns:minmax(0,1fr);gap:16px}}
   .links3 h5{font-size:.95rem;font-weight:700;margin-bottom:5px}
@@ -324,14 +335,14 @@
     <div>
       <p class="hello" data-en="Hi, I'm Eric.">Olá, eu sou o Eric.</p>
       <h1 data-en-html="Data and BI analyst for <em>grocery retail.</em>">Analista de dados e BI para o <em>varejo alimentar.</em></h1>
-      <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> in Business Intelligence, mostly with <strong>Power BI</strong>. I turn the data a supermarket already has — sales, stock, margin, master data — into panels that answer concrete questions from the operation.">São <strong>5 anos de experiência</strong> em Business Intelligence, principalmente com <strong>Power BI</strong>. Transformo os dados que o supermercado já tem — vendas, estoque, margem, cadastros — em painéis que respondem a perguntas bem concretas da operação.</p>
+      <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> in Business Intelligence for retail, with <strong>Power BI, SQL and Python</strong> — and applied AI where it actually helps. I turn the data a supermarket already has — sales, stock, margin, master data — into dashboards for leadership and strategic reports that support decisions. I also <strong>teach Power BI</strong>.">São <strong>5 anos de experiência</strong> em Business Intelligence para o varejo, com <strong>Power BI, SQL e Python</strong> — e IA aplicada onde ela realmente ajuda. Transformo os dados que o supermercado já tem — vendas, estoque, margem, cadastros — em dashboards para a diretoria e relatórios estratégicos para a tomada de decisão. Também sou <strong>professor de Power BI</strong>.</p>
       <p class="hero-sub" data-en-html="In a supermarket operation, I implemented four trackers I walk through below: <strong>sales and margin</strong>, <strong>zero-stock stockout × sales stockout</strong>, <strong>stock coverage</strong> and <strong>shrinkage</strong> (identified vs. unidentified loss). It's the summary I use on LinkedIn: <em>from raw data to decision</em>.">Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras</strong> (perda identificada × não identificada). É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos" data-en="See the cases">Ver cases</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <p class="hero-meta">
-        <span>Olímpia, SP</span><span data-en="grocery retail">varejo alimentar</span><span data-en="intermediate English">inglês intermediário</span>
+        <span>Olímpia, SP</span><span data-en="grocery retail">varejo alimentar</span><span data-en="Power BI instructor">professor de Power BI</span><span data-en="intermediate English">inglês intermediário</span>
       </p>
     </div>
 
@@ -360,8 +371,8 @@
 </header>
 
 <div class="skills-band">
-  <div class="wrap skills" data-en-html="Day to day I mostly use <b>Power BI</b>, <b>DAX</b> and <b>Power Query</b><span class='sep'>·</span>data modeling<span class='sep'>·</span>data treatment and quality<span class='sep'>·</span>visualization<span class='sep'>·</span>Excel and Python as support">
-    No dia a dia uso principalmente <b>Power BI</b>, <b>DAX</b> e <b>Power Query</b><span class="sep">·</span>modelagem de dados<span class="sep">·</span>tratamento e qualidade dos dados<span class="sep">·</span>visualização<span class="sep">·</span>Excel e Python como apoio
+  <div class="wrap skills" data-en-html="Day to day I mostly use <b>Power BI</b>, <b>DAX</b>, <b>Power Query</b>, <b>SQL</b> and <b>Python</b><span class='sep'>·</span>data modeling and ETL<span class='sep'>·</span>Excel<span class='sep'>·</span>Power Automate<span class='sep'>·</span>generative AI applied to business">
+    No dia a dia uso principalmente <b>Power BI</b>, <b>DAX</b>, <b>Power Query</b>, <b>SQL</b> e <b>Python</b><span class="sep">·</span>modelagem de dados e ETL<span class="sep">·</span>Excel<span class="sep">·</span>Power Automate<span class="sep">·</span>IA generativa aplicada a negócios
   </div>
 </div>
 
@@ -369,18 +380,19 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where" data-en="A bit about me">Um pouco sobre mim</p>
-      <h2 data-en="I started in computer science and ended up in store data">Comecei na computação, fui parar nos dados da loja</h2>
+      <h2 data-en="Business background, systems training, store data">Base em administração, formação em sistemas, dados da loja</h2>
     </div>
     <div class="about-grid">
       <div>
-        <p data-en-html="My background is in <strong>Computer Science</strong>, and for the past <strong>5 years</strong> I've worked with data analysis and BI. Over time I learned the hard part is rarely the chart — it's asking the right question and making sure the number behind it is right.">Minha formação é em <strong>Ciência da Computação</strong> e, nos últimos <strong>5 anos</strong>, venho trabalhando com análise de dados e BI. Com o tempo, percebi que a parte difícil raramente é o gráfico: é entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p data-en-html="Today my context is <strong>grocery retail</strong>. The questions are down to earth: revenue went up, but did margin follow? Why does an item keep missing on Saturday morning? How many days will today's stock last? And how much of it turned into loss along the way? Answering questions like these is how I implemented the four trackers below — because result, installed shortage, shortage risk and loss are different problems, and blending them into a single index hides where to act.">Hoje meu contexto é o <strong>varejo alimentar</strong>. As perguntas são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quantos dias o saldo de hoje aguenta? E quanto do estoque virou perda pelo caminho? Foi respondendo a perguntas assim que implementei os quatro acompanhamentos abaixo — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
-        <p data-en-html="I take care of the base before thinking about visuals: I treat and check the data in <strong>Power Query</strong>, model the tables carefully and write <strong>DAX</strong> measures someone else can audit later. Excel and Python step in when I need to double-check something or automate a tedious task.">Cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
+        <p data-en-html="I hold a bachelor's degree in <strong>Business Administration</strong> and a technologist degree in <strong>Systems Analysis and Development</strong>, and I'm currently doing an <strong>MBA in Artificial Intelligence and Big Data at ECA-USP</strong>. For the past <strong>5 years</strong> I've worked with data analysis and BI for retail. Over time I learned the hard part is rarely the chart — it's asking the right question and making sure the number behind it is right.">Sou bacharel em <strong>Administração</strong> e tecnólogo em <strong>Análise e Desenvolvimento de Sistemas</strong>, e estou cursando um <strong>MBA em Inteligência Artificial e Big Data na ECA-USP</strong>. Nos últimos <strong>5 anos</strong>, venho trabalhando com análise de dados e BI para o varejo. Com o tempo, percebi que a parte difícil raramente é o gráfico: é entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
+        <p data-en-html="Today my context is <strong>grocery retail</strong> — purchasing, sales, stock, assortment, stockouts, WMS productivity, inventories, loss prevention and income-statement/margin results. The questions are down to earth: revenue went up, but did margin follow? Why does an item keep missing on Saturday morning? How many days will today's stock last? And how much of it turned into loss along the way? Answering questions like these is how I implemented the four trackers below — because result, installed shortage, shortage risk and loss are different problems, and blending them into a single index hides where to act.">Hoje meu contexto é o <strong>varejo alimentar</strong> — compra, venda, estoque, sortimento, ruptura, produtividade de WMS, inventários, prevenção de perdas e DRE/margem/resultado. As perguntas são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quantos dias o saldo de hoje aguenta? E quanto do estoque virou perda pelo caminho? Foi respondendo a perguntas assim que implementei os quatro acompanhamentos abaixo — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
+        <p data-en-html="I work close to the <strong>business areas</strong>, translating their questions into indicators, and I take care of the base before thinking about visuals: <strong>SQL</strong> and <strong>Power Query</strong> to treat and check the data, careful table modeling, and <strong>DAX</strong> measures someone else can audit later. Python, Excel and Power Automate step in for checks and automation. I also <strong>teach Power BI</strong> — a 40-hour course on dashboards and analysis where students finish with working projects of their own.">Trabalho perto das <strong>áreas de negócio</strong>, traduzindo as perguntas delas em indicadores, e cuido da base antes de pensar no visual: <strong>SQL</strong> e <strong>Power Query</strong> para tratar e conferir os dados, modelagem das tabelas com calma e medidas em <strong>DAX</strong> que outra pessoa consiga auditar depois. Python, Excel e Power Automate entram nas conferências e automações. Também sou <strong>professor de Power BI</strong> — um curso de 40 horas de dashboards e análise, em que os concluintes saem com projetos finais funcionais.</p>
       </div>
       <div class="fact-card">
         <div class="fact"><span class="k" data-en="Name">Nome</span><span class="v">Eric Rocha</span></div>
-        <div class="fact"><span class="k" data-en="Work">Trabalho</span><span class="v" data-en-html="Data Analyst<small>Business Intelligence · 5 years of experience</small>">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
-        <div class="fact"><span class="k" data-en="Context">Contexto</span><span class="v" data-en-html="Grocery retail<small>store, purchasing and commercial</small>">Varejo alimentar<small>loja, compras e comercial</small></span></div>
+        <div class="fact"><span class="k" data-en="Work">Trabalho</span><span class="v" data-en-html="Data Analyst<small>BI for retail · 5 years of experience · Power BI instructor</small>">Analista de Dados<small>BI no varejo · 5 anos de experiência · professor de Power BI</small></span></div>
+        <div class="fact"><span class="k" data-en="Context">Contexto</span><span class="v" data-en-html="Grocery retail<small>purchasing, sales, stock, assortment, inventories and margin</small>">Varejo alimentar<small>compra, venda, estoque, sortimento, inventários e margem</small></span></div>
+        <div class="fact"><span class="k" data-en="Education">Formação</span><span class="v" data-en-html="MBA in AI &amp; Big Data — ECA-USP<small>in progress · Systems Analysis and Development · Business Administration</small>">MBA em IA e Big Data — ECA-USP<small>em andamento · Análise e Desenvolvimento de Sistemas · Administração</small></span></div>
         <div class="fact"><span class="k" data-en="Based in">Onde moro</span><span class="v" data-en-html="Olímpia, São Paulo<small>Brazil</small>">Olímpia, São Paulo<small>Brasil</small></span></div>
         <div class="fact"><span class="k" data-en="Languages">Idiomas</span><span class="v" data-en-html="Native Portuguese<small>Intermediate English</small>">Português nativo<small>Inglês intermediário</small></span></div>
         <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
@@ -394,10 +406,21 @@
     <div class="sec-head">
       <p class="where" data-en="My work, in practice">Meu trabalho, na prática</p>
       <h2 data-en="Four trackers I implemented in grocery retail">Quatro acompanhamentos que implementei no varejo alimentar</h2>
-      <p data-en-html="Instead of just listing tools, I show four trackers I actually implemented in a supermarket operation. Each case follows the same path: <strong>business question → data → calculation rule → how to read the screen → action it enables</strong>. Together they cover the result (margin), the installed shortage (stockout), the shortage risk (coverage) and the loss (shrinkage).">Em vez de só listar ferramentas, mostro quatro acompanhamentos que implementei de verdade numa operação de supermercado. Cada case segue o mesmo caminho: <strong>pergunta do negócio → dados → regra de cálculo → leitura da tela → ação gerada</strong>. Juntos, eles cobrem o resultado (margem), a falta instalada (ruptura), o risco de falta (cobertura) e a perda (quebras).</p>
+      <p data-en-html="Instead of just listing tools, I show four trackers I actually implemented in a supermarket operation. Each case follows the same path: <strong>business question → data → calculation rule → how to read the screen → action it enables</strong>. Together they cover the result (margin), the installed shortage (stockout), the shortage risk (coverage) and the loss (shrinkage) — built for leadership, management and the business areas to read, each tracker with its own audience.">Em vez de só listar ferramentas, mostro quatro acompanhamentos que implementei de verdade numa operação de supermercado. Cada case segue o mesmo caminho: <strong>pergunta do negócio → dados → regra de cálculo → leitura da tela → ação gerada</strong>. Juntos, eles cobrem o resultado (margem), a falta instalada (ruptura), o risco de falta (cobertura) e a perda (quebras) — feitos para leitura da diretoria, da gestão e das áreas de negócio, cada acompanhamento com o seu público.</p>
     </div>
 
     <p class="demo-note" data-en-html="<strong>An honest note:</strong> every number, chart and mini-panel in the four cases is synthetic, from a fictional supermarket — no percentage here belongs to a real company. What's real is the method and the implementation. Each operation's internal parameters stay out: here I show the logic, not the exact ruler."><strong>Um aviso honesto:</strong> todos os números, gráficos e mini-painéis dos quatro cases são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
+
+    <div class="audience">
+      <h3 data-en="Who I built these for">Para quem eu construía</h3>
+      <p data-en-html="The audience varied by tracker, so I won't pin a single owner on each case. What my work has in common: <strong>dashboards for leadership, indicators for management and operations, and business questions translated into numbers</strong> — with training and support for the people using the reports.">O público variava conforme o acompanhamento, então não vou cravar um dono único para cada case. O que o meu trabalho tem em comum: <strong>dashboards para a diretoria, indicadores para a gestão e a operação, e perguntas do negócio traduzidas em números</strong> — com treinamento e suporte para quem usa os relatórios.</p>
+      <div class="audience-grid">
+        <div><b data-en="Leadership">Diretoria</b><span data-en="Power BI dashboards and strategic reports for decision-making.">Dashboards em Power BI e relatórios estratégicos para a tomada de decisão.</span></div>
+        <div><b data-en="Management and operations">Gestão e operação</b><span data-en="Loss, shrinkage and inventory indicators supporting day-to-day operation and management.">Indicadores de perdas, quebras e inventários para apoio à operação e à gestão.</span></div>
+        <div><b data-en="Business areas">Áreas de negócio</b><span data-en="Close work translating their questions into indicators people actually follow.">Trabalho próximo, traduzindo as perguntas das áreas em indicadores acompanhados de verdade.</span></div>
+        <div><b data-en="Report users">Usuários dos relatórios</b><span data-en="Training and support so the panel becomes a tool, not a forgotten link.">Treinamento e suporte para o painel virar ferramenta, e não um link esquecido.</span></div>
+      </div>
+    </div>
 
     <div class="filters" role="group" aria-label="Filtrar cases por tema">
       <button type="button" data-filter="todos" aria-pressed="true" data-en="All">Todos</button>
@@ -412,7 +435,7 @@
         <span class="case-num">01</span>
         <h3 data-en="Sales and margin">Vendas e margem</h3>
         <span class="real-tag" data-en="real implementation">implementação real</span>
-        <span class="area" data-en="commercial · grocery retail">comercial · varejo alimentar</span>
+        <span class="area" data-en="result · grocery retail">resultado · varejo alimentar</span>
       </div>
       <p class="problem" data-en-html="Revenue went up — <strong>did margin follow?</strong> Selling more while earning less is a very different result from selling more while earning more, and without both numbers side by side, in the same cut and period, that difference only shows up at month-end, when there's little left to fix."><strong>Implementei o acompanhamento de vendas e margem numa operação de supermercado.</strong> A pergunta parece simples, mas costuma chegar tarde: a receita subiu — <strong>e a margem, acompanhou?</strong> Vender mais ganhando menos é um resultado bem diferente de vender mais ganhando mais, e sem os dois números lado a lado, no mesmo recorte e período, essa diferença só aparece no fechamento.</p>
       <div class="case-grid">
@@ -474,7 +497,7 @@
         <span class="case-num">02</span>
         <h3 data-en="Zero-stock stockout × sales stockout">Ruptura de estoque zero × ruptura de vendas</h3>
         <span class="real-tag" data-en="real implementation">implementação real</span>
-        <span class="area" data-en="operations · grocery retail">operação · varejo alimentar</span>
+        <span class="area" data-en="availability · grocery retail">disponibilidade · varejo alimentar</span>
       </div>
       <p class="problem" data-en-html="<strong>I implemented this tracker in a supermarket operation.</strong> The core idea is separating two things usually thrown into the same bucket called “stockout”. An item can be <strong>zeroed in stock</strong> — the shortage already happened and it's a supply problem. Or it can have <strong>stock in the system and still not sell</strong> — then buying more won't fix it; the problem is probably inside the store. Blend both into one index and nobody knows where to act."><strong>Implementei esse acompanhamento numa operação de supermercado.</strong> A ideia central é separar duas coisas jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — a falta já aconteceu e o problema é de abastecimento. Ou pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. Se os dois viram um índice só, ninguém sabe onde agir.</p>
 
@@ -524,7 +547,7 @@
             <div><dt data-en="Data">Dados</dt><dd data-en-html="Stock by item and store, crossed with the active assortment and sales history. Key detail: an item with no sales at all <strong>can't disappear from the base</strong> — it's exactly what sales stockout needs to see.">Saldo por item e loja, cruzado com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</dd></div>
             <div><dt data-en="Rule">Regra</dt><dd data-en-html="Two separate indicators, <strong>never summed into one number</strong>: zero stock in an active item; and positive stock without sale beyond the curve limit in that store.">Dois indicadores separados, <strong>nunca somados num número só</strong>: saldo zero em item ativo; e saldo positivo sem venda além do limite da curva naquela loja.</dd></div>
             <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Both indicators side by side, by store and category, with the actionable item list right below — sorted by <strong>curve, average sales and margin</strong>, so the list becomes the day's task, not a huge spreadsheet nobody touches.">Os dois indicadores lado a lado, por loja e categoria, com a lista acionável logo abaixo — ordenada por <strong>curva, venda média e margem</strong>, para a lista virar tarefa do dia, e não uma planilha enorme que ninguém ataca.</dd></div>
-            <div><dt data-en="Action">Ação</dt><dd data-en-html="Purchasing handles what zeroed out; store operations check what has stock and doesn't sell. Buying more of an item stuck in the back room only piles up idle stock.">Compras cuida do que zerou; a operação confere o que tem saldo e não vende. Comprar mais de um item preso no depósito só aumenta o estoque parado.</dd></div>
+            <div><dt data-en="Action">Ação</dt><dd data-en-html="What zeroed out calls for <strong>supply</strong>; what has stock and doesn't sell calls for a <strong>check inside the store</strong>. Buying more of an item stuck in the back room only piles up idle stock.">O que zerou pede <strong>abastecimento</strong>; o que tem saldo e não vende pede <strong>conferência dentro da loja</strong>. Comprar mais de um item preso no depósito só aumenta o estoque parado.</dd></div>
           </dl>
           <div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
@@ -597,7 +620,7 @@
         <span class="case-num">03</span>
         <h3 data-en="Stock coverage: how many days the stock lasts">Cobertura de estoque: quantos dias o saldo aguenta</h3>
         <span class="real-tag" data-en="real implementation">implementação real</span>
-        <span class="area" data-en="operations &amp; purchasing · grocery retail">operação e compras · varejo alimentar</span>
+        <span class="area" data-en="stock · grocery retail">estoque · varejo alimentar</span>
       </div>
       <p class="problem" data-en-html="<strong>I implemented the stock coverage tracker in a supermarket operation.</strong> If the previous case shows the installed problem, coverage looks ahead: <strong>if nothing new arrives, how many days does today's stock sustain sales?</strong> It's the difference between discovering the shortage when it happens and seeing, in advance, the item that will zero out before the next delivery. It also flags the opposite extreme: stock that lasts far too long for the item's turnover is <strong>excess</strong> — capital sitting on the shelf, with loss and expiry risk."><strong>Implementei o acompanhamento da cobertura de estoque numa operação de supermercado.</strong> Se o case anterior mostra o problema já instalado, a cobertura olha para a frente: <strong>se nada novo chegar, por quantos dias o saldo de hoje sustenta a venda?</strong> É a diferença entre descobrir a falta quando ela acontece e enxergar, com antecedência, o item que vai zerar antes da próxima entrega. E ela aponta o outro extremo: saldo que dura tempo demais para o giro é <strong>excesso</strong> — capital parado, com risco de perda e de validade.</p>
       <div class="case-grid">
@@ -670,7 +693,7 @@
         <span class="case-num">04</span>
         <h3 data-en="Shrinkage: identified loss × unidentified loss">Quebras: perda identificada × perda não identificada</h3>
         <span class="real-tag" data-en="real implementation">implementação real</span>
-        <span class="area" data-en="stock &amp; margin · grocery retail">estoque e margem · varejo alimentar</span>
+        <span class="area" data-en="losses &amp; inventory · grocery retail">perdas e inventário · varejo alimentar</span>
       </div>
       <p class="problem" data-en-html="<strong>I implemented the shrinkage tracker in a supermarket operation</strong>, separating <strong>identified loss</strong> from <strong>unidentified loss</strong>. “Shrinkage” tends to become a single number, but it has two very different natures: part of it the operation <strong>sees happen and records</strong>, with a known cause; the other part is what the <strong>inventory count</strong> reveals when system stock is compared with physical stock."><strong>Implementei o acompanhamento de quebras numa operação de supermercado</strong>, separando a <strong>perda identificada</strong> da <strong>perda não identificada</strong>. “Quebra” costuma virar um número só, mas tem duas naturezas bem diferentes: uma parte a operação <strong>vê acontecer e lança</strong>, com causa conhecida; a outra é o que o <strong>inventário</strong> revela ao comparar o estoque do sistema com o estoque físico.</p>
 
@@ -699,6 +722,7 @@
             <div><dt data-en="Rule">Regra</dt><dd data-en-html="Both losses valued <strong>at cost</strong> and related to sales, so the reading is comparable with margin. I also track the <strong>unidentified share of total loss</strong> — how much of it only appeared at inventory. The denominator can vary by management reading; what can't happen is switching bases silently.">As duas perdas valorizadas <strong>a custo</strong> e relacionadas à venda, para a leitura ser comparável com a margem. Acompanho também a <strong>participação não identificada na perda total</strong> — quanto dela só apareceu no inventário. O denominador pode variar conforme a leitura gerencial; o que não pode é mudar de base sem avisar.</dd></div>
             <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Composition first: identified vs. unidentified, by department and recorded reason. Looking only at recorded shrinkage can make loss seem under control — until inventory reveals the other part.">Composição primeiro: identificada × não identificada, por seção e motivo lançado. Quem olha só a quebra lançada pode achar a perda controlada — até o inventário revelar a outra parte.</dd></div>
             <div><dt data-en="Action">Ação</dt><dd data-en-html="High identified loss asks for <strong>process review</strong> (purchasing, expiry, storage, handling); unidentified loss asks for the <strong>stock adjustment</strong> and a re-read of the other panels.">Identificada alta pede <strong>revisão de processo</strong> (compra, validade, armazenamento, manuseio); a não identificada pede o <strong>ajuste de saldo</strong> e a releitura dos outros painéis.</dd></div>
+            <div><dt data-en="Who used it">Quem usava</dt><dd data-en-html="Loss and inventory indicators built to support <strong>operations and management</strong> — with <strong>training and support</strong> for the people using the reports and dashboards.">Indicadores de perdas e inventários feitos para apoio à <strong>operação e à gestão</strong> — com <strong>treinamento e suporte</strong> aos usuários dos relatórios e dashboards.</dd></div>
           </dl>
           <div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
@@ -824,7 +848,7 @@
         <div>
           <h3 data-en="First, I fix the data">Primeiro, arrumo os dados</h3>
           <p data-en="Data usually arrives with duplicate codes, master data written three ways and out-of-pattern values. I treat that at the source, in Power Query, so the problem doesn't repeat at every refresh.">Quase sempre o dado chega com código duplicado, cadastro escrito de três jeitos e valor fora do padrão. Trato isso na origem, no Power Query, para o problema não se repetir a cada atualização.</p>
-          <div class="tools">Power Query · Excel · Python</div>
+          <div class="tools">SQL · Power Query · Excel · Python</div>
         </div>
       </div>
       <div class="step">
@@ -856,7 +880,7 @@
         <div>
           <h3 data-en="And I follow up on usage">E acompanho o uso</h3>
           <p data-en="A published panel isn't a finished panel. I come back to see what people actually use, what confuses them, what's missing. That's the conversation that turns a report into a real tool instead of a forgotten link.">Painel publicado não é painel terminado. Volto para ver o que o pessoal realmente usa, o que confunde, o que falta. É nessa conversa que o relatório vira ferramenta de verdade, e não só um link esquecido.</p>
-          <div class="tools" data-en="Talking with commercial, purchasing and operations">Conversa com comercial, compras e operação</div>
+          <div class="tools" data-en="Business areas · training and user support">Áreas de negócio · treinamento e suporte aos usuários</div>
         </div>
       </div>
     </div>
@@ -867,16 +891,16 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where" data-en="Background">Trajetória</p>
-      <h2 data-en="Education, publications and courses">Formação, publicações e cursos</h2>
+      <h2 data-en="Education and highlights">Formação e destaques</h2>
       <p data-en="A short summary of what's on my LinkedIn, for anyone who wants to check.">Um resumo curto do que está no meu LinkedIn, para quem quiser conferir.</p>
     </div>
     <div class="traj">
       <ul>
-        <li><span class="yr">2023</span><span class="what" data-en-html="<b>Publication on Scrum in project management</b> — linked to the MBA USP/ESALQ"><b>Publicação sobre Scrum no gerenciamento de projetos</b> — vinculada ao MBA USP/ESALQ</span></li>
-        <li><span class="yr">2022</span><span class="what" data-en-html="<b>Leadership</b> — Escola Conquer"><b>Liderança</b> — Escola Conquer</span></li>
-        <li><span class="yr">2021</span><span class="what" data-en-html="<b>Computer Science capstone (UNESP)</b> — a voice activity detection algorithm, built in Python"><b>TCC em Ciência da Computação (UNESP)</b> — algoritmo de detecção de atividade de voz, feito em Python</span></li>
-        <li><span class="yr">2021–2022</span><span class="what" data-en-html="<b>Project Management and Scrum</b> — LinkedIn · <b>Essential Excel</b> and <b>Process Management</b> — FM2S"><b>Gestão de Projetos e Scrum</b> — LinkedIn · <b>Excel Essencial</b> e <b>Gestão de Processos</b> — FM2S</span></li>
-        <li><span class="yr">—</span><span class="what" data-en-html="<b>School of Communications and Arts</b> — ECA-USP"><b>Escola de Comunicações e Artes</b> — ECA-USP</span></li>
+        <li><span class="yr">2026–2027</span><span class="what" data-en-html="<b>MBA in Artificial Intelligence and Big Data</b> — ECA-USP, in progress"><b>MBA em Inteligência Artificial e Big Data</b> — ECA-USP, em andamento</span></li>
+        <li><span class="yr">2025</span><span class="what" data-en-html="<b>Microsoft Power BI Professional Certificate</b>"><b>Certificado Profissional Microsoft Power BI</b></span></li>
+        <li><span class="yr">40h</span><span class="what" data-en-html="<b>Power BI instructor</b> — dashboards and analysis course; students finish with working final projects"><b>Professor de Power BI</b> — curso de dashboards e análise; concluintes com projetos finais funcionais</span></li>
+        <li><span class="yr">—</span><span class="what" data-en-html="<b>Technologist in Systems Analysis and Development</b>"><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b></span></li>
+        <li><span class="yr">—</span><span class="what" data-en-html="<b>Bachelor's degree in Business Administration</b>"><b>Bacharelado em Administração</b></span></li>
       </ul>
     </div>
   </div>
