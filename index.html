@@ -1830,3 +1830,55 @@ apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
 document.addEventListener("click",function(){[0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
 })();
 </script>
+
+<script>
+/* Complemento EN final: parágrafos, subtítulos, DAX e currículo EN. */
+(function(){
+"use strict";
+var T=[
+["Meu trabalho segue","My work follows the same process, whatever the tool: understand the business question, clean and model the data, validate the numbers and only then build the screen. The tools I use day to day connect around that process, always with a human review of the numbers before any delivery."],
+["Minha experiência comprovada em Power BI","My proven Power BI experience comes from retail: star-schema modeling, DAX measures, data treatment and validation of the numbers with the business teams, building sales, margin, stock and shrinkage dashboards to monitor operations."],
+["Atualmente construo BI em HTML","Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links, without requiring a license for readers, keeping the same modeling and validation rigor."],
+["Sou analista de dados e BI em Olímpia","I am a data and BI analyst based in Olímpia/SP, Brazil, working remotely. My timeline, in short: education, supermarket retail, teaching, and my current work with HTML-based BI built with help from Claude."]
+];
+var E=[
+["How I work","Method and tools"],
+["Power BI","Previous experience"],
+["HTML-based BI","Current work"],
+["About","Background"]
+];
+var orig=new Map();
+function setP(p,text,en){
+ if(en){if(!orig.has(p))orig.set(p,p.innerHTML);p.textContent=text;}
+ else if(orig.has(p))p.innerHTML=orig.get(p);
+}
+function apply(){
+ var en=new URLSearchParams(location.search).get("lang")==="en";
+ document.querySelectorAll("p").forEach(function(p){
+  var t=(orig.get(p)||p.textContent).trim();
+  T.forEach(function(pair){if(t.indexOf(pair[0])===0)setP(p,pair[1],en);});
+ });
+ document.querySelectorAll("h2").forEach(function(h){
+  var prev=h.previousElementSibling;
+  if(!prev||prev.tagName!=="P")return;
+  if(en){E.forEach(function(pair){if(h.textContent.trim()===pair[0])setP(prev,pair[1],true);});}
+  else if(orig.has(prev))prev.innerHTML=orig.get(prev);
+ });
+ document.querySelectorAll("a").forEach(function(a){
+  var label=(a.textContent||"").trim();
+  if(/currículo|resume/i.test(label)&&!/resumo|summary/i.test(label)){
+   if(en){if(!orig.has(a))orig.set(a,a.getAttribute("href"));
+    a.setAttribute("href","assets/curriculo-eric-rocha-en.pdf");
+    a.setAttribute("download","curriculo-eric-rocha-en.pdf");}
+   else if(orig.has(a))a.setAttribute("href",orig.get(a));
+  }
+ });
+ if(en)document.querySelectorAll("pre").forEach(function(pre){
+  pre.textContent=pre.textContent.replace(/Margem %/g,"Margin %").replace(/VARAtual/g,"VARCurrent");});
+}
+apply();
+[60,300,1000].forEach(function(t){setTimeout(apply,t);});
+document.addEventListener("click",function(){
+ [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
+})();
+</script>
