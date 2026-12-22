@@ -1,0 +1,33 @@
+name: edit
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html').read()
+          orig=s
+          s=s.replace('<strong>SQL</strong> e <strong>Python</strong> para coleta, tratamento e automação','<strong>SQL</strong> para coleta, tratamento e automação')
+          s=s.replace('SQL e Python para coleta, tratamento e automação','SQL para coleta, tratamento e automação')
+          s=s.replace('SQL and Python for collection and checking','SQL for collection and checking')
+          s=s.replace('SQL · Power Query · Excel · Python</div>','SQL · Power Query · Excel</div>')
+          assert s!=orig
+          assert 'SQL and Python for collection' not in s
+          assert 'Excel · Python</div>' not in s
+          open('index.html','w').write(s)
+          for f in ['curriculo.html','resume.html']:
+              t=open(f).read()
+              i=t.find('Iquegami')
+              print(f, 'Python no bloco Iquegami:', 'Python' in t[i:i+2000])
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git commit -m 'Remove Python da experiencia no Iquegami'
+          git push
