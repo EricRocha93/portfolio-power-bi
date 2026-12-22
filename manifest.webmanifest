@@ -1,0 +1,14 @@
+{
+  "name": "Eric Rocha — Portfólio",
+  "short_name": "Eric Rocha",
+  "description": "Portfólio de Eric Rocha, analista de dados e BI: Power BI, BI em HTML e cases de varejo com dados sintéticos.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
