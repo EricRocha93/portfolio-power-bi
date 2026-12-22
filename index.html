@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="metaThemeColor" content="#10151d">
@@ -63,6 +65,12 @@
   ::selection{background:var(--yellow-bg);color:var(--yellow-ink)}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:4px}
+  .skip-link{position:absolute;left:16px;top:-70px;z-index:100;background:var(--yellow-bg);color:var(--yellow-ink);font-weight:700;font-size:.95rem;padding:12px 18px;border-radius:0 0 10px 10px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:top .15s ease}
+  .skip-link:focus{top:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+  main{display:block}
+  main:focus{outline:none}
+  .fact .v a{display:inline-block;padding:11px 0}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
   h1,h2,h3{line-height:1.14;letter-spacing:-.015em}
 
@@ -76,7 +84,7 @@
   .brand .bars i:nth-child(3){height:20px}
   .brand small{display:block;font-weight:400;font-size:.72rem;color:var(--faint)}
   .nav-links{display:flex;gap:2px;margin-left:auto}
-  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:10px 11px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:11px 11px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
   .nav-links a:hover{color:var(--ink);background:var(--hover)}
   .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 20px;border-radius:9px;min-height:47px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn:active{transform:translateY(1px)}
@@ -84,9 +92,9 @@
   .btn-yellow:hover{background:var(--yellow-bg-hover)}
   .btn-ghost{border-color:var(--line2);color:var(--ink);background:transparent}
   .btn-ghost:hover{background:var(--hover)}
-  .btn-nav{padding:8px 16px;min-height:41px;font-size:.9rem}
+  .btn-nav{padding:9px 16px;min-height:44px;font-size:.9rem}
   .lang{display:flex;background:var(--inset-strong);border:1px solid var(--line);border-radius:9px;padding:3px;flex:none}
-  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;padding:6px 11px;border-radius:6px;cursor:pointer;min-height:36px;min-width:42px}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:6px;cursor:pointer;min-height:44px;min-width:44px}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
   .theme-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--inset-strong);color:var(--muted);cursor:pointer;font-family:inherit}
   .theme-btn:hover{color:var(--ink);background:var(--hover)}
@@ -96,7 +104,7 @@
   :root[data-theme="light"] .theme-btn .icon-moon{display:block}
   @media(max-width:900px){.nav-links{display:none}.nav-in{gap:12px}.lang{margin-left:auto}}
   @media(max-width:560px){.brand{font-size:.97rem}.brand small{display:none}.btn-nav{padding:8px 12px;font-size:.86rem;white-space:nowrap}.wrap{padding:0 17px}.nav-in{gap:9px}}
-  @media(max-width:430px){.btn-nav .btn-nav-text{display:none}.btn-nav{padding:8px 11px}.lang button{padding:6px 9px;min-width:38px}}
+  @media(max-width:430px){.btn-nav .btn-nav-text{display:none}.btn-nav{padding:9px 11px;min-width:44px;justify-content:center}.lang button{padding:8px 10px;min-width:44px}}
 
   .hero{padding:60px 0 54px;border-bottom:1px solid var(--line)}
   .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:center}
@@ -116,7 +124,7 @@
   .dash-head .t{font-weight:700;font-size:.97rem}
   .dash-head .tag{font-size:.72rem;color:var(--yellow);border:1px solid color-mix(in srgb,var(--yellow) 55%,transparent);padding:2px 8px;border-radius:999px}
   .seg{margin-left:auto;max-width:100%;flex-wrap:wrap;display:flex;background:var(--inset-strong);border:1px solid var(--line);border-radius:9px;padding:3px}
-  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:6px;cursor:pointer;min-height:37px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:10px 14px;border-radius:6px;cursor:pointer;min-height:44px}
   .seg button[aria-pressed="true"]{background:var(--yellow-bg);color:var(--yellow-ink)}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
   @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
@@ -159,7 +167,7 @@
   .demo-note{border-left:3px solid var(--yellow);padding:4px 0 4px 18px;color:var(--muted);font-size:.98rem;max-width:46em;margin-bottom:30px}
   .demo-note strong{color:var(--ink)}
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
-  .filters button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.91rem;font-weight:500;padding:9px 17px;border-radius:999px;cursor:pointer;min-height:43px}
+  .filters button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.91rem;font-weight:500;padding:10px 17px;border-radius:999px;cursor:pointer;min-height:44px}
   .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink);font-weight:600}
   .case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
   @media(max-width:700px){.case{padding:23px 18px}}
@@ -270,7 +278,7 @@
 
   .loss-stack{display:flex;height:32px;border-radius:8px;overflow:hidden;margin:12px 0 11px;background:var(--track)}
   .loss-stack i{display:block;height:100%}
-  .loss-stack .seg-id{background:var(--yellow-bg)} .loss-stack .seg-unid{background:var(--violet)}
+  .loss-stack .seg-id{background:var(--yellow-bg)} .loss-stack .seg-unid{background:repeating-linear-gradient(45deg,var(--violet) 0 6px,color-mix(in srgb,var(--violet) 45%,transparent) 6px 12px)}
   .audience{border:1px solid var(--line2);border-radius:14px;padding:24px 26px;margin-bottom:26px;background:var(--panel)}
   @media(max-width:700px){.audience{padding:20px 18px}}
   .audience h3{font-size:1.08rem;font-weight:750;margin-bottom:6px}
@@ -338,7 +346,7 @@
   footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
   .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
   .foot-note{margin-top:12px;max-width:62em;line-height:1.65}
-  footer a{color:var(--muted);text-decoration:none;padding:10px 0;display:inline-block;min-height:40px}
+  footer a{color:var(--muted);text-decoration:none;padding:12px 0;display:inline-block;min-height:44px}
   footer a:hover{color:var(--yellow)}
 
   section[id],article[id]{scroll-margin-top:78px}
@@ -364,15 +372,25 @@
   @media(max-width:760px){.exp-filters{grid-template-columns:minmax(0,1fr)}}
   .exp-group .gl{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
   .exp-group .opts{display:flex;flex-wrap:wrap;gap:7px}
-  .exp-group button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.87rem;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .exp-group button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.87rem;font-weight:500;padding:10px 15px;border-radius:999px;cursor:pointer;min-height:44px}
   .exp-group button[aria-pressed="true"]{background:var(--yellow-bg);border-color:var(--yellow-bg);color:var(--yellow-ink);font-weight:700}
   .exp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
   @media(max-width:760px){.exp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .exp-action{border-left:3px solid var(--yellow);padding:3px 0 3px 16px;color:var(--muted);font-size:.95rem;margin:16px 0 4px;max-width:52em}
   .exp-action strong{color:var(--ink)}
-  .exp-table-wrap{overflow-x:auto}
-  .exp-table{min-width:640px}
-  @media(max-width:700px){.exp-table{min-width:0}.exp-table th:nth-child(2),.exp-table td:nth-child(2),.exp-table th:nth-child(5),.exp-table td:nth-child(5){display:none}}
+  .exp-table-wrap{overflow-x:visible}
+  .exp-table{min-width:0}
+  @media(max-width:700px){
+    .exp-table,.exp-table tbody,.exp-table tr{display:block;width:100%}
+    .exp-table caption{display:block}
+    .exp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+    .exp-table tr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--chip)}
+    .exp-table td{display:flex;justify-content:space-between;align-items:baseline;gap:18px;width:100%;border-bottom:0;padding:4px 0;text-align:right}
+    .exp-table td::before{content:attr(data-label);color:var(--faint);font-size:.74rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;text-align:left;flex:none;padding-top:2px}
+    .exp-table td:first-child{justify-content:flex-start;font-size:.99rem;padding-bottom:8px}
+    .exp-table td:first-child::before{display:none}
+    .exp-table td.num{text-align:right}
+  }
   .exp-empty{color:var(--muted);font-size:.95rem;padding:16px 0 6px}
 
   /* Material baixável + docência/IA */
@@ -399,7 +417,7 @@
     :root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--line:#d5dbe3;--line2:#b9c2cd;--ink:#141a22;--muted:#37424f;--faint:#5a6675;--on-ink:#fff;--yellow:#8a6d00;--yellow-bg:#fff;--yellow-bg-hover:#fff;--yellow-ink:#8a6d00;--teal:#0d7a66;--blue:#2f5f94;--coral:#b34a32;--violet:#5f4a9e;--nav-bg:#fff;--hover:#f4f6f8;--chip:#f4f6f8;--inset:#f4f6f8;--inset-strong:#eef2f6;--track:#d5dbe3;--code-bg:#f4f6f8;--code-ink:#26313f;--shadow:none}
     @page{margin:14mm}
     body{background:#fff;color:var(--ink);font-size:10.5pt;line-height:1.5}
-    nav,.filters,.hero-ctas,.case-index,.exp-filters,.download-card .btn,.contact .row,.dash{display:none!important}
+    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.download-card .btn,.contact .row,.dash{display:none!important}
     .hero{padding:8px 0 20px}.hero-grid{grid-template-columns:minmax(0,1fr)}
     section{padding:24px 0}.case{padding:18px;break-inside:avoid-page}.case[hidden]{display:block}
     .viz,.code,.curve-box,.explorer,.audience,.star,.download-card{background:#f4f6f8;break-inside:avoid-page}
@@ -412,6 +430,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
 
 <nav>
   <div class="wrap nav-in">
@@ -434,13 +454,14 @@
       <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-    <a class="btn btn-yellow btn-nav" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" aria-label="LinkedIn">
+    <a class="btn btn-yellow btn-nav" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
       <span class="btn-nav-text">LinkedIn</span>
     </a>
   </div>
 </nav>
 
+<main id="conteudo" tabindex="-1">
 <header class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
@@ -451,7 +472,7 @@
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos" data-en="See the cases">Ver cases</a>
         <a class="btn btn-ghost" href="data:application/octet-stream;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDU1MzcgPj4Kc3RyZWFtCjAuOTEgMC43NCAwLjE2IHJnIDQ4IDc0NiA0OTkgMi4yIHJlIGYKQlQgL0YyIDI2IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggODAwIFRkIChFcmljIFJvY2hhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDc3NiBUZCAoQW5hbGlzdGEgZGUgRGFkb3MgfCBQb3dlciBCSSwgU1FMIGUgUHl0aG9uIHwgSUEgYXBsaWNhZGEgYSBuZWdcMzYzY2lvcyBlIEJJIG5vIHZhcmVqbyB8IFByb2Zlc3NvciBkZSBQb3dlciBCSSkgVGogRVQKQlQgL0YxIDkuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDQ4IDc2MCBUZCAoT2xcMzU1bXBpYSwgU1AsIEJyYXNpbCBcMjY3IGxpbmtlZGluLmNvbS9pbi9vZXJpY3JvY2hhIFwyNjcgZXJpY3JvY2hhOTMuZ2l0aHViLmlvL3BvcnRmb2xpby1wb3dlci1iaSkgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA3MjAgVGQgKFJFU1VNTykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA3MDEgVGQgKEFuYWxpc3RhIGRlIGRhZG9zIGNvbSA1IGFub3MgZGUgZXhwZXJpXDM1Mm5jaWEsIGZvY28gZW0gQkkgcGFyYSBvIHZhcmVqby4gVHJhYmFsaG8gcHJpbmNpcGFsbWVudGUgY29tIGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjg1LjUgVGQgKFwzNDFyZWEgY29tZXJjaWFsIGRlIHVtYSBvcGVyYVwzNDdcMzQzbyBkZSBzdXBlcm1lcmNhZG8sIGNvbSBhblwzNDFsaXNlcyBxdWUgYXBvaWFtIGNvbXByYWRvcmVzLCBnZXJcMzUybmNpYSBlKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDY3MC4wIFRkIChsaWRlcmFuXDM0N2EgY29tZXJjaWFsIFwyMjcgaW5kaWNhZG9yZXMgc2VndWlkb3MgZGlyZXRhbWVudGUgcG9yIGNlcmNhIGRlIDI1IHBlc3NvYXMsIGVudHJlIGNvbXByYWRvcmVzIGUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjU0LjUgVGQgKGFzc2lzdGVudGVzLiBUZW1hczogY29tcHJhLCB2ZW5kYSwgZXN0b3F1ZSwgc29ydGltZW50bywgcnVwdHVyYSwgcHJvZHV0aXZpZGFkZSBkZSBXTVMsIGRlZmluaVwzNDdcMzQzbyBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA2MzkuMCBUZCAobWV0YXMgY29tZXJjaWFpcywgbmVnb2NpYVwzNDdcMzQzbyBjb20gZm9ybmVjZWRvcmVzIGUgcHJlY2lmaWNhXDM0N1wzNDNvLikgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA2MTAuNSBUZCAoQUNPTVBBTkhBTUVOVE9TIElNUExFTUVOVEFET1MgXChPUEVSQVwzMDdcMzAzTyBERSBTVVBFUk1FUkNBRE9cKSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OTEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1OTEuNSBUZCAoVmVuZGFzIGUgbWFyZ2VtIFwyMjcgcmVjZWl0YSBlIG1hcmdlbSBsYWRvIGEgbGFkbywgbm8gbWVzbW8gcmVjb3J0ZSBlIHBlclwzNTVvZG8sIGNvbW8gbWVkaWRhcyBEQVgpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTc2LjAgVGQgKGF1ZGl0XDM0MXZlaXMsIHBhcmEgYWdpciBlbnF1YW50byBhaW5kYSBkXDM0MSB0ZW1wby4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNTU3LjUgVGQgKFwyMjUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTU3LjUgVGQgKFJ1cHR1cmEgZGUgZXN0b3F1ZSB6ZXJvIHggcnVwdHVyYSBkZSB2ZW5kYXMgXDIyNyBmYWx0YSBpbnN0YWxhZGEgXChzYWxkbyB6ZXJvIGVtIGl0ZW0gYXRpdm9cKSBzZXBhcmFkYSBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1NDIuMCBUZCAoc2FsZG8gcG9zaXRpdm8gc2VtIHZlbmRhIGFsXDM1MW0gZG8gY3JpdFwzNTFyaW8gZGEgY3VydmEgZG8gaXRlbSBuYSBsb2phOyBpdGVucyBjb20gZXN0b3F1ZSB6ZXJvIGZvcmEgZGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTI2LjUgVGQgKGJhc2UgZGEgcnVwdHVyYSBkZSB2ZW5kYXMuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDUwOC4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDUwOC4wIFRkIChDb2JlcnR1cmEgZGUgZXN0b3F1ZSBcMjI3IGRpYXMgZGUgc2FsZG8gcGVsYSB2ZW5kYSBtXDM1MWRpYSBkaVwzNDFyaWEgbnVtYSBqYW5lbGEgbVwzNjN2ZWwgcmVjZW50ZSwgbGlkb3MgY29udHJhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ5Mi41IFRkIChsZWFkIHRpbWUgZSBpbnRlcnZhbG8gZGUgcGVkaWRvczsgZXhjZXNzbyBzaW5hbGl6YWRvIG5hIG91dHJhIHBvbnRhLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA0NzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0NzQuMCBUZCAoUXVlYnJhcyBcMjI3IHBlcmRhIGlkZW50aWZpY2FkYSBcKHJlZ2lzdHJhZGEsIGNvbSBjYXVzYSBjb25oZWNpZGFcKSBzZXBhcmFkYSBkYSBwZXJkYSBuXDM0M28gaWRlbnRpZmljYWRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ1OC41IFRkIChcKGRpZmVyZW5cMzQ3YSBhIG1lbm9yIGVudHJlIGVzdG9xdWUgc2lzdFwzNTJtaWNvIGUgZlwzNTVzaWNvIGFwdXJhZGEgbm8gaW52ZW50XDM0MXJpb1wpLiBRdWVicmEvdmVuZGE6IHBlcmRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ0My4wIFRkICh2YWxvcml6YWRhIGEgY3VzdG8gc29icmUgYSB2ZW5kYSBicnV0YS4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNDI0LjUgVGQgKFJvdGluYTogYXR1YWxpemFcMzQ3XDM0M28gZGlcMzQxcmlhIGRvcyBkYWRvcyBxdWUgYWxpbWVudGF2YW0gZXNzZXMgYWNvbXBhbmhhbWVudG9zLCBjb20gdHJlaW5hbWVudG8gZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0MDkuMCBUZCAoc3Vwb3J0ZSBhb3MgdXN1XDM0MXJpb3MgZG9zIGRhc2hib2FyZHMuKSBUaiBFVApCVCAvRjIgMTEuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDM4MC41IFRkIChET0NcMzEyTkNJQSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAzNjEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAzNjEuNSBUZCAoUHJvZmVzc29yIGRlIFBvd2VyIEJJIGRlc2RlIG1haS8yMDI0LiBFbSAyMDI0LCB0YW1iXDM1MW0gcHJvZmVzc29yIGRlIFBvd2VyIEJJIGUgTVMgUHJvamVjdC4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMzMwLjAgVGQgKEZPUk1BXDMwN1wzMDNPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDMxMS4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDMxMS4wIFRkICgyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gRXhlY3V0aXZhIGVtIEludGVsaWdcMzUybmNpYSBBcnRpZmljaWFsIEFwbGljYWRhIGEgTmVnXDM2M2Npb3MgXDI2NyBFQ0EtVVNQLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyOTIuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyOTIuNSBUZCAoMjAyNVwyMjYyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gUHl0aG9uICsgSUEgcGFyYSBEZXNlbnZvbHZlZG9yZXMgXDI2NyBSb2NrZXRzZWF0LikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyNzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyNzQuMCBUZCAoMjAyMlwyMjYyMDIzIFwyMjcgRGF0YSBTY2llbmNlIFwyNjcgQXdhcmkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDI1NS41IFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDI1NS41IFRkICgyMDIyXDIyNjIwMjMgXDIyNyBFc2NvbGEgRE5DIFwoZ2VzdFwzNDNvIGRlIHByb2pldG9zXCkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDIzNy4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDIzNy4wIFRkICgyMDIxXDIyNjIwMjMgXDIyNyBNQkEgZW0gR2VzdFwzNDNvIGRlIFByb2pldG9zIFwyNjcgVVNQL0VzYWxxLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyMTguNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyMTguNSBUZCAoMjAxNlwyMjYyMDIxIFwyMjcgQmFjaGFyZWxhZG8gZW0gQ2lcMzUybmNpYSBkYSBDb21wdXRhXDM0N1wzNDNvIFwyNjcgVU5FU1AuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDYyIDIwMC4wIFRkIChQdWJsaWNhXDM0N1wzNjVlczogU2NydW0gbmEgaW1wbGFudGFcMzQ3XDM0M28gZGUgZXF1aXBhbWVudG9zIGhvc3BpdGFsYXJlcyBcKE1CQSBVU1AvRVNBTFEsIDIwMjNcKTsgZGV0ZWNcMzQ3XDM0M28pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMjUgMC4zIDAuMzcgcmcgNjIgMTg0LjUgVGQgKGludGVsaWdlbnRlIGRlIHZveiBlbSBzaW5haXMgYWNcMzcyc3RpY29zIFwoVU5FU1AsIDIwMjFcKS4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMTU2LjAgVGQgKEZFUlJBTUVOVEFTIEUgTVwzMTFUT0RPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEzNy4wIFRkIChQb3dlciBCSSBhdmFuXDM0N2FkbyBcKERBWCwgUG93ZXIgUXVlcnksIG1vZGVsYWdlbVwpLCBTUUwgZSBQeXRob24gcGFyYSBjb2xldGEsIHRyYXRhbWVudG8gZSBhdXRvbWFcMzQ3XDM0M28sIEV4Y2VsKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEyMS41IFRkIChlIElBIGFwbGljYWRhIGEgbmVnXDM2M2Npb3MgXDIyNyB1c28gSUEgcGFyYSBjb25zdHJ1aXIgZSB2YWxpZGFyIGFuXDM0MWxpc2VzLCBzaW11bGFcMzQ3XDM2NWVzIGUgcmVjb21lbmRhXDM0N1wzNjVlcy4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggMTA2LjAgVGQgKE1vZGVsYWdlbSBlc3RyZWxhIGUgY29uZmVyXDM1Mm5jaWFzIGRlIHF1YWxpZGFkZSBkZSBkYWRvcy4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggNzcuNSBUZCAoSURJT01BUykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OC41IFRkIChQb3J0dWd1XDM1MnMgbmF0aXZvIFwyNjcgSW5nbFwzNTJzIGludGVybWVkaVwzNDFyaW8pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVGl0bGUgKEVyaWMgUm9jaGEgLSBDdXJyaWN1bG8pIC9BdXRob3IgKEVyaWMgUm9jaGEpID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNTEgMDAwMDAgbiAKMDAwMDAwMDM0OCAwMDAwMCBuIAowMDAwMDAwNDUwIDAwMDAwIG4gCjAwMDAwMDYwMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSIC9JbmZvIDcgMCBSID4+CnN0YXJ0eHJlZgo2MTEzCiUlRU9GCg==" download data-en="Résumé (PDF)">Currículo (PDF)</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
       <p class="hero-meta">
         <span>Olímpia, SP</span><span data-en="grocery retail">varejo alimentar</span><span data-en="Power BI instructor">professor de Power BI</span><span data-en="intermediate English">inglês intermediário</span>
@@ -475,7 +496,8 @@
       </div>
       <div class="chart-box">
         <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span data-en="made-up numbers">números inventados</span></div>
-        <svg class="chart" id="heroChart" viewBox="0 0 520 210" role="img" aria-label="Gráfico de barras da receita no período selecionado" data-en-aria="Bar chart of revenue in the selected period"></svg>
+        <svg class="chart" id="heroChart" viewBox="0 0 520 210" aria-hidden="true"></svg>
+        <p class="sr-only" id="heroChartSummary"></p>
       </div>
       <p class="dash-foot" data-en="A sample of the kind of panel I build. The numbers are made up for demonstration — switch the period above and watch the indicators move, much like a published Power BI report.">Uma amostra do tipo de painel que monto. Os números são inventados para demonstração — troca o período ali em cima e vê os indicadores mudarem, parecido com um relatório publicado no Power BI.</p>
     </div>
@@ -507,7 +529,7 @@
         <div class="fact"><span class="k" data-en="Education">Formação</span><span class="v" data-en-html="Bachelor's in Computer Science — UNESP<small>MBA in Project Management (USP/Esalq) · Executive Education in Artificial Intelligence Applied to Business (ECA-USP)</small>">Bacharelado em Ciência da Computação — UNESP<small>MBA em Gestão de Projetos (USP/Esalq) · Formação Executiva em Inteligência Artificial Aplicada a Negócios (ECA-USP)</small></span></div>
         <div class="fact"><span class="k" data-en="Based in">Onde moro</span><span class="v" data-en-html="Olímpia, São Paulo<small>Brazil</small>">Olímpia, São Paulo<small>Brasil</small></span></div>
         <div class="fact"><span class="k" data-en="Languages">Idiomas</span><span class="v" data-en-html="Native Portuguese<small>Intermediate English</small>">Português nativo<small>Inglês intermediário</small></span></div>
-        <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
+        <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
       </div>
     </div>
   </div>
@@ -592,14 +614,15 @@
             <div class="mini-kpi"><div class="l" data-en="Average basket">Ticket médio</div><div class="v">R$ 118</div><div class="d down">▼ 2,1%</div></div>
           </div>
           <div class="vt2"><b data-en="Gross margin by category">Margem bruta por categoria</b><span>%</span></div>
-          <svg class="chart" id="chartCategorias" viewBox="0 0 520 300" role="img" aria-label="Gráfico de barras horizontais com a margem bruta por categoria" data-en-aria="Horizontal bar chart of gross margin by category"></svg>
+          <svg class="chart" id="chartCategorias" viewBox="0 0 520 300" aria-hidden="true"></svg>
+          <p class="sr-only" data-en="Chart summary (synthetic data): gross margin by category, target 24%. Above target: Produce 31.2%, Bakery 28.4% and Meat 26.1%. Below target: Grocery 22.8%, Beverages 21.5%, Cleaning 19.9% and Dairy and cold cuts 18.3%.">Resumo do gráfico (dados sintéticos): margem bruta por categoria, meta de 24%. Acima da meta: Hortifrúti 31,2%, Padaria 28,4% e Açougue 26,1%. Abaixo da meta: Mercearia 22,8%, Bebidas 21,5%, Limpeza 19,9% e Frios e laticínios 18,3%.</p>
           <div class="legend">
-            <span data-en-html="<i style='background:var(--yellow-bg)'></i>Above target (24%)"><i style="background:var(--yellow-bg)"></i>Acima da meta (24%)</span>
-            <span data-en-html="<i style='background:var(--coral)'></i>Below target"><i style="background:var(--coral)"></i>Abaixo da meta</span>
+            <span data-en-html="<i style='background:var(--yellow-bg)'></i><span aria-hidden='true'>▲</span> Above target (24%)"><i style="background:var(--yellow-bg)"></i><span aria-hidden="true">▲</span> Acima da meta (24%)</span>
+            <span data-en-html="<i style='background:var(--coral)'></i><span aria-hidden='true'>▼</span> Below target"><i style="background:var(--coral)"></i><span aria-hidden="true">▼</span> Abaixo da meta</span>
           </div>
           <table class="rank">
             <caption data-en="Category ranking (demo)">Ranking de categorias (demonstrativo)</caption>
-            <thead><tr><th data-en="Category">Categoria</th><th class="num" data-en="Revenue">Receita</th><th class="num" data-en="Margin">Margem</th></tr></thead>
+            <thead><tr><th scope="col" data-en="Category">Categoria</th><th scope="col" class="num" data-en="Revenue">Receita</th><th scope="col" class="num" data-en="Margin">Margem</th></tr></thead>
             <tbody>
               <tr><td><b data-en="Produce">Hortifrúti</b></td><td class="num">R$ 0,71 mi</td><td class="num">31,2%</td></tr>
               <tr><td><b data-en="Grocery">Mercearia</b></td><td class="num">R$ 1,38 mi</td><td class="num">22,8%</td></tr>
@@ -698,35 +721,36 @@
             <span data-en-html="Curve: <b>A · B · C</b>">Curva: <b>A · B · C</b></span>
           </div>
           <div class="mini-kpis">
-            <div class="mini-kpi"><div class="l" data-en="Active items, zero stock">Itens ativos zerados</div><div class="v">3,6%</div><div class="d down" data-en="supply">abastecimento</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Active items, zero stock">Itens ativos zerados</div><div class="v">3,6%</div><div class="d down" data-en="✕ supply">✕ abastecimento</div></div>
             <div class="mini-kpi"><div class="l" data-en="Sales stockout items">Itens em ruptura de vendas</div><div class="v">128</div><div class="d" data-en="check in store">conferir na loja</div></div>
             <div class="mini-kpi"><div class="l" data-en="Of those, A-curve">Desses, curva A</div><div class="v">21</div><div class="d" data-en="priority">prioridade</div></div>
           </div>
           <div class="vt2"><b data-en="Cross-reading: stock × sales">Leitura cruzada: estoque × venda</b><span data-en="limit by store curve">limite por curva na loja</span></div>
-          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda" data-en-aria="Cross-reading matrix of stock and sales">
+          <div class="matrix">
             <span class="mh"></span>
             <span class="mh col" data-en="Sold">Vendeu</span>
             <span class="mh col" data-en="Days without sale by curve criterion">Dias sem venda pelo critério da curva</span>
             <span class="mh" data-en="Zero stock">Estoque zero</span>
             <div class="cell" data-en-html="<b>Sold out</b>It sold and hit zero. Replenish before it becomes a shortage."><b>Vendeu e acabou</b>Teve saída e zerou. Repor antes que vire falta.</div>
-            <div class="cell alert" data-en-html="<b>Zero-stock stockout</b>No stock, no sale. Order and supply."><b>Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
+            <div class="cell alert" data-en-html="<b><span aria-hidden='true'>✕</span> Zero-stock stockout</b>No stock, no sale. Order and supply."><b><span aria-hidden="true">✕</span> Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
             <span class="mh" data-en="Positive stock">Estoque positivo</span>
-            <div class="cell ok" data-en-html="<b>As expected</b>Has stock and is moving. That's the norm."><b>Situação esperada</b>Tem saldo e está girando. É o esperado.</div>
-            <div class="cell investigate" data-en-html="<b>Sales stockout</b>Has stock, doesn't sell. Check shelf, back room, physical stock."><b>Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
+            <div class="cell ok" data-en-html="<b><span aria-hidden='true'>✓</span> As expected</b>Has stock and is moving. That's the norm."><b><span aria-hidden="true">✓</span> Situação esperada</b>Tem saldo e está girando. É o esperado.</div>
+            <div class="cell investigate" data-en-html="<b><span aria-hidden='true'>⚠︎</span> Sales stockout</b>Has stock, doesn't sell. Check shelf, back room, physical stock."><b><span aria-hidden="true">⚠︎</span> Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
           </div>
           <div class="vt2"><b data-en="Active items with zero stock, by week">Itens ativos com estoque zero, por semana</b><span>%</span></div>
-          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha demonstrativo do percentual de itens ativos com estoque zero" data-en-aria="Demonstrative line chart of the percentage of active items at zero stock"></svg>
+          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" aria-hidden="true"></svg>
+          <p class="sr-only" data-en="Chart summary (synthetic data): active items at zero stock fell from 7.8% in week 1 to 3.6% in week 12, below the illustrative 4% reference in the last two weeks.">Resumo do gráfico (dados sintéticos): os itens ativos com estoque zero caíram de 7,8% na semana 1 para 3,6% na semana 12, abaixo da referência ilustrativa de 4% nas duas últimas semanas.</p>
           <div class="legend">
-            <span data-en-html="<i style='background:var(--teal)'></i>% of active items at zero"><i style="background:var(--teal)"></i>% de itens ativos com saldo zero</span>
-            <span data-en-html="<i style='background:var(--coral)'></i>Illustrative reference (4%)"><i style="background:var(--coral)"></i>Referência ilustrativa (4%)</span>
+            <span data-en-html="<i style='background:var(--teal)'></i><span aria-hidden='true'>—</span> % of active items at zero"><i style="background:var(--teal)"></i><span aria-hidden="true">—</span> % de itens ativos com saldo zero</span>
+            <span data-en-html="<i style='background:var(--coral)'></i><span aria-hidden='true'>- -</span> Illustrative reference (4%)"><i style="background:var(--coral)"></i><span aria-hidden="true">- -</span> Referência ilustrativa (4%)</span>
           </div>
           <table class="rank">
             <caption data-en="Actionable list (demo)">Lista acionável (demonstrativa)</caption>
-            <thead><tr><th data-en="Item">Item</th><th data-en="Situation">Situação</th><th class="num" data-en="Curve">Curva</th></tr></thead>
+            <thead><tr><th scope="col" data-en="Item">Item</th><th scope="col" data-en="Situation">Situação</th><th scope="col" class="num" data-en="Curve">Curva</th></tr></thead>
             <tbody>
-              <tr><td><b data-en="Item A — grocery">Item A — mercearia</b></td><td><span class="pill coral" data-en="zero stock">estoque zero</span></td><td class="num">A</td></tr>
-              <tr><td><b data-en="Item B — dairy">Item B — laticínios</b></td><td><span class="pill blue" data-en="stock, no sale">saldo sem venda</span></td><td class="num">A</td></tr>
-              <tr><td><b data-en="Item C — cleaning">Item C — limpeza</b></td><td><span class="pill blue" data-en="stock, no sale">saldo sem venda</span></td><td class="num">B</td></tr>
+              <tr><td><b data-en="Item A — grocery">Item A — mercearia</b></td><td><span class="pill coral" data-en-html="<span aria-hidden='true'>✕</span> zero stock"><span aria-hidden="true">✕</span> estoque zero</span></td><td class="num">A</td></tr>
+              <tr><td><b data-en="Item B — dairy">Item B — laticínios</b></td><td><span class="pill blue" data-en-html="<span aria-hidden='true'>⚠︎</span> stock, no sale"><span aria-hidden="true">⚠︎</span> saldo sem venda</span></td><td class="num">A</td></tr>
+              <tr><td><b data-en="Item C — cleaning">Item C — limpeza</b></td><td><span class="pill blue" data-en-html="<span aria-hidden='true'>⚠︎</span> stock, no sale"><span aria-hidden="true">⚠︎</span> saldo sem venda</span></td><td class="num">B</td></tr>
             </tbody>
           </table>
           <p class="viz-note" data-en="Exact limits per curve and the chart percentages aren't on this page — what I show is the tracker's logic.">Os limites exatos por curva e os percentuais do gráfico não estão nesta página — o que mostro é a lógica do acompanhamento.</p>
@@ -782,13 +806,14 @@
           <div class="mini-kpi"><div class="l" data-en="Sales stockout">Ruptura de vendas</div><div class="v" id="expVendas">–</div><div class="d" data-en="stock, no sale — check in store">saldo sem venda — conferir na loja</div></div>
           <div class="mini-kpi"><div class="l" data-en="A-curve in trouble">Curva A em problema</div><div class="v" id="expPrioridade">–</div><div class="d" data-en="attack these first">atacar primeiro</div></div>
         </div>
+        <p class="sr-only" id="expSummary"></p>
         <div class="exp-table-wrap">
           <table class="rank exp-table">
             <caption data-en="Actionable list — synthetic items, sorted by curve">Lista acionável — itens sintéticos, ordenados por curva</caption>
             <thead><tr>
-              <th data-en="Item">Item</th><th data-en="Store">Loja</th><th data-en="Category">Categoria</th>
-              <th class="num" data-en="Curve">Curva</th><th class="num" data-en="Stock (units)">Saldo (un.)</th>
-              <th data-en="Reading">Leitura</th><th data-en="Action">Ação</th>
+              <th scope="col" data-en="Item">Item</th><th scope="col" data-en="Store">Loja</th><th scope="col" data-en="Category">Categoria</th>
+              <th scope="col" class="num" data-en="Curve">Curva</th><th scope="col" class="num" data-en="Stock (units)">Saldo (un.)</th>
+              <th scope="col" data-en="Reading">Leitura</th><th scope="col" data-en="Action">Ação</th>
             </tr></thead>
             <tbody id="expRows"></tbody>
           </table>
@@ -852,19 +877,20 @@
           </div>
           <div class="mini-kpis">
             <div class="mini-kpi"><div class="l" data-en="Median coverage">Cobertura mediana</div><div class="v" data-en="16 days">16 dias</div><div class="d" data-en="whole assortment">mix inteiro</div></div>
-            <div class="mini-kpi"><div class="l" data-en="Below lead time">Abaixo do lead time</div><div class="v">47</div><div class="d down" data-en="items at risk">itens em risco</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Below lead time">Abaixo do lead time</div><div class="v">47</div><div class="d down" data-en="⚠︎ items at risk">⚠︎ itens em risco</div></div>
             <div class="mini-kpi"><div class="l" data-en="In excess">Em excesso</div><div class="v">93</div><div class="d" data-en="items overstocked">itens estocados demais</div></div>
           </div>
           <div class="vt2"><b data-en="Median coverage by store curve">Cobertura mediana por curva na loja</b><span data-en="days">dias</span></div>
           <div id="coberturaList"></div>
+          <p class="sr-only" data-en="Summary (synthetic data): median stock coverage of 9 days for A-curve items, 18 days for B-curve and 41 days for C-curve.">Resumo (dados sintéticos): cobertura mediana de 9 dias nos itens de curva A, 18 dias na curva B e 41 dias na curva C.</p>
           <p class="viz-note" data-en="The expected shape: A-curve items turn fast and run on few days of stock; C-curve items accumulate long coverage. The panel hunts for the item out of pattern for its own curve. Days here are illustrative, not target bands.">O desenho esperado: item de curva A gira rápido e trabalha com poucos dias de saldo; o de curva C acumula cobertura longa. O painel procura o item fora do padrão da própria curva. Os dias aqui são ilustrativos, não faixas-alvo.</p>
           <table class="rank">
             <caption data-en="Shortest slack over lead time (demo)">Menor folga sobre o lead time (demonstrativo)</caption>
-            <thead><tr><th data-en="Item">Item</th><th class="num" data-en="Coverage">Cobertura</th><th class="num" data-en="Slack">Folga</th></tr></thead>
+            <thead><tr><th scope="col" data-en="Item">Item</th><th scope="col" class="num" data-en="Coverage">Cobertura</th><th scope="col" class="num" data-en="Slack">Folga</th></tr></thead>
             <tbody>
-              <tr><td><b data-en="Item D — meat">Item D — açougue</b></td><td class="num" data-en="4 days">4 dias</td><td class="num down" data-en="−2 days">−2 dias</td></tr>
-              <tr><td><b data-en="Item E — bakery">Item E — padaria</b></td><td class="num" data-en="6 days">6 dias</td><td class="num down" data-en="−1 day">−1 dia</td></tr>
-              <tr><td><b data-en="Item F — beverages">Item F — bebidas</b></td><td class="num" data-en="58 days">58 dias</td><td class="num"><span class="pill yellow" data-en="excess">excesso</span></td></tr>
+              <tr><td><b data-en="Item D — meat">Item D — açougue</b></td><td class="num" data-en="4 days">4 dias</td><td class="num down" data-en="▼ −2 days">▼ −2 dias</td></tr>
+              <tr><td><b data-en="Item E — bakery">Item E — padaria</b></td><td class="num" data-en="6 days">6 dias</td><td class="num down" data-en="▼ −1 day">▼ −1 dia</td></tr>
+              <tr><td><b data-en="Item F — beverages">Item F — bebidas</b></td><td class="num" data-en="58 days">58 dias</td><td class="num"><span class="pill yellow" data-en-html="<span aria-hidden='true'>▲</span> excess"><span aria-hidden="true">▲</span> excesso</span></td></tr>
             </tbody>
           </table>
           <p class="viz-note" data-en="The averaging window's length and the days above aren't the operation's — what I show is the logic.">A duração da janela da venda média e os dias acima não são os da operação — o que mostro é a lógica.</p>
@@ -940,17 +966,18 @@
             <div class="mini-kpi"><div class="l" data-en="Total loss">Perda total</div><div class="v">1,10%</div><div class="d" data-en="of gross sales · 44% with no recorded cause">da venda bruta · 44% sem causa lançada</div></div>
           </div>
           <div class="vt2"><b data-en="Total loss composition">Composição da perda total</b><span data-en="% of gross sales">% da venda bruta</span></div>
-          <div class="loss-stack" role="img" aria-label="Barra de composição demonstrativa da perda total: identificada 0,62% e não identificada 0,48% da venda bruta" data-en-aria="Demonstrative composition bar of total loss: identified 0.62% and unidentified 0.48% of gross sales">
+          <div class="loss-stack" aria-hidden="true">
             <i class="seg-id" style="width:56%"></i>
             <i class="seg-unid" style="width:44%"></i>
           </div>
+          <p class="sr-only" data-en="Summary (synthetic data): total loss of 1.10% of gross sales — 0.62% identified, recorded with a cause (56% of the loss), and 0.48% unidentified, from the inventory difference (44% of the loss).">Resumo (dados sintéticos): perda total de 1,10% da venda bruta — 0,62% identificada, lançada com causa (56% da perda), e 0,48% não identificada, da diferença de inventário (44% da perda).</p>
           <div class="legend">
             <span data-en-html="<i style='background:var(--yellow-bg)'></i>Identified — recorded, with cause"><i style="background:var(--yellow-bg)"></i>Identificada — lançada, com causa</span>
-            <span data-en-html="<i style='background:var(--violet)'></i>Unidentified — inventory difference"><i style="background:var(--violet)"></i>Não identificada — diferença de inventário</span>
+            <span data-en-html="<i style='background:repeating-linear-gradient(45deg,var(--violet) 0 3px,transparent 3px 6px)'></i>Unidentified — inventory difference (hatched)"><i style="background:repeating-linear-gradient(45deg,var(--violet) 0 3px,transparent 3px 6px)"></i>Não identificada — diferença de inventário (hachurada)</span>
           </div>
           <table class="rank">
             <caption data-en="Identified loss by recorded reason (demo)">Perda identificada por motivo lançado (demonstrativo)</caption>
-            <thead><tr><th data-en="Reason">Motivo</th><th class="num" data-en="Share">Participação</th></tr></thead>
+            <thead><tr><th scope="col" data-en="Reason">Motivo</th><th scope="col" class="num" data-en="Share">Participação</th></tr></thead>
             <tbody>
               <tr><td><b data-en="Expiry">Vencimento</b></td><td class="num">38%</td></tr>
               <tr><td><b data-en="Damage / packaging">Avaria / embalagem</b></td><td class="num">27%</td></tr>
@@ -991,7 +1018,7 @@
       <div class="star">
         <h3 data-en="Star schema (generic shape)">Modelo estrela (desenho genérico)</h3>
         <p class="sub" data-en="Facts in the center, dimensions around them.">Fatos no centro, dimensões ao redor.</p>
-        <div class="star-diagram" role="img" aria-label="Diagrama de modelo estrela: fatos de vendas e de estoque no centro, ligados às dimensões produto, loja e tempo" data-en-aria="Star schema diagram: sales and stock facts in the center, linked to product, store and time dimensions">
+        <div class="star-diagram">
           <div class="dim"><b data-en="Product">Produto</b><span data-en="category · department · curve">categoria · seção · curva</span></div>
           <div class="star-mid">
             <div class="factbox"><b data-en="Sales fact">Fato vendas</b><span data-en="quantity · revenue · margin">quantidade · receita · margem</span></div>
@@ -1162,7 +1189,7 @@
     <h2 data-en="Want to talk about data, BI or grocery retail?">Quer conversar sobre dados, BI ou varejo?</h2>
     <p data-en="If you work in grocery retail and you're tired of deciding in the dark — or just want to swap ideas about Power BI — reach me on LinkedIn. That's where I reply.">Se você trabalha com supermercado e está cansado de decidir no escuro — ou só quer trocar ideia sobre Power BI — me chama no LinkedIn. Respondo por lá.</p>
     <div class="row">
-      <a class="btn btn-yellow" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">
+      <a class="btn btn-yellow" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
         linkedin.com/in/oericrocha
       </a>
@@ -1170,6 +1197,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot-in">
@@ -1177,7 +1205,7 @@
     <span>
       <a href="?lang=pt" data-lang-link="pt" data-en="Portuguese version">Versão em português</a> ·
       <a href="?lang=en" data-lang-link="en" data-en="English version">English version</a> ·
-      <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </span>
   </div>
   <p class="wrap foot-note" data-en="A quick privacy note: this page has no form, no tracking cookies and no analytics — I don't collect data from visitors. The charts use synthetic, demonstrative numbers, and no internal company data appears here. To talk to me, LinkedIn is the way.">Uma nota rápida de privacidade: esta página não tem formulário, cookies de rastreamento nem analytics — eu não coleto dados de quem visita. Os gráficos usam números sintéticos, de demonstração, e nenhum dado interno de empresa aparece aqui. Para falar comigo, é pelo LinkedIn.</p>
@@ -1285,6 +1313,27 @@
     setDelta("kMargemD", p.margemD[lang], p.margemUp);
     setDelta("kTicketD", p.ticketD[lang], p.ticketUp);
     drawBars(document.getElementById("heroChart"), p.labels[lang], p.values);
+    var sum = document.getElementById("heroChartSummary");
+    if (sum) {
+      var periodName = {mes:{pt:"mês",en:"month"},tri:{pt:"trimestre",en:"quarter"},ano:{pt:"ano",en:"year"}}[key][lang];
+      var loc = function(v){ return lang === "en" ? v.replace(",", ".") : v; };
+      var dir = function(up, d){
+        var v = d.replace(/[▲▼]\s*/, "");
+        return (lang === "pt" ? (up ? "alta de " : "queda de ") : (up ? "up " : "down ")) + v;
+      };
+      var parts = p.labels[lang].map(function(l, i){
+        return l + " " + num(p.values[i], p.values[i] < 10 ? 2 : 1);
+      }).join("; ");
+      sum.textContent = lang === "pt"
+        ? "Resumo do painel (números inventados), período: " + periodName + ". Receita " + loc(p.receita) +
+          " (" + dir(p.receitaUp, p.receitaD.pt) + "); margem bruta " + loc(p.margem) +
+          " (" + dir(p.margemUp, p.margemD.pt) + "); ticket médio " + loc(p.ticket) +
+          " (" + dir(p.ticketUp, p.ticketD.pt) + "). " + p.title.pt + ", em milhões de reais: " + parts + "."
+        : "Panel summary (made-up numbers), period: " + periodName + ". Revenue " + loc(p.receita) +
+          " (" + dir(p.receitaUp, p.receitaD.en) + "); gross margin " + loc(p.margem) +
+          " (" + dir(p.margemUp, p.margemD.en) + "); average basket " + loc(p.ticket) +
+          " (" + dir(p.ticketUp, p.ticketD.en) + "). " + p.title.en + ", in millions of reais: " + parts + ".";
+    }
   }
   var segBtns = document.querySelectorAll(".seg button");
   segBtns.forEach(function(b){
@@ -1310,7 +1359,7 @@
       svg.appendChild(el("rect",{x:padL,y:y+4,width:plotW,height:20,rx:5,fill:pal().track}));
       svg.appendChild(el("rect",{x:padL,y:y+4,width:bw,height:20,rx:5,
         fill: d[1] >= meta ? pal().hiFill : pal().coral, opacity:.92}));
-      svg.appendChild(txt(padL+bw+9, y+19, num(d[1],1)+"%", pal().ink, 13, "start", true));
+      svg.appendChild(txt(padL+bw+9, y+19, num(d[1],1)+"% "+(d[1] >= meta ? "▲" : "▼"), pal().ink, 13, "start", true));
     });
     svg.appendChild(el("line",{x1:metaX,x2:metaX,y1:6,y2:top+data.length*rowH-6,
       stroke:pal().teal,"stroke-width":1.6,"stroke-dasharray":"5 4"}));
@@ -1387,9 +1436,9 @@
     hortifruti:{pt:"Hortifrúti",en:"Produce"}
   };
   var EXP_READ = {
-    zero:{pt:'<span class="pill coral">estoque zero</span>',en:'<span class="pill coral">zero stock</span>'},
-    vendas:{pt:'<span class="pill blue">saldo sem venda</span>',en:'<span class="pill blue">stock, no sale</span>'},
-    ok:{pt:'<span class="pill teal">girando normal</span>',en:'<span class="pill teal">selling normally</span>'}
+    zero:{pt:'<span class="pill coral"><span aria-hidden="true">✕</span> estoque zero</span>',en:'<span class="pill coral"><span aria-hidden="true">✕</span> zero stock</span>'},
+    vendas:{pt:'<span class="pill blue"><span aria-hidden="true">⚠︎</span> saldo sem venda</span>',en:'<span class="pill blue"><span aria-hidden="true">⚠︎</span> stock, no sale</span>'},
+    ok:{pt:'<span class="pill teal"><span aria-hidden="true">✓</span> girando normal</span>',en:'<span class="pill teal"><span aria-hidden="true">✓</span> selling normally</span>'}
   };
   var EXP_ACT = {
     zero:{pt:"Abastecer: revisar pedido e prazo",en:"Supply: review order and lead time"},
@@ -1416,15 +1465,26 @@
       zero + (rows.length ? " (" + num(zero / rows.length * 100, 0) + "%)" : "");
     document.getElementById("expVendas").textContent = vendas;
     document.getElementById("expPrioridade").textContent = prio;
+    var LBL = {
+      loja:{pt:"Loja",en:"Store"}, categoria:{pt:"Categoria",en:"Category"},
+      curva:{pt:"Curva",en:"Curve"}, saldo:{pt:"Saldo (un.)",en:"Stock (units)"},
+      leitura:{pt:"Leitura",en:"Reading"}, acao:{pt:"Ação",en:"Action"}
+    };
     host.innerHTML = rows.map(function(it){
       return "<tr><td><b>" + (lang === "pt" ? it[0] : it[1]) + "</b></td>" +
-        "<td>" + (lang === "pt" ? "Loja " : "Store ") + it[2] + "</td>" +
-        "<td>" + EXP_CATS[it[3]][lang] + "</td>" +
-        '<td class="num">' + it[4] + "</td>" +
-        '<td class="num">' + it[5] + "</td>" +
-        "<td>" + EXP_READ[it[6]][lang] + "</td>" +
-        "<td>" + EXP_ACT[it[6]][lang] + "</td></tr>";
+        '<td data-label="' + LBL.loja[lang] + '">' + (lang === "pt" ? "Loja " : "Store ") + it[2] + "</td>" +
+        '<td data-label="' + LBL.categoria[lang] + '">' + EXP_CATS[it[3]][lang] + "</td>" +
+        '<td class="num" data-label="' + LBL.curva[lang] + '">' + it[4] + "</td>" +
+        '<td class="num" data-label="' + LBL.saldo[lang] + '">' + it[5] + "</td>" +
+        '<td data-label="' + LBL.leitura[lang] + '">' + EXP_READ[it[6]][lang] + "</td>" +
+        '<td data-label="' + LBL.acao[lang] + '">' + EXP_ACT[it[6]][lang] + "</td></tr>";
     }).join("");
+    var es = document.getElementById("expSummary");
+    if (es) es.textContent = lang === "pt"
+      ? "Resumo do explorador (itens sintéticos): " + rows.length + " itens no recorte; " + zero +
+        " com estoque zero; " + vendas + " em ruptura de vendas; " + prio + " de curva A em problema."
+      : "Explorer summary (synthetic items): " + rows.length + " items in the cut; " + zero +
+        " at zero stock; " + vendas + " in sales stockout; " + prio + " A-curve items in trouble.";
     document.getElementById("expEmpty").hidden = rows.length > 0;
     var msg;
     if (!rows.length) msg = {pt:"<strong>Leitura:</strong> recorte vazio — nenhum item sintético nessa combinação.",
