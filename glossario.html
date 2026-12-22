@@ -327,3 +327,27 @@ while(n=w.nextNode()){
 }
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+if(new URLSearchParams(location.search).get("lang")!=="en")return;
+var P=[
+["Ver no case de ruptura →","See it in the stockout case →"],
+["Ver no case de cobertura →","See it in the coverage case →"],
+["Ver no case de perdas →","See it in the shrinkage case →"],
+["Ver no case de vendas e margem →","See it in the sales and margin case →"],
+["Analista de Dados e BI","Data and BI Analyst"],
+["Olímpia/SP ·","Olímpia/SP, Brazil ·"],
+["Voltar ao portfólio","Back to the portfolio"]
+];
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+ var p=n.parentNode;
+ if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")continue;
+ var v=n.nodeValue;
+ P.forEach(function(pair){v=v.split(pair[0]).join(pair[1]);});
+ if(v!==n.nodeValue)n.nodeValue=v;
+}
+})();
+</script>
