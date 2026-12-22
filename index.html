@@ -155,6 +155,27 @@
   .abc-row .bar i{display:block;height:100%;border-radius:5px}
   .abc-row .pct{font-family:"IBM Plex Mono";text-align:right;color:var(--muted);font-size:.83rem}
   .abc-row .nm{display:block;color:var(--muted);font-size:.86rem;margin-bottom:6px}
+  .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .rupture-types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;margin-bottom:28px}
+  @media(max-width:760px){.rupture-types{grid-template-columns:minmax(0,1fr);gap:22px}}
+  .rupture-type{border-top:2px solid var(--line2);padding-top:15px}
+  .rupture-type.zero{border-top-color:var(--coral)}
+  .rupture-type.vendas{border-top-color:var(--blue)}
+  .rupture-type h4{font-size:1rem;margin-bottom:8px}
+  .rupture-type p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
+  .rupture-type p strong{color:var(--ink);font-weight:600}
+  .rupture-type .formula{font-family:"IBM Plex Mono";font-size:.8rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-bottom:10px;overflow-wrap:anywhere}
+  .rupture-type .action{font-size:.93rem}
+  .rupture-type .action b{color:var(--yellow);font-weight:600}
+  .matrix{display:grid;grid-template-columns:86px 1fr 1fr;gap:6px;margin:4px 0 20px;font-size:.82rem;line-height:1.45}
+  .matrix .mh{color:var(--faint);font-weight:600;display:flex;align-items:center;padding:4px 2px}
+  .matrix .mh.col{justify-content:center;text-align:center}
+  .matrix .cell{border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--muted);background:rgba(190,205,225,.04)}
+  .matrix .cell b{display:block;color:var(--ink);font-size:.86rem;margin-bottom:3px}
+  .matrix .cell.alert{border-color:rgba(224,122,99,.5);background:rgba(224,122,99,.09)}
+  .matrix .cell.investigate{border-color:rgba(122,167,217,.5);background:rgba(122,167,217,.09)}
+  .matrix .cell.ok{border-color:rgba(63,191,169,.4);background:rgba(63,191,169,.07)}
+  @media(max-width:480px){.matrix{grid-template-columns:64px 1fr 1fr;font-size:.76rem}.matrix .cell{padding:8px}.matrix .cell b{font-size:.8rem}}
 
   .steps{max-width:860px}
   .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -216,7 +237,7 @@
       <p class="hello">Olá, eu sou o Eric.</p>
       <h1>Trabalho com dados para responder perguntas bem concretas da <em>operação.</em></h1>
       <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, preços, promoções — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
-      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Aqui embaixo mostro como isso funciona na prática.</p>
+      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Um exemplo real: no <strong>Iquegami Supermercados</strong>, implementei o acompanhamento da ruptura de estoque zero e da ruptura de vendas — dois problemas que parecem iguais, mas pedem ações bem diferentes. Conto isso aqui embaixo.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos">Ver os exemplos</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Meu LinkedIn</a>
@@ -265,7 +286,7 @@
     <div class="about-grid">
       <div>
         <p>Minha formação é em <strong>Ciência da Computação</strong>, e nos últimos <strong>5 anos</strong> venho trabalhando com análise de dados e BI. Com o tempo, fui percebendo que a parte difícil raramente é o gráfico. É entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong> (meu perfil está associado à <strong>Iquegami Supermercados</strong>). As perguntas que aparecem são bem pé no chão: a margem caiu em qual categoria? Por que tal item vive faltando no sábado de manhã? Aquela promoção do encarte vendeu mais ou só deu desconto em quem já ia comprar?</p>
+        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong> (meu perfil está associado à <strong>Iquegami Supermercados</strong>). As perguntas que aparecem são bem pé no chão: a margem caiu em qual categoria? Por que tal item vive faltando no sábado de manhã? Aquela promoção do encarte vendeu mais ou só deu desconto em quem já ia comprar? Foi tentando responder a uma dessas perguntas que implementei, no Iquegami, o acompanhamento separado da <strong>ruptura de estoque zero</strong> e da <strong>ruptura de vendas</strong> — porque item zerado no sistema e item com saldo que não vende são problemas diferentes, e misturar os dois num índice só esconde onde agir.</p>
         <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
@@ -284,11 +305,11 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where">Exemplos do meu trabalho</p>
-      <h2>Três painéis que eu montaria para um supermercado</h2>
-      <p>Em vez de só listar ferramentas, preferi mostrar três situações comuns do varejo e como eu estruturaria um dashboard para cada uma: de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado.</p>
+      <h2>Três painéis — um deles implementado de verdade</h2>
+      <p>Em vez de só listar ferramentas, preferi mostrar três situações comuns do varejo e como eu estruturo um dashboard para cada uma: de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. O segundo, o de ruptura, é um trabalho que implementei no Iquegami Supermercados.</p>
     </div>
 
-    <p class="demo-note"><strong>Um aviso honesto:</strong> esses três exemplos eu montei para este portfólio, com dados sintéticos de um supermercado fictício. Os números não são de nenhuma empresa real. O que é real aqui é o método — é assim que eu trabalho.</p>
+    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três exemplos são sintéticos, de um supermercado fictício — nenhum número aqui é de empresa real, nem do Iquegami. O que é real é o método e, no caso da ruptura, a implementação que fiz lá.</p>
 
     <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
@@ -344,43 +365,78 @@
     <article class="case" data-area="estoque">
       <div class="case-top">
         <span class="case-num">02</span>
-        <h3>Estoque, giro e o produto que falta na prateleira</h3>
-        <span class="area">operação</span>
+        <h3>Ruptura de estoque zero × ruptura de vendas</h3>
+        <span class="real-tag">implementei no Iquegami</span>
+        <span class="area">operação · Iquegami Supermercados</span>
       </div>
-      <p class="problem">Todo supermercado conhece essa cena: o item que mais vende <strong>falta na gôndola</strong>, enquanto no depósito tem produto parado há meses ocupando espaço e dinheiro. Sem acompanhar isso todo dia, a ruptura só aparece no inventário — quando a venda já foi perdida faz tempo.</p>
+      <p class="problem">Esse aqui não é só um exemplo de portfólio: <strong>implementei esse acompanhamento no Iquegami Supermercados</strong>. A ideia central é separar duas coisas que costumam ser jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — aí o problema é de abastecimento. Ou pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. Se os dois viram um índice só, ninguém sabe onde agir, e a cobrança cai no setor errado.</p>
+
+      <div class="rupture-types">
+        <div class="rupture-type zero">
+          <h4>1. Ruptura de estoque zero</h4>
+          <p>O item está <strong>ativo no mix da loja, mas o saldo de estoque é zero</strong>. É a indisponibilidade objetiva: não tem produto para vender, ponto. A conversa aqui é com compra e abastecimento — <strong>lead time do fornecedor, ponto de pedido, estoque mínimo e reposição</strong>.</p>
+          <div class="formula">% estoque zero = itens ativos com saldo zero ÷ total de itens ativos</div>
+          <p>Esse percentual sozinho engana: a mesma proporção de itens zerados pesa bem menos na cauda longa do mix do que nos itens de curva A. Por isso a leitura precisa ser <strong>ponderada por curva ABC, venda média e margem</strong> — é isso que diz por onde começar.</p>
+          <p class="action"><b>Ação:</b> abastecer. Revisar pedido, prazo e ponto de reposição dos itens que mais fazem falta.</p>
+        </div>
+        <div class="rupture-type vendas">
+          <h4>2. Ruptura de vendas</h4>
+          <p>O item está ativo, <strong>tem saldo positivo, mas não vende</strong> há mais tempo do que o esperado para o giro dele. O sistema jura que o produto existe; a venda diz que, para o cliente, ele não está lá. Isso levanta outras hipóteses: <strong>falta de exposição na gôndola, produto preso no depósito, estoque fantasma</strong> (saldo no sistema diferente do físico), <strong>localização ou planograma, cadastro ou preço</strong>.</p>
+          <div class="formula">ruptura de vendas = saldo &gt; 0 e dias sem venda &gt; janela esperada para o giro/categoria</div>
+          <p>A janela não pode ser uma só para o mix inteiro: um item que vende todo dia estranha rápido; um de giro lento, nem tanto. Ela precisa acompanhar o <strong>giro e a categoria</strong> de cada item, senão o indicador vira ruído.</p>
+          <p class="action"><b>Ação:</b> investigar na loja antes de comprar — conferir gôndola, depósito, saldo físico e cadastro.</p>
+        </div>
+      </div>
+
       <div class="case-grid">
         <div>
-          <h4>Como eu monto</h4>
+          <h4>Como implementei</h4>
           <ul>
-            <li><strong>Power Query:</strong> cruzo o saldo de estoque com as vendas dos últimos 28 dias e o cadastro de produtos. Item sem movimentação nenhuma também entra na conta, é ele que interessa.</li>
-            <li><strong>Modelagem:</strong> estoque e vendas ficam em tabelas separadas — um é foto do dia, o outro é movimento — ligadas por produto e loja.</li>
-            <li><strong>DAX:</strong> dias de cobertura, giro, índice de ruptura e uma estimativa da venda perdida por item e loja.</li>
-            <li><strong>Na tela:</strong> um semáforo de cobertura e, o mais importante, uma lista curta dos itens em risco, ordenada pelo tamanho do prejuízo. Lista que ninguém consegue agir não serve.</li>
+            <li><strong>Base:</strong> cruzo o saldo de estoque por item e loja com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</li>
+            <li><strong>Regras separadas:</strong> estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo com dias sem venda acima da janela esperada para o giro/categoria do item. Dois indicadores, nunca somados num número só.</li>
+            <li><strong>Priorização:</strong> ordeno as listas por curva ABC, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia.</li>
+            <li><strong>Na tela:</strong> os dois indicadores lado a lado, por loja e categoria, com a lista acionável de itens logo abaixo — separando o que é para o setor de compras do que é para a operação da loja conferir.</li>
           </ul>
           <div class="code">
-            <div class="fn">Algumas medidas em DAX</div>
-            <pre><span class="kw">Dias de Cobertura</span> =
-<span class="fn2">DIVIDE</span>( [Estoque Atual], [Venda Média Diária] )
+            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <pre><span class="kw">% Itens Estoque Zero</span> =
+<span class="fn2">DIVIDE</span>( [Itens Ativos Estoque Zero],
+        [Itens Ativos] )
 
-<span class="kw">Itens em Ruptura</span> =
+<span class="cm">-- Janela esperada varia por giro/categoria</span>
+<span class="kw">Itens Ruptura de Vendas</span> =
 <span class="fn2">CALCULATE</span>(
     <span class="fn2">DISTINCTCOUNT</span>( Produto[SKU] ),
-    <span class="fn2">FILTER</span>( Produto, [Estoque Atual] = 0
-        &amp;&amp; [Venda Média Diária] &gt; 0 ) )</pre>
+    <span class="fn2">FILTER</span>( Produto,
+        [Estoque Atual] &gt; 0
+        &amp;&amp; [Dias Sem Venda]
+            &gt; [Janela Esperada (dias)] ) )</pre>
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Índice de ruptura por semana</b><span>% dos itens ativos · dados sintéticos</span></div>
-          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha do índice de ruptura ao longo das semanas"></svg>
+          <div class="vt"><b>Leitura cruzada: estoque × venda</b><span>na janela analisada</span></div>
+          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda: estoque zero sem venda pede abastecimento; estoque positivo sem venda pede investigação na loja; estoque positivo com venda é a situação esperada; estoque zero com venda indica item que vendeu e acabou, pedindo reposição.">
+            <span class="mh"></span>
+            <span class="mh col">Vendeu na janela</span>
+            <span class="mh col">Não vendeu na janela</span>
+            <span class="mh">Estoque zero</span>
+            <div class="cell"><b>Vendeu e acabou</b>Teve saída e zerou. Repor antes que vire falta.</div>
+            <div class="cell alert"><b>Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
+            <span class="mh">Estoque positivo</span>
+            <div class="cell ok"><b>Situação esperada</b>Tem saldo e está girando. Só acompanhar a cobertura.</div>
+            <div class="cell investigate"><b>Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
+          </div>
+          <div class="vt"><b>Itens ativos com estoque zero, por semana</b><span>% · dados sintéticos</span></div>
+          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha demonstrativo do percentual de itens ativos com estoque zero ao longo das semanas"></svg>
           <div class="legend">
-            <span><i style="background:var(--teal)"></i>Ruptura da semana</span>
-            <span><i style="background:var(--coral)"></i>Teto aceitável (4%)</span>
+            <span><i style="background:var(--teal)"></i>% de itens ativos com saldo zero</span>
+            <span><i style="background:var(--coral)"></i>Referência ilustrativa (4%)</span>
           </div>
         </div>
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>A reposição passa a começar <strong>pelos itens que mais fazem falta</strong>, não pelo que está mais perto da porta do depósito. Também fica mais fácil ajustar o estoque mínimo pelo giro de verdade e planejar a liquidação do que está encalhado, em vez de descobrir no susto.</p>
+        <p>A leitura cruzada muda a conversa: <strong>estoque zero pede abastecimento; estoque positivo sem venda pede investigação na loja</strong>. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os dois, cada problema vai para quem consegue resolver: compras cuida do que zerou, a operação confere o que tem saldo e não vende. <em>(Os percentuais do gráfico acima são demonstrativos; os números reais do Iquegami não estão nesta página.)</em></p>
       </div>
     </article>
 
