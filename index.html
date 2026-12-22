@@ -19,7 +19,7 @@
   if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f8" : "#10151d");
 })();
 </script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"> <link rel="apple-touch-icon" href="favicon.svg"> <link rel="manifest" href="manifest.webmanifest"> <meta name="theme-color" content="#0b1f3a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"> <link rel="apple-touch-icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"> <link rel="manifest" href="manifest.webmanifest"> <meta name="theme-color" content="#0b1f3a">
 <title>Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML</title>
 <meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI, SQL e Python para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras. Também ensino Power BI.">
 <meta property="og:type" content="profile">
@@ -1717,5 +1717,51 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 if(b&&/^(PT|EN|Português|English)/.test((b.textContent||"").trim()))[0,60,300].forEach(function(t){setTimeout(apply,t);});},true);
 new MutationObserver(function(ms){if(!EN)return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)walk(n);else if(n.nodeType===3){var s3=orig.has(n)?orig.get(n):n.nodeValue,v3=tr(s3);if(v3!==s3){orig.set(n,s3);n.nodeValue=v3;}}});});}).observe(document.body,{childList:true,subtree:true});
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+})();
+</script>
+
+<script>
+/* Complemento EN 2: trechos restantes (avisos, Como eu trabalho, Sobre, mapa, DAX). */
+(function(){
+"use strict";
+var P=[
+["todos os números, gráficos e exemplos deste portfólio são fictícios, criados para demonstração — nenhum dado real de empresa é exposto.","all numbers, charts and examples in this portfolio are fictitious, created for demonstration — no real company data is exposed."],
+["Aviso e busca","Notice and search"],
+["Meu trabalho segue o mesmo processo em qualquer ferramenta: primeiro entender a decisão que precisa ser tomada, depois tratar e modelar os dados, e só então construir a tela. Abaixo, as ferramentas que uso — e como elas se conectam.","My work follows the same process in any tool: first understand the decision that needs to be made, then clean and model the data, and only then build the screen. Below, the tools I use — and how they connect."],
+["Minha experiência comprovada em Power BI vem do varejo supermercadista, onde construí painéis de vendas, margem, estoque e perdas para acompanhamento da operação. O trabalho envolvia modelagem em DAX, medidas reutilizáveis e validação dos números com as áreas usuárias.","My proven Power BI experience comes from supermarket retail, where I built sales, margin, stock and shrinkage dashboards to monitor operations. The work involved DAX modeling, reusable measures and validating the numbers with the business teams."],
+["Minha experiência comprovada em Power BI vem do varejo supermercadista (Supermercados Iquegami), onde construí painéis de vendas, margem, estoque e perdas para acompanhamento da operação. O trabalho envolvia modelagem em DAX, medidas reutilizáveis e validação dos números com as áreas usuárias.","My proven Power BI experience comes from supermarket retail (Supermercados Iquegami), where I built sales, margin, stock and shrinkage dashboards to monitor operations. The work involved DAX modeling, reusable measures and validating the numbers with the business teams."],
+["BI em HTML","HTML-based BI"],
+["Atualmente construo BI em HTML com ajuda da Claude: páginas leves, rápidas e compartilháveis por link, como este portfólio e os painéis demonstrativos dos cases. O HTML permite publicar a análise sem depender de licença para quem lê, mantendo o mesmo rigor de modelagem e validação.","Today I build HTML-based BI with help from Claude: light, fast pages that can be shared by link, like this portfolio and the demo dashboards in the cases. HTML lets me publish the analysis without requiring a license for readers, keeping the same rigor in modeling and validation."],
+["processo em detalhes","process in detail"],
+["Minha linha do tempo, em resumo: formação, varejo, docência e o trabalho atual com BI em HTML.","My timeline, in short: education, retail, teaching and my current work with HTML-based BI."],
+["— atuação remota para todo o Brasil.","— working remotely across Brazil."],
+["atuação remota para todo o Brasil","working remotely across Brazil"],
+["Mapa de Olímpia/SP","Map of Olímpia/SP, Brazil"],
+["Ferramentas do portfólio","Portfolio tools"],
+["Baixar resumo em PDF de uma página","Download the one-page PDF summary"],
+["Eric Rocha — início","Eric Rocha — home"],
+["Itens Ativos Estoque Zero","Active Zero-Stock Items"],
+["VARAtual","VARCurrent"],["VARAnterior","VARPrevious"],
+["Margem =","Margin ="],["Receita =","Revenue ="]];
+P.sort(function(a,b){return b[0].length-a[0].length;});
+var orig=new Map(),aOrig=new Map();
+function tr(s){var o=s;for(var i=0;i<P.length;i++)o=o.split(P[i][0]).join(P[i][1]);return o;}
+function apply(){
+ var en=new URLSearchParams(location.search).get("lang")==="en";
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){var p=n.parentNode;if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")continue;
+  if(en){var s=orig.has(n)?orig.get(n):n.nodeValue,v=tr(s);if(v!==s){orig.set(n,s);n.nodeValue=v;}}
+  else if(orig.has(n))n.nodeValue=orig.get(n);}
+ document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(function(el){
+  ["aria-label","title","placeholder"].forEach(function(a){if(!el.hasAttribute(a))return;
+   var m=aOrig.get(el);
+   if(en){var s=(m&&(a in m))?m[a]:el.getAttribute(a),v=tr(s);
+    if(v!==s){if(!m){m={};aOrig.set(el,m);}m[a]=s;el.setAttribute(a,v);}}
+   else if(m&&(a in m))el.setAttribute(a,m[a]);});});
+ var sobre=document.querySelector("#sobre h2");
+ if(sobre)sobre.textContent=en?"About":"Sobre";
+}
+apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
+document.addEventListener("click",function(){[0,60,300].forEach(function(t){setTimeout(apply,t);});},true);
 })();
 </script>
