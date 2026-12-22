@@ -20,7 +20,7 @@
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"> <link rel="apple-touch-icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="manifest" href="manifest.webmanifest"><link rel="manifest" href="manifest.webmanifest"> <link rel="manifest" href="manifest.webmanifest"> <meta name="theme-color" content="#0b1f3a">
-<title>Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML</title>
+<link rel="manifest" href="manifest.webmanifest"><title>Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML</title>
 <meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI, SQL e Python para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras. Também ensino Power BI.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML">
@@ -1782,7 +1782,7 @@ function apply(){
   document.querySelectorAll("h2").forEach(function(h){
    if(h.textContent.trim()!==pair[0]&&!(pair[0]==="About"&&h.textContent.trim()==="Sobre"))return;
    var sec=h.closest("section")||h.parentElement;
-   var p=sec?sec.querySelector("p"):null;
+   var p=h.nextElementSibling&&h.nextElementSibling.tagName==="P"?h.nextElementSibling:(sec?sec.querySelector(".sec-head p:not(.where)"):null);
    if(!p||p.closest("footer"))return;
    if(en){if(!orig.has(p))orig.set(p,p.innerHTML);p.textContent=pair[1];}
    else if(orig.has(p))p.innerHTML=orig.get(p);
