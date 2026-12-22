@@ -9,11 +9,11 @@
 <meta name="description" content="Sou Eric Rocha, analista de dados em Olímpia (SP). Trabalho com Business Intelligence e Power BI, principalmente com dados do varejo e de supermercados.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas, margem, estoque e promoções no varejo.">
+<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas e margem, ruptura de estoque e cobertura no varejo.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, estoque e ruptura, promoções e mix.">
+<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, ruptura de estoque zero e de vendas, e cobertura de estoque.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -156,12 +156,11 @@
   .abc-row .pct{font-family:"IBM Plex Mono";text-align:right;color:var(--muted);font-size:.83rem}
   .abc-row .nm{display:block;color:var(--muted);font-size:.86rem;margin-bottom:6px}
   .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow);padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .rupture-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;margin-bottom:28px}
+  .rupture-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-bottom:28px}
   @media(max-width:900px){.rupture-types{grid-template-columns:minmax(0,1fr);gap:22px}}
   .rupture-type{border-top:2px solid var(--line2);padding-top:15px}
   .rupture-type.zero{border-top-color:var(--coral)}
   .rupture-type.vendas{border-top-color:var(--blue)}
-  .rupture-type.cobertura{border-top-color:var(--teal)}
   .rupture-type h4{font-size:1rem;margin-bottom:8px}
   .rupture-type p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
   .rupture-type p strong{color:var(--ink);font-weight:600}
@@ -254,8 +253,8 @@
     <div>
       <p class="hello">Olá, eu sou o Eric.</p>
       <h1>Trabalho com dados para responder perguntas bem concretas da <em>operação.</em></h1>
-      <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, preços, promoções — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
-      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Um exemplo real: no <strong>Iquegami Supermercados</strong>, implementei o acompanhamento da ruptura de estoque zero, da ruptura de vendas e da cobertura de estoque — três leituras do mesmo saldo, mas que pedem ações bem diferentes. Conto isso aqui embaixo.</p>
+      <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, margem, cadastros — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
+      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. No <strong>Iquegami Supermercados</strong>, implementei três painéis que conto aqui embaixo: <strong>vendas e margem</strong>, um que separa a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, e outro para a <strong>cobertura de estoque</strong>. Cada um responde a uma pergunta diferente da operação — por isso cada um ganhou o seu case.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos">Ver os exemplos</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Meu LinkedIn</a>
@@ -304,7 +303,7 @@
     <div class="about-grid">
       <div>
         <p>Minha formação é em <strong>Ciência da Computação</strong>, e nos últimos <strong>5 anos</strong> venho trabalhando com análise de dados e BI. Com o tempo, fui percebendo que a parte difícil raramente é o gráfico. É entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong> (meu perfil está associado à <strong>Iquegami Supermercados</strong>). As perguntas que aparecem são bem pé no chão: a margem caiu em qual categoria? Por que tal item vive faltando no sábado de manhã? Aquela promoção do encarte vendeu mais ou só deu desconto em quem já ia comprar? Foi tentando responder a uma dessas perguntas que implementei, no Iquegami, o acompanhamento separado da <strong>ruptura de estoque zero</strong>, da <strong>ruptura de vendas</strong> e da <strong>cobertura de estoque</strong> — porque item zerado no sistema, item com saldo que não vende e item que vai acabar antes da próxima entrega são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
+        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong> (meu perfil está associado à <strong>Iquegami Supermercados</strong>). As perguntas que aparecem são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quanto tempo o saldo de hoje aguenta até a próxima entrega? Foi tentando responder a perguntas assim que implementei, no Iquegami, três painéis: <strong>vendas e margem</strong>, um separando a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, e outro para a <strong>cobertura de estoque</strong> — porque resultado, falta instalada e risco de falta são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
         <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
@@ -323,39 +322,40 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where">Exemplos do meu trabalho</p>
-      <h2>Três painéis — um deles implementado de verdade</h2>
-      <p>Em vez de só listar ferramentas, preferi mostrar três situações comuns do varejo e como eu estruturo um dashboard para cada uma: de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. O segundo, o de ruptura e cobertura, é um trabalho que implementei no Iquegami Supermercados.</p>
+      <h2>Três painéis que implementei no Iquegami</h2>
+      <p>Em vez de só listar ferramentas, preferi mostrar três painéis que implementei de verdade no Iquegami Supermercados: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong> e <strong>cobertura de estoque</strong>. Em cada um conto como estruturo o dashboard — de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. Ruptura e cobertura já estiveram juntas num case só, mas são decisões diferentes: uma trata do problema instalado, a outra antecipa o que vem. Por isso cada uma ganhou o seu.</p>
     </div>
 
-    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três exemplos são sintéticos, de um supermercado fictício — nenhum percentual aqui é de empresa real, nem do Iquegami. O que é real é o método e, no caso da ruptura e da cobertura, a implementação que fiz lá, incluindo os critérios de dias sem venda por curva-Loja da ruptura de vendas e — só na cobertura de estoque — a janela de 60 dias da venda média diária.</p>
+    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três painéis são sintéticos, de um supermercado fictício — nenhum percentual aqui é de empresa real, nem do Iquegami. O que é real é o método e a implementação dos três painéis no Iquegami — incluindo os critérios de dias sem venda por curva-Loja da ruptura de vendas e, só na cobertura de estoque, a janela de 60 dias da venda média diária.</p>
 
     <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
       <button type="button" data-filter="vendas" aria-pressed="false">Vendas e margem</button>
-      <button type="button" data-filter="estoque" aria-pressed="false">Estoque e ruptura</button>
-      <button type="button" data-filter="promocoes" aria-pressed="false">Promoções e mix</button>
+      <button type="button" data-filter="estoque" aria-pressed="false">Ruptura</button>
+      <button type="button" data-filter="cobertura" aria-pressed="false">Cobertura de estoque</button>
     </div>
 
     <article class="case" data-area="vendas">
       <div class="case-top">
         <span class="case-num">01</span>
-        <h3>Vendas e margem, por categoria e por loja</h3>
-        <span class="area">comercial</span>
+        <h3>Vendas e margem</h3>
+        <span class="real-tag">implementei no Iquegami</span>
+        <span class="area">comercial · Iquegami Supermercados</span>
       </div>
-      <p class="problem">Imagine que a receita subiu no mês. Ótimo — mas <strong>quem puxou esse resultado?</strong> Às vezes uma categoria vende muito e ganha pouco, e ninguém percebe porque o fechamento só chega semanas depois, numa planilha montada à mão. Esse painel existe para enxergar isso enquanto ainda dá tempo de corrigir.</p>
+      <p class="problem">Esse painel também é trabalho real: <strong>implementei o acompanhamento de vendas e margem no Iquegami Supermercados</strong>. A pergunta que ele responde parece simples, mas costuma chegar tarde: a receita subiu — <strong>e a margem, acompanhou?</strong> Vender mais ganhando menos é um resultado bem diferente de vender mais ganhando mais, e sem os dois números lado a lado, no mesmo recorte e no mesmo período, essa diferença só aparece no fechamento, quando já não dá para corrigir muita coisa. Foi para enxergar receita e margem juntas, enquanto ainda dá tempo de agir, que montei esse acompanhamento.</p>
       <div class="case-grid">
         <div>
-          <h4>Como eu monto</h4>
+          <h4>Como implementei</h4>
           <ul>
-            <li><strong>Power Query:</strong> trago as vendas do sistema, padronizo os códigos de produto, tiro devolução duplicada e monto um calendário que respeita o fechamento da loja.</li>
-            <li><strong>Modelagem:</strong> uma tabela de vendas ligada a produto, loja, categoria e data. O custo médio vira medida, não coluna calculada — assim ele acompanha os filtros.</li>
-            <li><strong>DAX:</strong> margem bruta, comparação com o período anterior e participação de cada categoria na receita.</li>
-            <li><strong>Na tela:</strong> os números principais no topo, o ranking das categorias logo abaixo e um mapa de calor de loja × categoria. Clicando, dá para descer até o produto.</li>
+            <li><strong>Power Query:</strong> trago os dados de venda, padronizo os cadastros e confiro os totais antes de qualquer gráfico. Se o número de origem não bate, o painel não sai — margem calculada sobre base errada é pior do que não ter painel.</li>
+            <li><strong>Modelagem:</strong> organizo as vendas numa tabela fato ligada às dimensões do negócio, com calendário próprio. É isso que faz receita e margem responderem certo em qualquer recorte que a pessoa escolher na tela.</li>
+            <li><strong>DAX:</strong> receita, margem e os comparativos com períodos anteriores como medidas, com nome claro — assim todo mundo olha para o mesmo número, calculado do mesmo jeito, em vez de cada um montar a sua conta numa planilha.</li>
+            <li><strong>Na tela:</strong> os números principais no topo e o detalhe a um clique. Quem abre o painel geralmente tem dois minutos: primeiro a resposta, depois a explicação dela.</li>
           </ul>
           <div class="code">
-            <div class="fn">Algumas medidas em DAX</div>
-            <pre><span class="kw">Margem Bruta %</span> =
-<span class="fn2">DIVIDE</span>( [Receita] - [Custo Mercadoria], [Receita] )
+            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <pre><span class="kw">Margem %</span> =
+<span class="fn2">DIVIDE</span>( [Margem], [Receita] )
 
 <span class="kw">Receita vs. Ano Anterior %</span> =
 <span class="kw">VAR</span> Atual = [Receita]
@@ -366,7 +366,7 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Margem bruta por categoria</b><span>% · dados sintéticos</span></div>
+          <div class="vt"><b>Margem bruta, num recorte demonstrativo</b><span>% · dados sintéticos</span></div>
           <svg class="chart" id="chartCategorias" viewBox="0 0 520 300" role="img" aria-label="Gráfico de barras horizontais com a margem bruta por categoria"></svg>
           <div class="legend">
             <span><i style="background:var(--yellow)"></i>Acima da meta (24%)</span>
@@ -376,18 +376,18 @@
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>Com esse painel na mão, dá para <strong>revisar preço e mix</strong> das categorias que estão abaixo da meta, comparar as lojas no mesmo período (sem cada uma mandar um número de um jeito) e saber onde vale a pena apertar a negociação com o fornecedor.</p>
+        <p>Com receita e margem lado a lado, a conversa muda: em vez de comemorar (ou lamentar) só o faturamento, dá para <strong>ver onde o resultado está sendo ganho e onde está apertando</strong>, comparar períodos com a mesma régua e decidir com o número na frente — não com a impressão do mês. <em>(O painel é o que implementei no Iquegami; já os percentuais do gráfico acima são demonstrativos — os números reais da empresa não estão nesta página.)</em></p>
       </div>
     </article>
 
     <article class="case" data-area="estoque">
       <div class="case-top">
         <span class="case-num">02</span>
-        <h3>Ruptura de estoque zero, ruptura de vendas e cobertura</h3>
+        <h3>Ruptura de estoque zero × ruptura de vendas</h3>
         <span class="real-tag">implementei no Iquegami</span>
         <span class="area">operação · Iquegami Supermercados</span>
       </div>
-      <p class="problem">Esse aqui não é só um exemplo de portfólio: <strong>implementei esse acompanhamento no Iquegami Supermercados</strong>. A ideia central é separar três coisas que costumam ser jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — aí a falta já aconteceu e o problema é de abastecimento. Pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. E pode estar vendendo normalmente, mas com <strong>cobertura curta demais</strong> para aguentar até a próxima entrega — esse é o problema de amanhã, que ainda dá tempo de evitar. Se os três viram um índice só, ninguém sabe onde agir, e a cobrança cai no setor errado.</p>
+      <p class="problem">Esse aqui não é só um exemplo de portfólio: <strong>implementei esse acompanhamento no Iquegami Supermercados</strong>. A ideia central é separar duas coisas que costumam ser jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — aí a falta já aconteceu e o problema é de abastecimento. Ou pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. Se os dois viram um índice só, ninguém sabe onde agir, e a cobrança cai no setor errado. <em>(A cobertura de estoque, que olha para a frente e antecipa a falta, é o case seguinte.)</em></p>
 
       <div class="rupture-types">
         <div class="rupture-type zero">
@@ -403,13 +403,6 @@
           <div class="formula">ruptura de vendas = saldo &gt; 0, com dias sem venda pelo critério da curva-Loja do item</div>
           <p>A régua não pode ser uma só para o mix inteiro. Por isso defini o critério pela <strong>curva-Loja</strong> — a curva do item naquela loja específica: nos itens de maior giro ela aperta (um A1 é definido com <strong>2 dias sem venda</strong>); nos de menor giro, afrouxa (um C3, com <strong>30 dias sem venda</strong>). A tabela completa está logo abaixo. E um detalhe que faz diferença: <strong>produto com estoque zero sai dessa base</strong> — ele já é contado no indicador anterior, e misturar os dois só embaralharia a leitura.</p>
           <p class="action"><b>Ação:</b> investigar na loja antes de comprar — conferir gôndola, depósito, saldo físico e cadastro.</p>
-        </div>
-        <div class="rupture-type cobertura">
-          <h4>3. Cobertura de estoque</h4>
-          <p>Também implementei o acompanhamento da <strong>cobertura</strong>: por quantos dias o saldo atual sustenta a venda, se nada novo chegar. É o indicador que olha para a frente — os outros dois mostram o problema instalado; a cobertura <strong>antecipa o risco</strong> de o item zerar antes da próxima entrega. E ela aponta o outro extremo também: cobertura longa demais é <strong>excesso</strong>, com capital parado na prateleira e risco de perda e de validade.</p>
-          <div class="formula">cobertura (dias) = estoque disponível ÷ venda média diária (últimos 60 dias)</div>
-          <p>Na conta que implementei, a venda média diária vem dos <strong>últimos 60 dias</strong>: a quantidade vendida nesse período, dividida por 60. Vale deixar claro: essa janela de 60 dias é <strong>só da cobertura</strong>. A ruptura de vendas usa outra régua — os dias sem venda por curva-Loja — e a ruptura de estoque zero é simplesmente saldo igual a zero. E o número da cobertura, sozinho, não diz muito: ele só ganha sentido comparado ao <strong>lead time do fornecedor</strong>, ao <strong>intervalo entre pedidos</strong> e ao <strong>estoque de segurança</strong>. Se a cobertura não atravessa esse caminho, o item vai faltar no meio dele — e aí a conversa é antecipar pedido ou rever o ponto de reposição, principalmente nos itens de curva A da loja, onde a falta aparece rápido.</p>
-          <p class="action"><b>Ação:</b> dosar o pedido — nem deixar faltar antes da entrega, nem estocar além do que o giro justifica.</p>
         </div>
       </div>
 
@@ -443,9 +436,9 @@
           <h4>Como implementei</h4>
           <ul>
             <li><strong>Base:</strong> cruzo o saldo de estoque por item e loja com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</li>
-            <li><strong>Regras separadas:</strong> ruptura de estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo sem venda pelo critério da curva-Loja (A1: 2 dias, A2: 3, A3: 4, B1: 5, B2: 6, B3: 7, C1: 10, C2: 15, C3: 30), com os produtos de estoque zero fora dessa base; e só a cobertura usa janela de tempo — o saldo dividido pela venda média diária dos últimos 60 dias (quantidade vendida no período ÷ 60). Três indicadores, nunca somados num número só.</li>
-            <li><strong>Priorização:</strong> ordeno as listas por curva-Loja, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia. Na cobertura, quem aparece primeiro é o item cuja folga não atravessa o lead time do fornecedor.</li>
-            <li><strong>Na tela:</strong> os três indicadores lado a lado, por loja e categoria, com a lista acionável de itens logo abaixo — separando o que é para o setor de compras do que é para a operação da loja conferir.</li>
+            <li><strong>Regras separadas:</strong> ruptura de estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo sem venda pelo critério da curva-Loja (A1: 2 dias, A2: 3, A3: 4, B1: 5, B2: 6, B3: 7, C1: 10, C2: 15, C3: 30), com os produtos de estoque zero fora dessa base. Dois indicadores, nunca somados num número só.</li>
+            <li><strong>Priorização:</strong> ordeno as listas por curva-Loja, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia.</li>
+            <li><strong>Na tela:</strong> os dois indicadores lado a lado, por loja e categoria, com a lista acionável de itens logo abaixo — separando o que é para o setor de compras do que é para a operação da loja conferir.</li>
           </ul>
           <div class="code">
             <div class="fn">Medidas em DAX (versão demonstrativa)</div>
@@ -468,23 +461,7 @@
     <span class="fn2">FILTER</span>( ProdutoLoja,
         [Estoque Atual] &gt; 0
         &amp;&amp; [Flag Ruptura de Vendas] = 1 ) )
-
-<span class="cm">-- Cobertura, e só ela: média de 60 dias</span>
-<span class="kw">Venda Média Diária Cobertura (60 dias)</span> =
-<span class="fn2">DIVIDE</span>(
-    <span class="fn2">CALCULATE</span>(
-        <span class="fn2">SUM</span>( Vendas[Quantidade] ),
-        <span class="fn2">DATESINPERIOD</span>( Calendario[Data],
-            <span class="fn2">MAX</span>( Calendario[Data] ), -60, <span class="kw">DAY</span> ) ),
-    60 )
-
-<span class="kw">Cobertura (dias)</span> =
-<span class="fn2">DIVIDE</span>( [Estoque Disponível],
-        [Venda Média Diária Cobertura (60 dias)] )
-
-<span class="kw">Folga sobre o Lead Time (dias)</span> =
-    [Cobertura (dias)]
-        - [Lead Time Fornecedor (dias)]</pre>
+</pre>
           </div>
         </div>
         <div class="viz">
@@ -497,7 +474,7 @@
             <div class="cell"><b>Vendeu e acabou</b>Teve saída e zerou. Repor antes que vire falta.</div>
             <div class="cell alert"><b>Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
             <span class="mh">Estoque positivo</span>
-            <div class="cell ok"><b>Situação esperada</b>Tem saldo e está girando. Só acompanhar a cobertura.</div>
+            <div class="cell ok"><b>Situação esperada</b>Tem saldo e está girando. É o esperado.</div>
             <div class="cell investigate"><b>Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
           </div>
           <div class="vt"><b>Itens ativos com estoque zero, por semana</b><span>% · dados sintéticos</span></div>
@@ -510,49 +487,56 @@
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>A leitura cruzada muda a conversa: <strong>estoque zero é a falta já instalada e pede abastecimento; estoque positivo sem venda pede investigação na loja; e a cobertura antecipa o risco</strong> — mostra o item que ainda vende, mas não atravessa o lead time até a próxima entrega, e também o que está estocado além do giro. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os três, cada problema vai para quem consegue resolver: compras cuida do que zerou e do que está prestes a zerar, a operação confere o que tem saldo e não vende. <em>(Os critérios de dias sem venda por curva-Loja são os da ruptura de vendas, e a janela de 60 dias é só da venda média da cobertura; já os percentuais do gráfico acima são demonstrativos — os números reais do Iquegami não estão nesta página.)</em></p>
+        <p>A leitura cruzada muda a conversa: <strong>estoque zero é a falta já instalada e pede abastecimento; estoque positivo sem venda pede investigação na loja</strong>. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os dois, cada problema vai para quem consegue resolver: compras cuida do que zerou, a operação confere o que tem saldo e não vende. <em>(Os critérios de dias sem venda por curva-Loja acima são os que uso; já os percentuais do gráfico são demonstrativos — os números reais do Iquegami não estão nesta página.)</em></p>
       </div>
     </article>
 
-    <article class="case" data-area="promocoes">
+    <article class="case" data-area="cobertura">
       <div class="case-top">
         <span class="case-num">03</span>
-        <h3>Promoções, curva ABC e o tamanho do mix</h3>
-        <span class="area">marketing e compras</span>
+        <h3>Cobertura de estoque: quantos dias o saldo aguenta</h3>
+        <span class="real-tag">implementei no Iquegami</span>
+        <span class="area">operação e compras · Iquegami Supermercados</span>
       </div>
-      <p class="problem">Encarte de promoção costuma nascer de uma mistura de intuição e pressão de fornecedor. O problema é que ninguém volta depois para conferir: <strong>aquela oferta trouxe cliente e margem, ou só deu desconto em quem compraria de qualquer jeito?</strong> Esse painel tenta responder isso com número, não com achismo.</p>
+      <p class="problem">Esse também é trabalho real: <strong>implementei o acompanhamento da cobertura de estoque no Iquegami Supermercados</strong>. Se o case anterior mostra o problema já instalado — item zerado ou item com saldo que não vende —, a cobertura olha para a frente. A pergunta que ela responde é simples: <strong>se nada novo chegar, por quantos dias o saldo de hoje sustenta a venda?</strong> É a diferença entre descobrir a falta quando ela acontece e enxergar, com antecedência, o item que vai zerar no meio do caminho até a próxima entrega. E ela aponta o outro extremo também: saldo que dura tempo demais para o giro do item é <strong>excesso</strong> — capital parado na prateleira, com risco de perda e de validade.</p>
       <div class="case-grid">
         <div>
-          <h4>Como eu monto</h4>
+          <h4>Como implementei</h4>
           <ul>
-            <li><strong>Power Query:</strong> junto o calendário de promoções com as vendas, marcando o que estava em oferta e qual era o preço normal em cada loja.</li>
-            <li><strong>Modelagem:</strong> a promoção vira uma dimensão ligada às vendas. A curva ABC sai da participação acumulada de cada item na receita.</li>
-            <li><strong>DAX:</strong> quanto a promoção vendeu acima do normal (o famoso <em>uplift</em>), a margem que ela gerou de verdade e a classe ABC recalculando conforme o filtro.</li>
-            <li><strong>Na tela:</strong> ranking das promoções pelo retorno, a curva ABC e um olhar para a canibalização — quando um item em oferta só rouba a venda do vizinho de prateleira.</li>
+            <li><strong>A conta:</strong> cobertura em dias = <strong>estoque disponível ÷ venda média diária</strong>. Na venda média diária, uso os <strong>últimos 60 dias</strong>: a quantidade vendida nesse período, dividida por 60. É uma janela que suaviza um fim de semana atípico sem ficar presa a um ritmo antigo demais. E vale separar bem: <strong>essa janela de 60 dias é só da cobertura</strong> — não tem relação com a ruptura de vendas, que segue os dias sem venda por curva-Loja, nem com a ruptura de estoque zero, que é saldo igual a zero.</li>
+            <li><strong>A leitura:</strong> o número de dias, sozinho, não diz muito. Ele só ganha sentido comparado ao <strong>lead time do fornecedor</strong>, ao <strong>intervalo entre pedidos</strong> e ao <strong>estoque de segurança</strong>. Se a cobertura não atravessa esse caminho, o item tende a faltar antes de o próximo pedido chegar — e aí a conversa é antecipar o pedido ou rever o ponto de reposição, principalmente nos itens de curva A da loja, onde a falta aparece rápido. Se atravessa com folga de sobra, a conversa é a contrária: dosar a compra e liberar o capital que está parado.</li>
+            <li><strong>Um cuidado na base:</strong> item sem venda nenhuma nos 60 dias tem venda média zero, e aí a cobertura não é um número — é outro problema. Esses itens não entram na conta como “cobertura infinita”; eles aparecem separados, porque saldo sem giro é assunto do case anterior, não deste.</li>
+            <li><strong>Na tela:</strong> a distribuição da cobertura por curva do item na loja e, logo abaixo, a lista acionável ordenada pela <strong>folga sobre o lead time</strong> — quem está prestes a faltar aparece primeiro; quem está estocado além do giro aparece numa lista própria, de excesso.</li>
           </ul>
           <div class="code">
-            <div class="fn">Algumas medidas em DAX</div>
-            <pre><span class="kw">Uplift Promocional %</span> =
-<span class="kw">VAR</span> Promo = [Unidades em Promoção]
-<span class="kw">VAR</span> Base  = [Unidades Linha de Base]
-<span class="kw">RETURN</span> <span class="fn2">DIVIDE</span>( Promo - Base, Base )
+            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <pre><span class="cm">-- Cobertura, e só ela: média de 60 dias</span>
+<span class="kw">Venda Média Diária (60 dias)</span> =
+<span class="fn2">DIVIDE</span>(
+    <span class="fn2">CALCULATE</span>(
+        <span class="fn2">SUM</span>( Vendas[Quantidade] ),
+        <span class="fn2">DATESINPERIOD</span>( Calendario[Data],
+            <span class="fn2">MAX</span>( Calendario[Data] ), -60, <span class="kw">DAY</span> ) ),
+    60 )
 
-<span class="cm">-- Classe ABC pela participação acumulada</span>
-<span class="kw">Classe ABC</span> =
-<span class="fn2">SWITCH</span>( <span class="fn2">TRUE</span>(),
-    [Participação Acumulada] &lt;= 0.80, "A",
-    [Participação Acumulada] &lt;= 0.95, "B", "C" )</pre>
+<span class="kw">Cobertura (dias)</span> =
+<span class="fn2">DIVIDE</span>( [Estoque Disponível],
+        [Venda Média Diária (60 dias)] )
+
+<span class="kw">Folga sobre o Lead Time (dias)</span> =
+    [Cobertura (dias)]
+        - [Lead Time Fornecedor (dias)]</pre>
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Curva ABC do mix</b><span>participação na receita · dados sintéticos</span></div>
-          <div id="abcList"></div>
-          <p style="color:var(--faint);font-size:.86rem;margin-top:14px">É o padrão clássico do varejo: uma parte pequena dos itens concentra a maior parte da receita. São esses que não podem faltar — nem ficar de fora da estratégia de preço.</p>
+          <div class="vt"><b>Cobertura mediana por curva-Loja</b><span>dias · dados sintéticos</span></div>
+          <div id="coberturaList"></div>
+          <p style="color:var(--faint);font-size:.86rem;margin-top:14px">O desenho esperado é esse: item de curva A gira rápido e trabalha com poucos dias de saldo; o de curva C, devagar, acumula cobertura longa. O que o painel procura é o item fora do padrão da própria curva — curto demais para o lead time, ou longo demais para o giro. Os dias aqui são ilustrativos, não são faixas-alvo.</p>
         </div>
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>Dá para <strong>repetir as promoções que funcionaram</strong> (e aposentar as que não), negociar verba com fornecedor mostrando o retorno da última ação e enxugar a cauda do mix — os itens C — sem deixar a categoria manca.</p>
+        <p>Juntando os três cases do Iquegami, a leitura fica completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A janela de 60 dias da venda média é a que uso; os dias do gráfico acima são demonstrativos — os números reais do Iquegami não estão nesta página.)</em></p>
       </div>
     </article>
   </div>
@@ -795,19 +779,19 @@
 
   (function(){
     var rows = [
-      {cls:"A", name:"1.180 itens · os que mais giram", pct:80, color:"#e8bd2a", bg:"rgba(232,189,42,.13)", fg:"#e8bd2a"},
-      {cls:"B", name:"2.340 itens · giro do meio", pct:15, color:"#7aa7d9", bg:"rgba(122,167,217,.13)", fg:"#7aa7d9"},
-      {cls:"C", name:"4.960 itens · a cauda longa do mix", pct:5,  color:"#a58fd6", bg:"rgba(165,143,214,.13)", fg:"#a58fd6"}
+      {cls:"A", name:"itens de maior giro na loja", dias:9,  color:"#e07a63", bg:"rgba(224,122,99,.13)", fg:"#e07a63"},
+      {cls:"B", name:"giro do meio", dias:18, color:"#e8bd2a", bg:"rgba(232,189,42,.13)", fg:"#e8bd2a"},
+      {cls:"C", name:"menor giro, a cauda longa do mix", dias:41, color:"#7aa7d9", bg:"rgba(122,167,217,.13)", fg:"#7aa7d9"}
     ];
-    var host = document.getElementById("abcList");
+    var host = document.getElementById("coberturaList");
     rows.forEach(function(r){
       var d = document.createElement("div");
       d.className = "abc-row";
       d.innerHTML =
         '<span class="cls" style="background:'+r.bg+';color:'+r.fg+'">'+r.cls+'</span>' +
         '<span><span class="nm">'+r.name+'</span>' +
-        '<span class="bar"><i style="width:'+r.pct+'%;background:'+r.color+'"></i></span></span>' +
-        '<span class="pct">'+r.pct+'% receita</span>';
+        '<span class="bar"><i style="width:'+Math.round(r.dias/45*100)+'%;background:'+r.color+'"></i></span></span>' +
+        '<span class="pct">'+r.dias+' dias</span>';
       host.appendChild(d);
     });
   })();
