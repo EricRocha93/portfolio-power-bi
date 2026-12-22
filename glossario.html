@@ -135,3 +135,27 @@ var lead=document.querySelector(".lead");
 if(lead)lead.textContent="The terms that appear in the cases, explained in plain language — without formulas. Each term points to the case where it appears in practice.";
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+if(new URLSearchParams(location.search).get("lang")!=="en")return;
+var P=[
+["Ver o case de vendas e margem","See the sales and margin case"],
+["Ver o case de ruptura","See the stockout case"],
+["Ver o case de cobertura","See the coverage case"],
+["Ver o case de perdas","See the shrinkage case"],
+["Eric Rocha — Analista de Dados e BI","Eric Rocha — Data and BI Analyst"],
+["Olímpia/SP, atuação remota","Olímpia/SP, Brazil, working remotely"],
+["Voltar ao portfólio","Back to the portfolio"]
+];
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+ var p=n.parentNode;
+ if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")continue;
+ var v=n.nodeValue;
+ P.forEach(function(pair){v=v.split(pair[0]).join(pair[1]);});
+ if(v!==n.nodeValue)n.nodeValue=v;
+}
+})();
+</script>
