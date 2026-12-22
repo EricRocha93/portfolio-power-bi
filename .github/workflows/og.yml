@@ -1,0 +1,32 @@
+name: og
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from collections import Counter
+          im=Image.open('assets/og.png').convert('RGB')
+          bg=Counter([im.getpixel((x,y)) for x in range(0,1200,50) for y in range(0,630,50)]).most_common(1)[0][0]
+          region=[im.getpixel((x,y)) for x in range(60,620) for y in range(490,550)]
+          teal=[c for c in region if c[1]>120 and c[2]>100 and c[0]<120]
+          color=Counter(teal).most_common(1)[0][0] if teal else (31,214,192)
+          d=ImageDraw.Draw(im)
+          d.rectangle([40,265,840,415],fill=bg)
+          d.rectangle([40,485,700,555],fill=bg)
+          font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',28)
+          d.text((64,505),'ericvrocha.github.io/portfolio',font=font,fill=color)
+          im.save('assets/og-v2.png')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add assets/og-v2.png
+          git commit -m 'Nova imagem OG'
+          git push
