@@ -6,9 +6,9 @@ Portfólio em formato de site com exemplos do meu trabalho com dados e Business 
 
 ## Sobre
 
-Sou analista de dados com foco em Business Intelligence para o varejo, também professor de Power BI. Meu trabalho é organizar dados de compra, venda, estoque, margem, ruptura, inventário e perdas para transformar informação solta em leitura prática para diretoria, gestão, operação e áreas de negócio.
+Sou analista de dados com foco em Business Intelligence para o varejo, também professor de Power BI. Meu trabalho é organizar dados de compra, venda, estoque, margem, ruptura, inventário e perdas para transformar informação solta em leitura prática para a área comercial — compradores, gerência e liderança comercial, com indicadores seguidos diretamente por cerca de 25 pessoas.
 
-Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e painéis que implementei em uma operação de supermercado, sem citar a empresa e sem exibir dados internos.
+Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e painéis que implementei em uma operação de supermercado, com atualização diária dos dados, sem citar a empresa e sem exibir dados internos. Também inclui um pacote demonstrativo sintético e currículo em PDF.
 
 ## Cases apresentados
 
@@ -65,14 +65,15 @@ Parâmetros operacionais exatos também não são publicados aqui. A página nã
 - IA aplicada a negócios e BI
 - HTML, CSS e JavaScript para a apresentação do portfólio
 
-Formação em andamento: MBA em Inteligência Artificial e Big Data na ECA-USP. Certificado Profissional Microsoft Power BI.
+Formação: IA e Negócios na ECA-USP (2026), MBA em Gestão de Projetos na USP/Esalq (2021–2023), Ciência de Dados na Escola DNC (2022–2023) e Bacharelado em Ciência da Computação na UNESP (2016–2021).
 
 ## Estrutura
 
 ```text
 .
 ├── index.html       # página pública do portfólio (PT/EN)
-├── assets/og.png    # imagem de compartilhamento
+├── assets/          # imagem de compartilhamento e currículo em PDF
+├── demo/            # pacote demonstrativo sintético (CSV, DAX e Power Query)
 └── README.md        # este arquivo
 ```
 
