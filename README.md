@@ -1,0 +1,68 @@
+# Eric Rocha — Portfólio Power BI
+
+Portfólio em formato de site com exemplos do meu trabalho com dados e Business Intelligence no varejo alimentar.
+
+**Site:** https://ericrocha93.github.io/portfolio-power-bi/
+
+## Sobre
+
+Sou analista de dados com foco em Business Intelligence. Meu trabalho é organizar dados de vendas, estoque, margem e cadastros para transformar informação solta em leitura prática para a operação e para a gestão.
+
+Este repositório guarda a versão pública do meu portfólio. A página apresenta minha trajetória, habilidades e três painéis que implementei em uma operação de supermercado, sem citar a empresa e sem exibir dados internos.
+
+## Cases apresentados
+
+### 1. Vendas e margem
+
+Acompanhamento de vendas e margem para entender resultado, mix e desempenho comercial com mais clareza.
+
+### 2. Ruptura de estoque zero × ruptura de vendas
+
+Dois olhares diferentes sobre disponibilidade:
+
+- **Ruptura de estoque zero:** item ativo com saldo zerado.
+- **Ruptura de vendas:** item com saldo, mas sem venda por um período maior do que o esperado para o seu giro.
+
+O limite de dias sem venda variava conforme a curva do item na loja: mais curto para itens de maior giro e mais longo para itens de menor giro. Produtos com estoque zero ficavam fora da base da ruptura de vendas.
+
+### 3. Cobertura de estoque
+
+Leitura do saldo em dias de venda:
+
+```text
+cobertura em dias = estoque disponível ÷ venda média diária
+```
+
+A venda média diária era calculada em uma janela móvel recente. A cobertura era interpretada junto do prazo de reposição, do intervalo entre pedidos e da necessidade de estoque de segurança, para antecipar risco de falta e também identificar excesso.
+
+## Privacidade e dados
+
+Os gráficos, percentuais e valores exibidos no site são **sintéticos e demonstrativos**. Eles servem para mostrar o método e a forma de leitura dos painéis, não resultados internos de nenhuma empresa.
+
+Parâmetros operacionais exatos também não são publicados aqui. A página não usa formulário, cookies de rastreamento nem analytics, e o contato é feito pelo LinkedIn.
+
+## Tecnologias e habilidades
+
+- Power BI
+- DAX
+- Power Query
+- Modelagem de dados
+- Qualidade e tratamento de dados
+- Visualização de dados
+- Excel
+- Python
+- HTML, CSS e JavaScript para a apresentação do portfólio
+
+## Estrutura
+
+```text
+.
+├── index.html   # página pública do portfólio
+└── README.md    # este arquivo
+```
+
+O site é estático e publicado com GitHub Pages a partir da branch `main`.
+
+## Contato
+
+LinkedIn: https://www.linkedin.com/in/oericrocha
