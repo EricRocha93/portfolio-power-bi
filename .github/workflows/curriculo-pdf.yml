@@ -15,8 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Gerar PDFs
         run: |
-          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha.pdf "file://$PWD/curriculo.html"
-          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha-en.pdf "file://$PWD/curriculo-en.html"
+          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha.pdf "file://$GITHUB_WORKSPACE/curriculo.html"
+          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha-en.pdf "file://$GITHUB_WORKSPACE/curriculo-en.html"
           ls -lh assets/curriculo-eric-rocha.pdf assets/curriculo-eric-rocha-en.pdf
       - name: Commitar PDFs
         run: |
