@@ -182,6 +182,10 @@
   @media(max-width:760px){.curve-groups{grid-template-columns:minmax(0,1fr);gap:18px}}
   .curve-group h5{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;font-weight:500;margin-bottom:6px}
   .curve-group.a h5{color:var(--coral)} .curve-group.b h5{color:var(--yellow)} .curve-group.c h5{color:var(--blue)}
+  .curve-group p{color:var(--muted);font-size:.94rem}
+  .curve-group .pace{display:flex;gap:5px;margin:10px 0 12px}
+  .curve-group .pace i{display:block;height:7px;flex:1;border-radius:4px;background:rgba(190,205,225,.13)}
+  .curve-group.a .pace i.on{background:var(--coral)} .curve-group.b .pace i.on{background:var(--yellow)} .curve-group.c .pace i.on{background:var(--blue)}
   .curve-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
   .curve-row:last-child{border-bottom:0}
   .curve-row .cls{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
@@ -324,7 +328,7 @@
       <p>Em vez de só listar ferramentas, preferi mostrar três painéis que implementei de verdade numa operação de supermercado: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong> e <strong>cobertura de estoque</strong>. Em cada um conto como estruturo o dashboard — de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. Ruptura e cobertura já estiveram juntas num case só, mas são decisões diferentes: uma trata do problema instalado, a outra antecipa o que vem. Por isso cada uma ganhou o seu.</p>
     </div>
 
-    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três painéis são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação dos três painéis — incluindo os critérios de dias sem venda por curva-Loja da ruptura de vendas e, só na cobertura de estoque, a janela de 60 dias da venda média diária.</p>
+    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos três painéis são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação dos três painéis. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
 
     <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
@@ -398,33 +402,30 @@
         <div class="rupture-type vendas">
           <h4>2. Ruptura de vendas</h4>
           <p>O item está ativo, <strong>tem saldo positivo, mas não vende</strong> há mais tempo do que o esperado para o giro dele. O sistema jura que o produto existe; a venda diz que, para o cliente, ele não está lá. Isso levanta outras hipóteses: <strong>falta de exposição na gôndola, produto preso no depósito, estoque fantasma</strong> (saldo no sistema diferente do físico), <strong>localização ou planograma, cadastro ou preço</strong>.</p>
-          <div class="formula">ruptura de vendas = saldo &gt; 0, com dias sem venda pelo critério da curva-Loja do item</div>
-          <p>A régua não pode ser uma só para o mix inteiro. Por isso defini o critério pela <strong>curva-Loja</strong> — a curva do item naquela loja específica: nos itens de maior giro ela aperta (um A1 é definido com <strong>2 dias sem venda</strong>); nos de menor giro, afrouxa (um C3, com <strong>30 dias sem venda</strong>). A tabela completa está logo abaixo. E um detalhe que faz diferença: <strong>produto com estoque zero sai dessa base</strong> — ele já é contado no indicador anterior, e misturar os dois só embaralharia a leitura.</p>
+          <div class="formula">ruptura de vendas = saldo &gt; 0, com dias sem venda além do limite da curva do item na loja</div>
+          <p>A régua não pode ser uma só para o mix inteiro. Por isso o limite de dias sem venda variava conforme a <strong>curva do item naquela loja</strong>: mais curto para os itens de maior giro, que deveriam vender quase todo dia, e mais longo para os de menor giro, que naturalmente passam mais tempo sem sair. E um detalhe que faz diferença: <strong>produto com estoque zero ficava fora dessa base</strong> — ele já é contado no indicador anterior, e misturar os dois só embaralharia a leitura.</p>
           <p class="action"><b>Ação:</b> investigar na loja antes de comprar — conferir gôndola, depósito, saldo físico e cadastro.</p>
         </div>
       </div>
 
       <div class="curve-criteria">
-        <h4>Ruptura de vendas: dias sem venda por curva-Loja</h4>
-        <p>É esta tabela que define a ruptura de vendas. A curva é calculada <strong>por loja</strong>, porque o mesmo item pode girar muito numa unidade e pouco em outra — e a régua acompanha esse giro: <strong>aperta nos itens de maior giro e afrouxa nos de menor giro</strong>. Produtos com <strong>estoque zero ficam fora dessa base</strong>, pois já são tratados pelo indicador de estoque zero.</p>
+        <h4>Uma régua para cada ritmo de giro</h4>
+        <p>A curva é calculada <strong>por loja</strong>, porque o mesmo item pode girar muito numa unidade e pouco em outra — e o limite de dias sem venda acompanha esse giro. Produtos com <strong>estoque zero ficam fora dessa base</strong>, pois já são tratados pelo indicador de estoque zero.</p>
         <div class="curve-groups">
           <div class="curve-group a">
-            <h5>CURVA A</h5>
-            <div class="curve-row"><span class="cls">A1</span><span class="bar"><i style="width:7%"></i></span><span class="days"><b>2</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">A2</span><span class="bar"><i style="width:10%"></i></span><span class="days"><b>3</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">A3</span><span class="bar"><i style="width:13%"></i></span><span class="days"><b>4</b> dias sem venda</span></div>
+            <h5>GIRO ALTO</h5>
+            <span class="pace" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            <p>Itens que deveriam vender quase todo dia. Aqui o limite é o <strong>mais curto</strong>: poucos dias sem venda já são sinal de que algo está errado na loja.</p>
           </div>
           <div class="curve-group b">
-            <h5>CURVA B</h5>
-            <div class="curve-row"><span class="cls">B1</span><span class="bar"><i style="width:17%"></i></span><span class="days"><b>5</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">B2</span><span class="bar"><i style="width:20%"></i></span><span class="days"><b>6</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">B3</span><span class="bar"><i style="width:23%"></i></span><span class="days"><b>7</b> dias sem venda</span></div>
+            <h5>GIRO MÉDIO</h5>
+            <span class="pace" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+            <p>Itens com saída regular, mas sem a mesma frequência. O limite fica no <strong>meio do caminho</strong>, acompanhando o ritmo esperado deles.</p>
           </div>
           <div class="curve-group c">
-            <h5>CURVA C</h5>
-            <div class="curve-row"><span class="cls">C1</span><span class="bar"><i style="width:33%"></i></span><span class="days"><b>10</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">C2</span><span class="bar"><i style="width:50%"></i></span><span class="days"><b>15</b> dias sem venda</span></div>
-            <div class="curve-row"><span class="cls">C3</span><span class="bar"><i style="width:100%"></i></span><span class="days"><b>30</b> dias sem venda</span></div>
+            <h5>GIRO BAIXO</h5>
+            <span class="pace" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+            <p>A cauda longa do mix, que naturalmente passa mais tempo sem vender. Aqui o limite é o <strong>mais longo</strong>, para não gerar alerta à toa.</p>
           </div>
         </div>
       </div>
@@ -434,8 +435,8 @@
           <h4>Como implementei</h4>
           <ul>
             <li><strong>Base:</strong> cruzo o saldo de estoque por item e loja com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</li>
-            <li><strong>Regras separadas:</strong> ruptura de estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo sem venda pelo critério da curva-Loja (A1: 2 dias, A2: 3, A3: 4, B1: 5, B2: 6, B3: 7, C1: 10, C2: 15, C3: 30), com os produtos de estoque zero fora dessa base. Dois indicadores, nunca somados num número só.</li>
-            <li><strong>Priorização:</strong> ordeno as listas por curva-Loja, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia.</li>
+            <li><strong>Regras separadas:</strong> ruptura de estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo sem venda além do limite definido para a curva do item naquela loja — mais curto no giro alto, mais longo no giro baixo —, com os produtos de estoque zero fora dessa base. Dois indicadores, nunca somados num número só.</li>
+            <li><strong>Priorização:</strong> ordeno as listas pela curva do item na loja, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia.</li>
             <li><strong>Na tela:</strong> os dois indicadores lado a lado, por loja e categoria, com a lista acionável de itens logo abaixo — separando o que é para o setor de compras do que é para a operação da loja conferir.</li>
           </ul>
           <div class="code">
@@ -445,12 +446,11 @@
 <span class="fn2">DIVIDE</span>( [Itens Ativos Estoque Zero],
         [Itens Ativos] )
 
-<span class="cm">-- Ruptura de vendas: dias sem venda por curva-Loja</span>
-<span class="kw">Limite Curva-Loja (dias)</span> =
-<span class="fn2">SWITCH</span>( [Curva-Loja],
-    "A1", 2,  "A2", 3,  "A3", 4,
-    "B1", 5,  "B2", 6,  "B3", 7,
-    "C1", 10, "C2", 15, "C3", 30 )
+<span class="cm">-- O limite vem de uma tabela de parâmetros por curva;
+-- os valores reais não são exibidos aqui</span>
+<span class="kw">Limite Dias sem Venda</span> =
+<span class="fn2">SELECTEDVALUE</span>(
+    ParametrosCurva[Limite Dias sem Venda] )
 
 <span class="cm">-- Ruptura de vendas: estoque zero fora da base</span>
 <span class="kw">Itens Ruptura de Vendas</span> =
@@ -463,8 +463,8 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Leitura cruzada: estoque × venda</b><span>critério da curva-Loja</span></div>
-          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda: estoque zero sem venda pede abastecimento; estoque positivo sem venda pelo critério da curva-Loja pede investigação na loja; estoque positivo com venda é a situação esperada; estoque zero com venda indica item que vendeu e acabou, pedindo reposição.">
+          <div class="vt"><b>Leitura cruzada: estoque × venda</b><span>limite por curva na loja</span></div>
+          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda: estoque zero sem venda pede abastecimento; estoque positivo sem venda além do limite da curva na loja pede investigação na loja; estoque positivo com venda é a situação esperada; estoque zero com venda indica item que vendeu e acabou, pedindo reposição.">
             <span class="mh"></span>
             <span class="mh col">Vendeu</span>
             <span class="mh col">Dias sem venda pelo critério da curva</span>
@@ -485,7 +485,7 @@
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>A leitura cruzada muda a conversa: <strong>estoque zero é a falta já instalada e pede abastecimento; estoque positivo sem venda pede investigação na loja</strong>. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os dois, cada problema vai para quem consegue resolver: compras cuida do que zerou, a operação confere o que tem saldo e não vende. <em>(Os critérios de dias sem venda por curva-Loja acima são os que uso; já os percentuais do gráfico são demonstrativos — os números reais da operação não estão nesta página.)</em></p>
+        <p>A leitura cruzada muda a conversa: <strong>estoque zero é a falta já instalada e pede abastecimento; estoque positivo sem venda pede investigação na loja</strong>. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os dois, cada problema vai para quem consegue resolver: compras cuida do que zerou, a operação confere o que tem saldo e não vende. <em>(Os limites exatos por curva e os percentuais do gráfico não estão nesta página — o que mostro é a lógica do acompanhamento.)</em></p>
       </div>
     </article>
 
@@ -501,25 +501,32 @@
         <div>
           <h4>Como implementei</h4>
           <ul>
-            <li><strong>A conta:</strong> cobertura em dias = <strong>estoque disponível ÷ venda média diária</strong>. Na venda média diária, uso os <strong>últimos 60 dias</strong>: a quantidade vendida nesse período, dividida por 60. É uma janela que suaviza um fim de semana atípico sem ficar presa a um ritmo antigo demais. E vale separar bem: <strong>essa janela de 60 dias é só da cobertura</strong> — não tem relação com a ruptura de vendas, que segue os dias sem venda por curva-Loja, nem com a ruptura de estoque zero, que é saldo igual a zero.</li>
+            <li><strong>A conta:</strong> cobertura em dias = <strong>estoque disponível ÷ venda média diária</strong>, com a venda média diária calculada em uma <strong>janela móvel recente</strong> do histórico de vendas. A ideia da janela é suavizar um fim de semana atípico sem ficar presa a um ritmo antigo demais. E vale separar bem: <strong>essa janela móvel é só da cobertura</strong> — não tem relação com a ruptura de vendas, que segue o limite de dias sem venda da curva do item na loja, nem com a ruptura de estoque zero, que é saldo igual a zero.</li>
             <li><strong>A leitura:</strong> o número de dias, sozinho, não diz muito. Ele só ganha sentido comparado ao <strong>lead time do fornecedor</strong>, ao <strong>intervalo entre pedidos</strong> e ao <strong>estoque de segurança</strong>. Se a cobertura não atravessa esse caminho, o item tende a faltar antes de o próximo pedido chegar — e aí a conversa é antecipar o pedido ou rever o ponto de reposição, principalmente nos itens de curva A da loja, onde a falta aparece rápido. Se atravessa com folga de sobra, a conversa é a contrária: dosar a compra e liberar o capital que está parado.</li>
-            <li><strong>Um cuidado na base:</strong> item sem venda nenhuma nos 60 dias tem venda média zero, e aí a cobertura não é um número — é outro problema. Esses itens não entram na conta como “cobertura infinita”; eles aparecem separados, porque saldo sem giro é assunto do case anterior, não deste.</li>
+            <li><strong>Um cuidado na base:</strong> item sem venda nenhuma no histórico recente tem venda média zero, e aí a cobertura não é um número — é outro problema. Esses itens não entram na conta como “cobertura infinita”; eles aparecem separados, porque saldo sem giro é assunto do case anterior, não deste.</li>
             <li><strong>Na tela:</strong> a distribuição da cobertura por curva do item na loja e, logo abaixo, a lista acionável ordenada pela <strong>folga sobre o lead time</strong> — quem está prestes a faltar aparece primeiro; quem está estocado além do giro aparece numa lista própria, de excesso.</li>
           </ul>
           <div class="code">
             <div class="fn">Medidas em DAX (versão demonstrativa)</div>
-            <pre><span class="cm">-- Cobertura, e só ela: média de 60 dias</span>
-<span class="kw">Venda Média Diária (60 dias)</span> =
+            <pre><span class="cm">-- Cobertura, e só ela: janela móvel recente.
+-- A duração vem de parâmetro; o valor real
+-- não é exibido aqui</span>
+<span class="kw">Venda Média Diária</span> =
+<span class="kw">VAR</span> JanelaDias =
+    <span class="fn2">SELECTEDVALUE</span>(
+        Parametros[Janela Média (dias)] )
+<span class="kw">RETURN</span>
 <span class="fn2">DIVIDE</span>(
     <span class="fn2">CALCULATE</span>(
         <span class="fn2">SUM</span>( Vendas[Quantidade] ),
         <span class="fn2">DATESINPERIOD</span>( Calendario[Data],
-            <span class="fn2">MAX</span>( Calendario[Data] ), -60, <span class="kw">DAY</span> ) ),
-    60 )
+            <span class="fn2">MAX</span>( Calendario[Data] ),
+            -JanelaDias, <span class="kw">DAY</span> ) ),
+    JanelaDias )
 
 <span class="kw">Cobertura (dias)</span> =
 <span class="fn2">DIVIDE</span>( [Estoque Disponível],
-        [Venda Média Diária (60 dias)] )
+        [Venda Média Diária] )
 
 <span class="kw">Folga sobre o Lead Time (dias)</span> =
     [Cobertura (dias)]
@@ -527,14 +534,14 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Cobertura mediana por curva-Loja</b><span>dias · dados sintéticos</span></div>
+          <div class="vt"><b>Cobertura mediana por curva na loja</b><span>dias · dados sintéticos</span></div>
           <div id="coberturaList"></div>
           <p style="color:var(--faint);font-size:.86rem;margin-top:14px">O desenho esperado é esse: item de curva A gira rápido e trabalha com poucos dias de saldo; o de curva C, devagar, acumula cobertura longa. O que o painel procura é o item fora do padrão da própria curva — curto demais para o lead time, ou longo demais para o giro. Os dias aqui são ilustrativos, não são faixas-alvo.</p>
         </div>
       </div>
       <div class="decisions">
         <h4>Para que serve, na prática</h4>
-        <p>Juntando os três cases, a leitura fica completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A janela de 60 dias da venda média é a que uso; os dias do gráfico acima são demonstrativos — os números reais da operação não estão nesta página.)</em></p>
+        <p>Juntando os três cases, a leitura fica completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A duração da janela da venda média e os dias do gráfico acima não são os da operação — o que mostro é a lógica do acompanhamento.)</em></p>
       </div>
     </article>
   </div>
