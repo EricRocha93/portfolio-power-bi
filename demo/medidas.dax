@@ -1,0 +1,113 @@
+-- Medidas demonstrativas. Parâmetros são genéricos e devem ser definidos
+-- na tabela Parametros por quem reproduz o exercício.
+
+Receita =
+SUM ( fato_vendas[receita] )
+
+Custo das vendas =
+SUM ( fato_vendas[custo] )
+
+Margem bruta =
+[Receita] - [Custo das vendas]
+
+Margem % =
+DIVIDE ( [Margem bruta], [Receita] )
+
+Quantidade vendida =
+SUM ( fato_vendas[quantidade] )
+
+Estoque sistema =
+SUM ( fato_estoque[saldo_sistema] )
+
+Itens ativos =
+CALCULATE (
+    DISTINCTCOUNT ( dim_produto[produto_id] ),
+    dim_produto[ativo] = "Sim"
+)
+
+Itens estoque zero =
+CALCULATE (
+    COUNTROWS ( fato_estoque ),
+    fato_estoque[saldo_sistema] = 0
+)
+
+% itens estoque zero =
+DIVIDE ( [Itens estoque zero], COUNTROWS ( fato_estoque ) )
+
+Data referência =
+MAX ( fato_estoque[data_snapshot] )
+
+Dias sem venda =
+VAR DataRef = [Data referência]
+VAR UltimaVenda = MAX ( fato_estoque[ultima_venda] )
+RETURN
+    IF ( ISBLANK ( UltimaVenda ), BLANK (), DataRef - UltimaVenda )
+
+Limite dias sem venda =
+VAR Curva = SELECTEDVALUE ( dim_produto[curva] )
+RETURN
+    SWITCH (
+        Curva,
+        "A", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva A] ),
+        "B", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva B] ),
+        "C", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva C] )
+    )
+
+Itens ruptura de vendas =
+SUMX (
+    fato_estoque,
+    VAR Saldo = fato_estoque[saldo_sistema]
+    VAR UltimaVenda = fato_estoque[ultima_venda]
+    VAR Dias = fato_estoque[data_snapshot] - UltimaVenda
+    VAR Curva =
+        LOOKUPVALUE (
+            dim_produto[curva],
+            dim_produto[produto_id], fato_estoque[produto_id]
+        )
+    VAR Limite =
+        SWITCH (
+            Curva,
+            "A", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva A] ),
+            "B", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva B] ),
+            "C", SELECTEDVALUE ( Parametros[Limite dias sem venda - curva C] )
+        )
+    RETURN
+        IF ( Saldo > 0 && NOT ISBLANK ( UltimaVenda ) && Dias > Limite, 1, 0 )
+)
+
+Venda média diária =
+VAR Janela = SELECTEDVALUE ( Parametros[Janela móvel cobertura (dias)] )
+VAR DataRef = [Data referência]
+VAR Qtd =
+    CALCULATE (
+        [Quantidade vendida],
+        DATESINPERIOD ( dim_calendario[data], DataRef, -Janela, DAY )
+    )
+RETURN
+    DIVIDE ( Qtd, Janela )
+
+Cobertura dias =
+DIVIDE ( [Estoque sistema], [Venda média diária] )
+
+Perda identificada valor =
+SUM ( fato_quebras_identificadas[valor_custo] )
+
+Perda identificada % venda =
+DIVIDE ( [Perda identificada valor], [Receita] )
+
+Perda não identificada valor =
+ABS (
+    SUMX (
+        fato_inventario,
+        MIN ( 0, fato_inventario[valor_diferenca_custo] )
+    )
+)
+
+Perda não identificada % venda =
+DIVIDE ( [Perda não identificada valor], [Receita] )
+
+Perda total valor =
+[Perda identificada valor] + [Perda não identificada valor]
+
+Participação perda não identificada =
+DIVIDE ( [Perda não identificada valor], [Perda total valor] )
