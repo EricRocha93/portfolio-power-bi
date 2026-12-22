@@ -42,7 +42,7 @@ Também implementei o acompanhamento de quebras, separando dois tipos de perda q
 - **Perda identificada:** registrada no controle de estoque com causa conhecida, como avaria, vencimento, deterioração, embalagem danificada ou produto sem condição de venda.
 - **Perda não identificada:** somente a diferença a menor entre o estoque do sistema e o estoque físico apurada no inventário.
 
-Separar as duas evita olhar só para a quebra lançada e perder o que o inventário revela. A perda identificada ajuda a atacar processo, manuseio, validade, compra e exposição. A não identificada também importa porque infla o estoque sistêmico, cria estoque fantasma e distorce as leituras de ruptura de vendas e cobertura.
+O indicador quebra/venda usa a quebra valorizada a custo no numerador e a venda bruta no denominador. Separar as duas evita olhar só para a quebra lançada e perder o que o inventário revela. A perda identificada ajuda a atacar processo, manuseio, validade, compra e exposição. A não identificada também importa porque infla o estoque sistêmico, cria estoque fantasma e distorce as leituras de ruptura de vendas e cobertura.
 
 ## Privacidade e dados
 
