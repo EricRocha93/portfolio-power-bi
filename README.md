@@ -66,8 +66,9 @@ Parâmetros operacionais exatos também não são publicados aqui. A página nã
 
 ```text
 .
-├── index.html   # página pública do portfólio
-└── README.md    # este arquivo
+├── index.html       # página pública do portfólio (PT/EN)
+├── assets/og.png    # imagem de compartilhamento
+└── README.md        # este arquivo
 ```
 
 O site é estático e publicado com GitHub Pages a partir da branch `main`.

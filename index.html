@@ -4,21 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>Eric Rocha — Analista de Dados e Power BI</title>
-<meta name="description" content="Sou Eric Rocha, analista de dados em Olímpia (SP). Trabalho com Business Intelligence e Power BI, principalmente com dados do varejo e de supermercados.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310151d'/%3E%3Crect x='14' y='36' width='9' height='16' rx='2' fill='%23e8bd2a' fill-opacity='.5'/%3E%3Crect x='28' y='26' width='9' height='26' rx='2' fill='%23e8bd2a' fill-opacity='.75'/%3E%3Crect x='42' y='14' width='9' height='38' rx='2' fill='%23e8bd2a'/%3E%3C/svg%3E">
+<title>Eric Rocha — Analista de Dados e BI · Power BI</title>
+<meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras.">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas e margem, ruptura de estoque, cobertura e quebras no varejo.">
+<meta property="og:title" content="Eric Rocha — Analista de Dados e BI · Power BI">
+<meta property="og:description" content="5 anos de BI no varejo alimentar: vendas e margem, ruptura de estoque zero × ruptura de vendas, cobertura de estoque e quebras. Do dado bruto à decisão.">
 <meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Eric Rocha — Analista de Dados e Power BI">
-<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, ruptura de estoque zero e de vendas, cobertura de estoque e quebras.">
+<meta property="og:url" content="https://ericrocha93.github.io/portfolio-power-bi/">
+<meta property="og:image" content="https://ericrocha93.github.io/portfolio-power-bi/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eric Rocha — Analista de Dados e BI · Power BI">
+<meta name="twitter:description" content="Dashboards em Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras.">
+<meta name="twitter:image" content="https://ericrocha93.github.io/portfolio-power-bi/assets/og.png">
 <style>
   :root{
     --bg:#10151d; --bg2:#141b25; --panel:#171f2a; --panel2:#1a2431;
-    --line:rgba(190,205,225,.13); --line2:rgba(190,205,225,.24);
-    --ink:#eceff3; --muted:#b3bdc9; --faint:#8a96a6;
+    --line:rgba(190,205,225,.13); --line2:rgba(190,205,225,.26);
+    --ink:#eceff3; --muted:#bcc6d2; --faint:#9aa7b8;
     --yellow:#e8bd2a; --yellow-ink:#211a03; --teal:#3fbfa9; --blue:#7aa7d9; --coral:#e07a63; --violet:#a58fd6;
     --radius:10px;
   }
@@ -27,20 +30,21 @@
   body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--yellow);color:var(--yellow-ink)}
   a{color:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:4px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.14;letter-spacing:-.015em}
+  h1,h2,h3{line-height:1.14;letter-spacing:-.015em}
 
-  nav{position:sticky;top:0;z-index:50;background:rgba(16,21,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:26px;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;min-height:44px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(16,21,29,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:22px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;min-height:44px}
   .brand .bars{display:flex;align-items:flex-end;gap:3px;height:20px}
   .brand .bars i{display:block;width:5px;border-radius:1px;background:var(--yellow)}
   .brand .bars i:nth-child(1){height:8px;opacity:.5}
   .brand .bars i:nth-child(2){height:14px;opacity:.75}
   .brand .bars i:nth-child(3){height:20px}
-  .brand small{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:.72rem;color:var(--faint)}
+  .brand small{display:block;font-weight:400;font-size:.72rem;color:var(--faint)}
   .nav-links{display:flex;gap:2px;margin-left:auto}
-  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:10px 11px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
   .nav-links a:hover{color:var(--ink);background:rgba(190,205,225,.07)}
   .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 20px;border-radius:9px;min-height:47px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn:active{transform:translateY(1px)}
@@ -49,27 +53,29 @@
   .btn-ghost{border-color:var(--line2);color:var(--ink);background:transparent}
   .btn-ghost:hover{background:rgba(190,205,225,.07)}
   .btn-nav{padding:8px 16px;min-height:41px;font-size:.9rem}
-  @media(max-width:820px){.nav-links{display:none}.nav-in{gap:12px}.btn-nav{margin-left:auto}}
-  @media(max-width:480px){.brand{font-size:.97rem}.brand small{display:none}.btn-nav{padding:8px 13px;font-size:.86rem;white-space:nowrap}}
+  .lang{display:flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;padding:3px;flex:none}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;padding:6px 11px;border-radius:6px;cursor:pointer;min-height:36px;min-width:42px}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#141b25}
+  @media(max-width:900px){.nav-links{display:none}.nav-in{gap:12px}.lang{margin-left:auto}}
+  @media(max-width:520px){.brand{font-size:.97rem}.brand small{display:none}.btn-nav{padding:8px 12px;font-size:.86rem;white-space:nowrap}.wrap{padding:0 17px}}
 
-  .hero{padding:64px 0 58px;border-bottom:1px solid var(--line)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:54px;align-items:center}
-  @media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:38px}.hero{padding:42px 0 46px}}
-  .hello{color:var(--yellow);font-weight:600;font-size:.98rem;margin-bottom:16px}
-  h1{font-size:clamp(2.15rem,4.6vw,3.35rem);font-weight:800;max-width:13em}
+  .hero{padding:60px 0 54px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:center}
+  @media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}.hero{padding:40px 0 44px}}
+  .hello{color:var(--yellow);font-weight:600;font-size:.98rem;margin-bottom:15px}
+  h1{font-size:clamp(2.1rem,4.6vw,3.25rem);font-weight:800;max-width:14em}
   h1 em{font-style:normal;color:var(--yellow)}
-  .hero-sub{margin-top:20px;font-size:1.08rem;color:var(--muted);max-width:35em}
+  .hero-sub{margin-top:19px;font-size:1.08rem;color:var(--muted);max-width:35em}
   .hero-sub strong{color:var(--ink);font-weight:600}
-  .hero-sub + .hero-sub{margin-top:12px;font-size:1rem}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero-meta{margin-top:28px;color:var(--faint);font-size:.92rem;line-height:1.9}
-  .hero-meta span{white-space:normal}
+  .hero-sub + .hero-sub{margin-top:11px;font-size:1rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+  .hero-meta{margin-top:26px;color:var(--faint);font-size:.92rem;line-height:1.9}
   .hero-meta span:not(:last-child)::after{content:"·";margin:0 10px;color:var(--line2)}
 
   .dash{min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
   .dash-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-  .dash-head .t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:.97rem}
-  .dash-head .tag{font-size:.72rem;color:var(--yellow);border:1px solid rgba(232,189,42,.4);padding:2px 8px;border-radius:999px}
+  .dash-head .t{font-weight:700;font-size:.97rem}
+  .dash-head .tag{font-size:.72rem;color:var(--yellow);border:1px solid rgba(232,189,42,.45);padding:2px 8px;border-radius:999px}
   .seg{margin-left:auto;max-width:100%;flex-wrap:wrap;display:flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;padding:3px}
   .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:6px;cursor:pointer;min-height:37px}
   .seg button[aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink)}
@@ -77,7 +83,7 @@
   @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
   .kpi{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
   .kpi .l{font-size:.78rem;color:var(--faint);font-weight:500}
-  .kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(1.02rem,2.6vw,1.38rem);font-weight:500;margin-top:2px;white-space:nowrap}
+  .kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(1rem,2.6vw,1.36rem);font-weight:500;margin-top:2px;white-space:nowrap}
   .kpi .d{font-size:.76rem;margin-top:2px}
   .up{color:var(--teal)} .down{color:var(--coral)}
   .chart-box{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:15px 13px 7px}
@@ -87,64 +93,98 @@
   svg.chart{width:100%;height:auto;display:block}
   .dash-foot{margin-top:13px;font-size:.84rem;color:var(--faint)}
 
-  section{padding:68px 0}
-  @media(max-width:700px){section{padding:48px 0}}
-  .sec-head{max-width:42em;margin-bottom:36px}
+  section{padding:64px 0}
+  @media(max-width:700px){section{padding:46px 0}}
+  .sec-head{max-width:44em;margin-bottom:34px}
   .sec-head .where{color:var(--faint);font-size:.92rem;margin-bottom:8px}
   h2{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:750}
   .sec-head p{color:var(--muted);margin-top:13px;font-size:1.03rem}
+  .sec-head p strong{color:var(--ink)}
 
-  .skills-band{border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0}
+  .skills-band{border-bottom:1px solid var(--line);background:var(--bg2);padding:20px 0}
   .skills{color:var(--muted);font-size:.96rem;line-height:2}
   .skills b{color:var(--ink);font-weight:600}
   .skills .sep{color:var(--faint);margin:0 7px}
 
-  .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
-  @media(max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
-  .about-grid p{color:var(--muted);font-size:1.05rem;margin-bottom:16px;max-width:38em}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:54px;align-items:start}
+  @media(max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr);gap:30px}}
+  .about-grid p{color:var(--muted);font-size:1.05rem;margin-bottom:15px;max-width:38em}
   .about-grid p strong{color:var(--ink);font-weight:600}
   .fact-card{border-top:2px solid var(--yellow);padding-top:6px}
-  .fact{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .fact{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
   .fact .k{font-size:.84rem;color:var(--faint);white-space:nowrap;padding-top:2px}
   .fact .v{text-align:right;font-weight:500;font-size:.95rem;overflow-wrap:anywhere}
   .fact .v small{display:block;color:var(--muted);font-weight:400;font-size:.86rem}
 
   #projetos{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .demo-note{border-left:3px solid var(--yellow);padding:4px 0 4px 18px;color:var(--muted);font-size:.98rem;max-width:46em;margin-bottom:32px}
+  .demo-note{border-left:3px solid var(--yellow);padding:4px 0 4px 18px;color:var(--muted);font-size:.98rem;max-width:46em;margin-bottom:30px}
   .demo-note strong{color:var(--ink)}
-  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
   .filters button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.91rem;font-weight:500;padding:9px 17px;border-radius:999px;cursor:pointer;min-height:43px}
   .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#141b25;font-weight:600}
   .case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
-  @media(max-width:700px){.case{padding:23px 19px}}
+  @media(max-width:700px){.case{padding:23px 18px}}
   .case[hidden]{display:none}
   .case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
   .case-num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;color:var(--yellow)}
-  .case h3{font-size:clamp(1.32rem,2.8vw,1.7rem);font-weight:750;flex:1;min-width:200px}
+  .case h3{font-size:clamp(1.3rem,2.8vw,1.66rem);font-weight:750;flex:1;min-width:200px}
   .case .area{font-size:.86rem;color:var(--faint)}
-  .case .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:26px}
+  .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .case .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:24px}
   .case .problem strong{color:var(--ink);font-weight:600}
-  .case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-  .case:nth-of-type(even) .case-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
-  @media(max-width:900px){.case-grid,.case:nth-of-type(even) .case-grid{grid-template-columns:minmax(0,1fr)}}
+  .case-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+  @media(max-width:920px){.case-grid{grid-template-columns:minmax(0,1fr)}}
   .case h4{font-size:.92rem;color:var(--ink);margin-bottom:11px;font-weight:600}
-  .case ul{list-style:none}
-  .case li{position:relative;padding-left:20px;color:var(--muted);margin-bottom:10px;font-size:.96rem}
-  .case li::before{content:"—";position:absolute;left:0;color:var(--yellow)}
-  .case li strong{color:var(--ink);font-weight:600}
-  .code{background:#0c1118;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;margin-top:19px}
-  .code .fn{font-size:.76rem;color:var(--faint);margin-bottom:9px}
-  .code pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.83rem;line-height:1.65;color:#c3cedd;white-space:pre}
+
+  /* Estrutura padronizada dos cases */
+  .struct{margin:0}
+  .struct>div{display:grid;grid-template-columns:138px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .struct>div:first-child{border-top:1px solid var(--line)}
+  @media(max-width:560px){.struct>div{grid-template-columns:minmax(0,1fr);gap:3px}}
+  .struct dt{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--yellow);padding-top:3px}
+  .struct dd{color:var(--muted);font-size:.96rem}
+  .struct dd strong{color:var(--ink);font-weight:600}
+  .struct dd .formula{display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.8rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:8px;overflow-wrap:anywhere}
+
+  .code{background:#0c1118;border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin-top:18px}
+  .code .fn{font-size:.76rem;color:var(--faint);margin-bottom:8px}
+  .code pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;line-height:1.62;color:#c3cedd;white-space:pre-wrap;overflow-wrap:anywhere}
   .code .kw{color:var(--yellow)} .code .fn2{color:var(--teal)} .code .cm{color:var(--faint)}
-  .decisions{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
-  .decisions p{color:var(--muted);max-width:52em}
-  .decisions p strong{color:var(--ink);font-weight:600}
-  .viz{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:17px}
-  .viz .vt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+
+  /* Miniatura de painel demonstrativo */
+  .viz{background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:12px;padding:17px;min-width:0}
+  .viz .vt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .viz .vt b{font-size:.93rem}
-  .viz .vt span{font-size:.76rem;color:var(--faint)}
+  .viz .vt span{font-size:.74rem;color:var(--yellow);border:1px solid rgba(232,189,42,.45);padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .viz .vt2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+  .viz .vt2 b{font-size:.88rem}
+  .viz .vt2 span{font-size:.76rem;color:var(--faint)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+  .chips span{font-size:.78rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;background:rgba(190,205,225,.05)}
+  .chips span b{color:var(--ink);font-weight:600}
+  .mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:6px}
+  @media(max-width:480px){.mini-kpis{grid-template-columns:1fr 1fr}.mini-kpi:last-child{grid-column:span 2}}
+  .mini-kpi{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:0}
+  .mini-kpi .l{font-size:.72rem;color:var(--faint)}
+  .mini-kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:1.08rem;margin-top:1px;white-space:nowrap}
+  .mini-kpi .d{font-size:.72rem;color:var(--muted)}
+  .rank{width:100%;border-collapse:collapse;font-size:.87rem;margin-top:4px}
+  .rank caption{text-align:left;font-size:.88rem;font-weight:600;padding:12px 0 6px}
+  .rank th{text-align:left;color:var(--faint);font-weight:600;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;padding:6px 8px 6px 0;border-bottom:1px solid var(--line2)}
+  .rank td{color:var(--muted);padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .rank tr:last-child td{border-bottom:0}
+  .rank td.num,.rank th.num{text-align:right;padding-right:0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.83rem;white-space:nowrap}
+  .rank td b{color:var(--ink);font-weight:600}
+  .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .pill.coral{color:var(--coral);border:1px solid rgba(224,122,99,.55)}
+  .pill.blue{color:var(--blue);border:1px solid rgba(122,167,217,.55)}
+  .pill.teal{color:var(--teal);border:1px solid rgba(63,191,169,.5)}
+  .pill.yellow{color:var(--yellow);border:1px solid rgba(232,189,42,.5)}
+  .pill.violet{color:var(--violet);border:1px solid rgba(165,143,214,.55)}
   .legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:9px;font-size:.85rem;color:var(--muted)}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+  .viz-note{color:var(--faint);font-size:.84rem;margin-top:13px}
+
   .abc-row{display:grid;grid-template-columns:32px 1fr 82px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
   .abc-row:last-child{border-bottom:0}
   .abc-row .cls{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;text-align:center;border-radius:7px;padding:4px 0}
@@ -152,108 +192,101 @@
   .abc-row .bar i{display:block;height:100%;border-radius:5px}
   .abc-row .pct{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;text-align:right;color:var(--muted);font-size:.83rem}
   .abc-row .nm{display:block;color:var(--muted);font-size:.86rem;margin-bottom:6px}
-  .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow);padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .rupture-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-bottom:28px}
-  @media(max-width:900px){.rupture-types{grid-template-columns:minmax(0,1fr);gap:22px}}
-  .rupture-type{border-top:2px solid var(--line2);padding-top:15px}
-  .rupture-type.zero{border-top-color:var(--coral)}
-  .rupture-type.vendas{border-top-color:var(--blue)}
-  .rupture-type h4{font-size:1rem;margin-bottom:8px}
-  .rupture-type p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
-  .rupture-type p strong{color:var(--ink);font-weight:600}
-  .rupture-type .formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.8rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-bottom:10px;overflow-wrap:anywhere}
-  .rupture-type .action{font-size:.93rem}
-  .rupture-type .action b{color:var(--yellow);font-weight:600}
-  .matrix{display:grid;grid-template-columns:86px 1fr 1fr;gap:6px;margin:4px 0 20px;font-size:.82rem;line-height:1.45}
-  .matrix .mh{color:var(--faint);font-weight:600;display:flex;align-items:center;padding:4px 2px}
-  .matrix .mh.col{justify-content:center;text-align:center}
-  .matrix .cell{border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--muted);background:rgba(190,205,225,.04)}
-  .matrix .cell b{display:block;color:var(--ink);font-size:.86rem;margin-bottom:3px}
-  .matrix .cell.alert{border-color:rgba(224,122,99,.5);background:rgba(224,122,99,.09)}
-  .matrix .cell.investigate{border-color:rgba(122,167,217,.5);background:rgba(122,167,217,.09)}
-  .matrix .cell.ok{border-color:rgba(63,191,169,.4);background:rgba(63,191,169,.07)}
-  @media(max-width:480px){.matrix{grid-template-columns:64px 1fr 1fr;font-size:.76rem}.matrix .cell{padding:8px}.matrix .cell b{font-size:.8rem}}
-  .curve-criteria{border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:28px;background:rgba(0,0,0,.18)}
-  @media(max-width:700px){.curve-criteria{padding:19px}}
-  .curve-criteria h4{font-size:1rem;margin-bottom:8px}
-  .curve-criteria>p{color:var(--muted);font-size:.96rem;max-width:52em;margin-bottom:19px}
-  .curve-criteria>p strong{color:var(--ink);font-weight:600}
-  .curve-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
-  @media(max-width:760px){.curve-groups{grid-template-columns:minmax(0,1fr);gap:18px}}
-  .curve-group h5{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;font-weight:500;margin-bottom:6px}
+
+  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-bottom:26px}
+  @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr);gap:20px}}
+  .duo-type{border-top:2px solid var(--line2);padding-top:14px}
+  .duo-type.coral{border-top-color:var(--coral)} .duo-type.blue{border-top-color:var(--blue)}
+  .duo-type.yellow{border-top-color:var(--yellow)} .duo-type.violet{border-top-color:var(--violet)}
+  .duo-type h4{font-size:1rem;margin-bottom:7px}
+  .duo-type p{color:var(--muted);font-size:.95rem;margin-bottom:9px}
+  .duo-type p strong{color:var(--ink);font-weight:600}
+  .duo-type .formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.79rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:9px;overflow-wrap:anywhere}
+  .duo-type .action{font-size:.93rem}
+  .duo-type .action b{color:var(--yellow);font-weight:600}
+
+  .curve-box{border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:26px;background:rgba(0,0,0,.18)}
+  @media(max-width:700px){.curve-box{padding:17px}}
+  .curve-box h4{font-size:1rem;margin-bottom:7px}
+  .curve-box>p{color:var(--muted);font-size:.95rem;max-width:52em;margin-bottom:17px}
+  .curve-box>p strong{color:var(--ink)}
+  .curve-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  @media(max-width:760px){.curve-groups{grid-template-columns:minmax(0,1fr);gap:16px}}
+  .curve-group h5{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.8rem;font-weight:500;margin-bottom:5px}
   .curve-group.a h5{color:var(--coral)} .curve-group.b h5{color:var(--yellow)} .curve-group.c h5{color:var(--blue)}
-  .curve-group p{color:var(--muted);font-size:.94rem}
-  .curve-group .pace{display:flex;gap:5px;margin:10px 0 12px}
+  .curve-group p{color:var(--muted);font-size:.93rem}
+  .curve-group .pace{display:flex;gap:5px;margin:9px 0 11px}
   .curve-group .pace i{display:block;height:7px;flex:1;border-radius:4px;background:rgba(190,205,225,.13)}
   .curve-group.a .pace i.on{background:var(--coral)} .curve-group.b .pace i.on{background:var(--yellow)} .curve-group.c .pace i.on{background:var(--blue)}
-  .curve-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-  .curve-row:last-child{border-bottom:0}
-  .curve-row .cls{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
-  .curve-row .bar{display:block;height:7px;border-radius:4px;background:rgba(190,205,225,.12);overflow:hidden}
-  .curve-row .bar i{display:block;height:100%;border-radius:4px}
-  .curve-group.a .bar i{background:var(--coral)} .curve-group.b .bar i{background:var(--yellow)} .curve-group.c .bar i{background:var(--blue)}
-  .curve-row .days{color:var(--muted);white-space:nowrap}
-  .curve-row .days b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
 
-  .loss-block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
-  @media(max-width:700px){.loss-block{padding:23px 19px}}
-  .loss-block[hidden]{display:none}
-  .loss-tag{font-size:.76rem;font-weight:600;color:var(--violet);border:1px solid rgba(165,143,214,.45);padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .loss-block h3{font-size:clamp(1.32rem,2.8vw,1.7rem);font-weight:750;flex:1;min-width:200px}
-  .loss-block .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:26px}
-  .loss-block .problem strong{color:var(--ink);font-weight:600}
-  .loss-block h4{font-size:.92rem;color:var(--ink);margin-bottom:11px;font-weight:600}
-  .loss-block ul{list-style:none}
-  .loss-block li{position:relative;padding-left:20px;color:var(--muted);margin-bottom:10px;font-size:.96rem}
-  .loss-block li::before{content:"—";position:absolute;left:0;color:var(--yellow)}
-  .loss-block li strong{color:var(--ink);font-weight:600}
-  .rupture-type.loss-id{border-top-color:var(--yellow)}
-  .rupture-type.loss-unid{border-top-color:var(--violet)}
-  .loss-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:14px 0 12px;background:rgba(190,205,225,.1)}
+  .matrix{display:grid;grid-template-columns:82px 1fr 1fr;gap:6px;margin:4px 0 8px;font-size:.81rem;line-height:1.45}
+  .matrix .mh{color:var(--faint);font-weight:600;display:flex;align-items:center;padding:4px 2px}
+  .matrix .mh.col{justify-content:center;text-align:center}
+  .matrix .cell{border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--muted);background:rgba(190,205,225,.04)}
+  .matrix .cell b{display:block;color:var(--ink);font-size:.85rem;margin-bottom:2px}
+  .matrix .cell.alert{border-color:rgba(224,122,99,.55);background:rgba(224,122,99,.09)}
+  .matrix .cell.investigate{border-color:rgba(122,167,217,.55);background:rgba(122,167,217,.09)}
+  .matrix .cell.ok{border-color:rgba(63,191,169,.45);background:rgba(63,191,169,.07)}
+  @media(max-width:480px){.matrix{grid-template-columns:60px 1fr 1fr;font-size:.75rem}.matrix .cell{padding:7px}.matrix .cell b{font-size:.79rem}}
+
+  .loss-stack{display:flex;height:32px;border-radius:8px;overflow:hidden;margin:12px 0 11px;background:rgba(190,205,225,.1)}
   .loss-stack i{display:block;height:100%}
-  .loss-stack .seg-id{background:var(--yellow)}
-  .loss-stack .seg-unid{background:var(--violet)}
-  .loss-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
-  @media(max-width:480px){.loss-figures{grid-template-columns:minmax(0,1fr)}}
-  .loss-fig{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-width:0}
-  .loss-fig .l{font-size:.78rem;color:var(--faint)}
-  .loss-fig .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:1.22rem;margin-top:2px;white-space:nowrap}
-  .loss-fig .d{font-size:.78rem;color:var(--muted);margin-top:2px}
-  .loss-note{color:var(--faint);font-size:.86rem;margin-top:14px}
-  .loss-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
-  @media(max-width:760px){.loss-links{grid-template-columns:minmax(0,1fr);gap:18px}}
-  .loss-link h5{font-size:.95rem;font-weight:700;margin-bottom:6px}
-  .loss-link p{color:var(--muted);font-size:.94rem}
-  .loss-link p strong{color:var(--ink);font-weight:600}
+  .loss-stack .seg-id{background:var(--yellow)} .loss-stack .seg-unid{background:var(--violet)}
+  .links3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:24px;border-top:1px solid var(--line);padding-top:19px}
+  @media(max-width:760px){.links3{grid-template-columns:minmax(0,1fr);gap:16px}}
+  .links3 h5{font-size:.95rem;font-weight:700;margin-bottom:5px}
+  .links3 p{color:var(--muted);font-size:.93rem}
+  .links3 p strong{color:var(--ink)}
+
+  /* Modelagem e qualidade */
+  .model-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+  @media(max-width:920px){.model-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+  .star{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .star h3{font-size:1.02rem;margin-bottom:4px}
+  .star .sub{color:var(--faint);font-size:.86rem;margin-bottom:18px}
+  .star-diagram{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;align-items:center;text-align:center}
+  .dim,.factbox{border:1px solid var(--line2);border-radius:10px;padding:12px 8px;font-size:.86rem}
+  .dim{background:rgba(122,167,217,.08)}
+  .dim b,.factbox b{display:block;font-size:.9rem}
+  .dim span,.factbox span{color:var(--faint);font-size:.76rem;line-height:1.5;display:block;margin-top:3px}
+  .factbox{background:rgba(232,189,42,.1);border-color:rgba(232,189,42,.5);padding:16px 8px}
+  .factbox + .factbox{margin-top:10px}
+  .star-mid{display:flex;flex-direction:column}
+  .star-note{color:var(--muted);font-size:.92rem;margin-top:17px}
+  .star-note strong{color:var(--ink)}
+  @media(max-width:480px){.star-diagram{grid-template-columns:minmax(0,1fr)}.star{padding:18px}}
+  .quality h3{font-size:1.02rem;margin-bottom:6px}
+  .quality>p{color:var(--muted);font-size:.97rem;margin-bottom:8px}
+  .quality ul{list-style:none}
+  .quality li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+  .quality li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  .quality li strong{color:var(--ink);font-weight:600}
 
   .steps{max-width:860px}
-  .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
   .step:first-child{border-top:1px solid var(--line)}
   .step .n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.9rem;color:var(--yellow);padding-top:3px}
-  .step h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:.98rem;max-width:42em}
-  .step .tools{margin-top:8px;font-size:.85rem;color:var(--faint)}
+  .step h3{font-size:1.06rem;font-weight:700;margin-bottom:5px}
+  .step p{color:var(--muted);font-size:.97rem;max-width:42em}
+  .step .tools{margin-top:7px;font-size:.85rem;color:var(--faint)}
   @media(max-width:560px){.step{grid-template-columns:38px 1fr;gap:12px}}
 
-  .traj-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:start}
-  @media(max-width:900px){.traj-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
-  .traj-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
-  .tl,.certs{list-style:none}
-  .tl li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .tl .yr{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;color:var(--yellow);padding-top:2px}
-  .tl .what{font-weight:600;font-size:.97rem}
-  .tl .where{color:var(--muted);font-size:.9rem}
-  .certs li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem}
-  .certs .who{color:var(--muted);font-size:.88rem;display:block}
-  .certs .yr{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;color:var(--faint);font-size:.86rem;white-space:nowrap;padding-top:2px}
+  .traj{max-width:860px}
+  .traj ul{list-style:none}
+  .traj li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .traj li:first-child{border-top:1px solid var(--line)}
+  .traj .yr{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.84rem;color:var(--yellow);padding-top:2px}
+  .traj .what{color:var(--muted)}
+  .traj .what b{color:var(--ink);font-weight:600}
+  @media(max-width:520px){.traj li{grid-template-columns:70px 1fr;gap:11px}}
 
-  .contact{background:var(--bg2);border-top:1px solid var(--line);padding:72px 0}
-  .contact h2{font-size:clamp(1.85rem,4.2vw,2.7rem);font-weight:800;max-width:19em}
-  .contact p{color:var(--muted);margin:17px 0 30px;max-width:38em;font-size:1.04rem}
+  .contact{background:var(--bg2);border-top:1px solid var(--line);padding:68px 0}
+  .contact h2{font-size:clamp(1.85rem,4.2vw,2.65rem);font-weight:800;max-width:19em}
+  .contact p{color:var(--muted);margin:16px 0 28px;max-width:38em;font-size:1.04rem}
   .contact .row{display:flex;flex-wrap:wrap;gap:12px}
-  footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
+  footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
   .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
-  .foot-note{margin-top:14px;max-width:62em;line-height:1.65}
+  .foot-note{margin-top:12px;max-width:62em;line-height:1.65}
   footer a{color:var(--muted);text-decoration:none;padding:10px 0;display:inline-block;min-height:40px}
   footer a:hover{color:var(--yellow)}
 
@@ -266,13 +299,18 @@
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="Eric Rocha — início">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>Eric Rocha<small>analista de dados · Power BI</small></span>
+      <span>Eric Rocha<small data-en="data analyst · Power BI">analista de dados · Power BI</small></span>
     </a>
     <div class="nav-links">
-      <a href="#sobre">Sobre mim</a>
-      <a href="#projetos">Exemplos</a>
-      <a href="#processo">Como trabalho</a>
-      <a href="#trajetoria">Trajetória</a>
+      <a href="#sobre" data-en="About">Sobre mim</a>
+      <a href="#projetos" data-en="Cases">Cases</a>
+      <a href="#modelagem" data-en="Modeling">Modelagem</a>
+      <a href="#processo" data-en="How I work">Como trabalho</a>
+      <a href="#trajetoria" data-en="Background">Trajetória</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
     <a class="btn btn-yellow btn-nav" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
@@ -284,45 +322,45 @@
 <header class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
-      <p class="hello">Olá, eu sou o Eric.</p>
-      <h1>Trabalho com dados para responder perguntas bem concretas da <em>operação.</em></h1>
-      <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, margem, cadastros — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
-      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, um que separa a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, outro para a <strong>cobertura de estoque</strong> e um para as <strong>quebras</strong>, separando perda identificada de perda não identificada. Cada um responde a uma pergunta diferente da operação — por isso cada um ganhou o seu case.</p>
+      <p class="hello" data-en="Hi, I'm Eric.">Olá, eu sou o Eric.</p>
+      <h1 data-en-html="Data and BI analyst for <em>grocery retail.</em>">Analista de dados e BI para o <em>varejo alimentar.</em></h1>
+      <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> in Business Intelligence, mostly with <strong>Power BI</strong>. I turn the data a supermarket already has — sales, stock, margin, master data — into panels that answer concrete questions from the operation.">São <strong>5 anos de experiência</strong> em Business Intelligence, principalmente com <strong>Power BI</strong>. Transformo os dados que o supermercado já tem — vendas, estoque, margem, cadastros — em painéis que respondem a perguntas bem concretas da operação.</p>
+      <p class="hero-sub" data-en-html="In a supermarket operation, I implemented four trackers I walk through below: <strong>sales and margin</strong>, <strong>zero-stock stockout × sales stockout</strong>, <strong>stock coverage</strong> and <strong>shrinkage</strong> (identified vs. unidentified loss). It's the summary I use on LinkedIn: <em>from raw data to decision</em>.">Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras</strong> (perda identificada × não identificada). É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>.</p>
       <div class="hero-ctas">
-        <a class="btn btn-yellow" href="#projetos">Ver os exemplos</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Meu LinkedIn</a>
+        <a class="btn btn-yellow" href="#projetos" data-en="See the cases">Ver cases</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <p class="hero-meta">
-        <span>Olímpia, SP</span><span>varejo e supermercados</span><span>inglês intermediário</span>
+        <span>Olímpia, SP</span><span data-en="grocery retail">varejo alimentar</span><span data-en="intermediate English">inglês intermediário</span>
       </p>
     </div>
 
     <div class="dash" aria-label="Exemplo interativo de dashboard de vendas com dados demonstrativos">
       <div class="dash-head">
-        <span class="t">Vendas e margem</span>
-        <span class="tag">exemplo</span>
+        <span class="t" data-en="Sales and margin">Vendas e margem</span>
+        <span class="tag" data-en="demo">exemplo</span>
         <div class="seg" role="group" aria-label="Período do dashboard">
-          <button type="button" data-period="mes" aria-pressed="true">Mês</button>
-          <button type="button" data-period="tri" aria-pressed="false">Trimestre</button>
-          <button type="button" data-period="ano" aria-pressed="false">Ano</button>
+          <button type="button" data-period="mes" aria-pressed="true" data-en="Month">Mês</button>
+          <button type="button" data-period="tri" aria-pressed="false" data-en="Quarter">Trimestre</button>
+          <button type="button" data-period="ano" aria-pressed="false" data-en="Year">Ano</button>
         </div>
       </div>
       <div class="kpis">
-        <div class="kpi"><div class="l">Receita</div><div class="v" id="kReceita">R$ 4,82 mi</div><div class="d up" id="kReceitaD">▲ 8,4% vs. mês anterior</div></div>
-        <div class="kpi"><div class="l">Margem bruta</div><div class="v" id="kMargem">24,6%</div><div class="d up" id="kMargemD">▲ 1,2 p.p. vs. mês anterior</div></div>
-        <div class="kpi"><div class="l">Ticket médio</div><div class="v" id="kTicket">R$ 118</div><div class="d down" id="kTicketD">▼ 2,1% vs. mês anterior</div></div>
+        <div class="kpi"><div class="l" data-en="Revenue">Receita</div><div class="v" id="kReceita">R$ 4,82 mi</div><div class="d up" id="kReceitaD">▲ 8,4% vs. mês anterior</div></div>
+        <div class="kpi"><div class="l" data-en="Gross margin">Margem bruta</div><div class="v" id="kMargem">24,6%</div><div class="d up" id="kMargemD">▲ 1,2 p.p. vs. mês anterior</div></div>
+        <div class="kpi"><div class="l" data-en="Average basket">Ticket médio</div><div class="v" id="kTicket">R$ 118</div><div class="d down" id="kTicketD">▼ 2,1% vs. mês anterior</div></div>
       </div>
       <div class="chart-box">
-        <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span>números inventados</span></div>
+        <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span data-en="made-up numbers">números inventados</span></div>
         <svg class="chart" id="heroChart" viewBox="0 0 520 210" role="img" aria-label="Gráfico de barras da receita no período selecionado"></svg>
       </div>
-      <p class="dash-foot">Isso aqui é só uma amostra do tipo de painel que monto. Os números são inventados para demonstração — troca o período ali em cima e vê como os indicadores mudam, parecido com o que acontece num relatório publicado no Power BI.</p>
+      <p class="dash-foot" data-en="A sample of the kind of panel I build. The numbers are made up for demonstration — switch the period above and watch the indicators move, much like a published Power BI report.">Uma amostra do tipo de painel que monto. Os números são inventados para demonstração — troca o período ali em cima e vê os indicadores mudarem, parecido com um relatório publicado no Power BI.</p>
     </div>
   </div>
 </header>
 
 <div class="skills-band">
-  <div class="wrap skills">
+  <div class="wrap skills" data-en-html="Day to day I mostly use <b>Power BI</b>, <b>DAX</b> and <b>Power Query</b><span class='sep'>·</span>data modeling<span class='sep'>·</span>data treatment and quality<span class='sep'>·</span>visualization<span class='sep'>·</span>Excel and Python as support">
     No dia a dia uso principalmente <b>Power BI</b>, <b>DAX</b> e <b>Power Query</b><span class="sep">·</span>modelagem de dados<span class="sep">·</span>tratamento e qualidade dos dados<span class="sep">·</span>visualização<span class="sep">·</span>Excel e Python como apoio
   </div>
 </div>
@@ -330,22 +368,22 @@
 <section id="sobre">
   <div class="wrap">
     <div class="sec-head">
-      <p class="where">Um pouco sobre mim</p>
-      <h2>Comecei na computação, fui parar nos dados da loja</h2>
+      <p class="where" data-en="A bit about me">Um pouco sobre mim</p>
+      <h2 data-en="I started in computer science and ended up in store data">Comecei na computação, fui parar nos dados da loja</h2>
     </div>
     <div class="about-grid">
       <div>
-        <p>Minha formação é em <strong>Ciência da Computação</strong>, e nos últimos <strong>5 anos</strong> venho trabalhando com análise de dados e BI. Com o tempo, fui percebendo que a parte difícil raramente é o gráfico. É entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong>. As perguntas que aparecem são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quanto tempo o saldo de hoje aguenta até a próxima entrega? E quanto do estoque virou perda pelo caminho? Foi tentando responder a perguntas assim que implementei quatro acompanhamentos: <strong>vendas e margem</strong>, um separando a <strong>ruptura de estoque zero</strong> da <strong>ruptura de vendas</strong>, outro para a <strong>cobertura de estoque</strong> e um para as <strong>quebras</strong> — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
-        <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
+        <p data-en-html="My background is in <strong>Computer Science</strong>, and for the past <strong>5 years</strong> I've worked with data analysis and BI. Over time I learned the hard part is rarely the chart — it's asking the right question and making sure the number behind it is right.">Minha formação é em <strong>Ciência da Computação</strong> e, nos últimos <strong>5 anos</strong>, venho trabalhando com análise de dados e BI. Com o tempo, percebi que a parte difícil raramente é o gráfico: é entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
+        <p data-en-html="Today my context is <strong>grocery retail</strong>. The questions are down to earth: revenue went up, but did margin follow? Why does an item keep missing on Saturday morning? How many days will today's stock last? And how much of it turned into loss along the way? Answering questions like these is how I implemented the four trackers below — because result, installed shortage, shortage risk and loss are different problems, and blending them into a single index hides where to act.">Hoje meu contexto é o <strong>varejo alimentar</strong>. As perguntas são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quantos dias o saldo de hoje aguenta? E quanto do estoque virou perda pelo caminho? Foi respondendo a perguntas assim que implementei os quatro acompanhamentos abaixo — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
+        <p data-en-html="I take care of the base before thinking about visuals: I treat and check the data in <strong>Power Query</strong>, model the tables carefully and write <strong>DAX</strong> measures someone else can audit later. Excel and Python step in when I need to double-check something or automate a tedious task.">Cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
-        <div class="fact"><span class="k">Nome</span><span class="v">Eric Rocha</span></div>
-        <div class="fact"><span class="k">Trabalho</span><span class="v">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
-        <div class="fact"><span class="k">Contexto</span><span class="v">Varejo / supermercados<small>loja, compras e comercial</small></span></div>
-        <div class="fact"><span class="k">Onde moro</span><span class="v">Olímpia, São Paulo<small>Brasil</small></span></div>
-        <div class="fact"><span class="k">Idiomas</span><span class="v">Português nativo<small>Inglês intermediário</small></span></div>
-        <div class="fact"><span class="k">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
+        <div class="fact"><span class="k" data-en="Name">Nome</span><span class="v">Eric Rocha</span></div>
+        <div class="fact"><span class="k" data-en="Work">Trabalho</span><span class="v" data-en-html="Data Analyst<small>Business Intelligence · 5 years of experience</small>">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
+        <div class="fact"><span class="k" data-en="Context">Contexto</span><span class="v" data-en-html="Grocery retail<small>store, purchasing and commercial</small>">Varejo alimentar<small>loja, compras e comercial</small></span></div>
+        <div class="fact"><span class="k" data-en="Based in">Onde moro</span><span class="v" data-en-html="Olímpia, São Paulo<small>Brazil</small>">Olímpia, São Paulo<small>Brasil</small></span></div>
+        <div class="fact"><span class="k" data-en="Languages">Idiomas</span><span class="v" data-en-html="Native Portuguese<small>Intermediate English</small>">Português nativo<small>Inglês intermediário</small></span></div>
+        <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
       </div>
     </div>
   </div>
@@ -354,40 +392,40 @@
 <section id="projetos">
   <div class="wrap">
     <div class="sec-head">
-      <p class="where">Exemplos do meu trabalho</p>
-      <h2>Quatro acompanhamentos que implementei no varejo alimentar</h2>
-      <p>Em vez de só listar ferramentas, preferi mostrar quatro acompanhamentos que implementei de verdade numa operação de supermercado: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras — perda identificada e perda não identificada</strong>. Em cada um conto como estruturo o dashboard — de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado. Ruptura e cobertura já estiveram juntas num case só, mas são decisões diferentes: uma trata do problema instalado, a outra antecipa o que vem. E as quebras atravessam os outros três: mexem na margem, aparecem como estoque fantasma e distorcem a cobertura.</p>
+      <p class="where" data-en="My work, in practice">Meu trabalho, na prática</p>
+      <h2 data-en="Four trackers I implemented in grocery retail">Quatro acompanhamentos que implementei no varejo alimentar</h2>
+      <p data-en-html="Instead of just listing tools, I show four trackers I actually implemented in a supermarket operation. Each case follows the same path: <strong>business question → data → calculation rule → how to read the screen → action it enables</strong>. Together they cover the result (margin), the installed shortage (stockout), the shortage risk (coverage) and the loss (shrinkage).">Em vez de só listar ferramentas, mostro quatro acompanhamentos que implementei de verdade numa operação de supermercado. Cada case segue o mesmo caminho: <strong>pergunta do negócio → dados → regra de cálculo → leitura da tela → ação gerada</strong>. Juntos, eles cobrem o resultado (margem), a falta instalada (ruptura), o risco de falta (cobertura) e a perda (quebras).</p>
     </div>
 
-    <p class="demo-note"><strong>Um aviso honesto:</strong> os números e gráficos dos quatro cases são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação dos quatro acompanhamentos. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
+    <p class="demo-note" data-en-html="<strong>An honest note:</strong> every number, chart and mini-panel in the four cases is synthetic, from a fictional supermarket — no percentage here belongs to a real company. What's real is the method and the implementation. Each operation's internal parameters stay out: here I show the logic, not the exact ruler."><strong>Um aviso honesto:</strong> todos os números, gráficos e mini-painéis dos quatro cases são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
 
-    <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
-      <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-      <button type="button" data-filter="vendas" aria-pressed="false">Vendas e margem</button>
-      <button type="button" data-filter="estoque" aria-pressed="false">Ruptura</button>
-      <button type="button" data-filter="cobertura" aria-pressed="false">Cobertura de estoque</button>
-      <button type="button" data-filter="quebras" aria-pressed="false">Quebras</button>
+    <div class="filters" role="group" aria-label="Filtrar cases por tema">
+      <button type="button" data-filter="todos" aria-pressed="true" data-en="All">Todos</button>
+      <button type="button" data-filter="vendas" aria-pressed="false" data-en="Sales and margin">Vendas e margem</button>
+      <button type="button" data-filter="estoque" aria-pressed="false" data-en="Stockout">Ruptura</button>
+      <button type="button" data-filter="cobertura" aria-pressed="false" data-en="Stock coverage">Cobertura de estoque</button>
+      <button type="button" data-filter="quebras" aria-pressed="false" data-en="Shrinkage">Quebras</button>
     </div>
 
     <article class="case" data-area="vendas">
       <div class="case-top">
         <span class="case-num">01</span>
-        <h3>Vendas e margem</h3>
-        <span class="real-tag">implementação real</span>
-        <span class="area">comercial · varejo alimentar</span>
+        <h3 data-en="Sales and margin">Vendas e margem</h3>
+        <span class="real-tag" data-en="real implementation">implementação real</span>
+        <span class="area" data-en="commercial · grocery retail">comercial · varejo alimentar</span>
       </div>
-      <p class="problem">Esse painel também é trabalho real: <strong>implementei o acompanhamento de vendas e margem numa operação de supermercado</strong>. A pergunta que ele responde parece simples, mas costuma chegar tarde: a receita subiu — <strong>e a margem, acompanhou?</strong> Vender mais ganhando menos é um resultado bem diferente de vender mais ganhando mais, e sem os dois números lado a lado, no mesmo recorte e no mesmo período, essa diferença só aparece no fechamento, quando já não dá para corrigir muita coisa. Foi para enxergar receita e margem juntas, enquanto ainda dá tempo de agir, que montei esse acompanhamento.</p>
+      <p class="problem" data-en-html="Revenue went up — <strong>did margin follow?</strong> Selling more while earning less is a very different result from selling more while earning more, and without both numbers side by side, in the same cut and period, that difference only shows up at month-end, when there's little left to fix."><strong>Implementei o acompanhamento de vendas e margem numa operação de supermercado.</strong> A pergunta parece simples, mas costuma chegar tarde: a receita subiu — <strong>e a margem, acompanhou?</strong> Vender mais ganhando menos é um resultado bem diferente de vender mais ganhando mais, e sem os dois números lado a lado, no mesmo recorte e período, essa diferença só aparece no fechamento.</p>
       <div class="case-grid">
         <div>
-          <h4>Como implementei</h4>
-          <ul>
-            <li><strong>Power Query:</strong> trago os dados de venda, padronizo os cadastros e confiro os totais antes de qualquer gráfico. Se o número de origem não bate, o painel não sai — margem calculada sobre base errada é pior do que não ter painel.</li>
-            <li><strong>Modelagem:</strong> organizo as vendas numa tabela fato ligada às dimensões do negócio, com calendário próprio. É isso que faz receita e margem responderem certo em qualquer recorte que a pessoa escolher na tela.</li>
-            <li><strong>DAX:</strong> receita, margem e os comparativos com períodos anteriores como medidas, com nome claro — assim todo mundo olha para o mesmo número, calculado do mesmo jeito, em vez de cada um montar a sua conta numa planilha.</li>
-            <li><strong>Na tela:</strong> os números principais no topo e o detalhe a um clique. Quem abre o painel geralmente tem dois minutos: primeiro a resposta, depois a explicação dela.</li>
-          </ul>
+          <dl class="struct">
+            <div><dt data-en="Question">Pergunta</dt><dd data-en-html="Where is the result being earned, and where is it tightening — <strong>while there's still time to act</strong>?">Onde o resultado está sendo ganho e onde está apertando — <strong>enquanto ainda dá tempo de agir</strong>?</dd></div>
+            <div><dt data-en="Data">Dados</dt><dd data-en-html="Sales data brought in through <strong>Power Query</strong>, with master data standardized and totals checked before any chart. Margin computed on a wrong base is worse than no panel at all.">Dados de venda trazidos no <strong>Power Query</strong>, cadastros padronizados e totais conferidos antes de qualquer gráfico. Margem calculada sobre base errada é pior do que não ter painel.</dd></div>
+            <div><dt data-en="Rule">Regra</dt><dd data-en-html="Revenue, margin and period comparisons as <strong>DAX measures</strong> with clear names — everyone looks at the same number, computed the same way, instead of each person building their own spreadsheet math.<span class='formula'>Margin % = DIVIDE( [Margin], [Revenue] )</span>">Receita, margem e comparativos de período como <strong>medidas DAX</strong> com nome claro — todo mundo olha para o mesmo número, calculado do mesmo jeito, em vez de cada um montar a sua conta numa planilha.<span class="formula">Margem % = DIVIDE( [Margem], [Receita] )</span></dd></div>
+            <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Headline numbers on top, detail one click away. Whoever opens the panel usually has two minutes: <strong>first the answer, then its explanation</strong>.">Números principais no topo, detalhe a um clique. Quem abre o painel geralmente tem dois minutos: <strong>primeiro a resposta, depois a explicação dela</strong>.</dd></div>
+            <div><dt data-en="Action">Ação</dt><dd data-en-html="Compare periods with the same ruler and decide with the number in front of you — not with the impression of the month.">Comparar períodos com a mesma régua e decidir com o número na frente — não com a impressão do mês.</dd></div>
+          </dl>
           <div class="code">
-            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="kw">Margem %</span> =
 <span class="fn2">DIVIDE</span>( [Margem], [Receita] )
 
@@ -399,80 +437,97 @@
 <span class="kw">RETURN</span> <span class="fn2">DIVIDE</span>( Atual - Anterior, Anterior )</pre>
           </div>
         </div>
-        <div class="viz">
-          <div class="vt"><b>Margem bruta, num recorte demonstrativo</b><span>% · dados sintéticos</span></div>
+        <div class="viz" aria-label="Miniatura demonstrativa do painel de vendas e margem">
+          <div class="vt"><b data-en="Panel: sales and margin">Painel: vendas e margem</b><span data-en="synthetic data">dados sintéticos</span></div>
+          <div class="chips" aria-hidden="true">
+            <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
+            <span data-en-html="Category: <b>All</b>">Categoria: <b>Todas</b></span>
+            <span data-en-html="Period: <b>Month</b>">Período: <b>Mês</b></span>
+          </div>
+          <div class="mini-kpis">
+            <div class="mini-kpi"><div class="l" data-en="Revenue">Receita</div><div class="v">R$ 4,82 mi</div><div class="d up">▲ 8,4%</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Gross margin">Margem bruta</div><div class="v">24,6%</div><div class="d up">▲ 1,2 p.p.</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Average basket">Ticket médio</div><div class="v">R$ 118</div><div class="d down">▼ 2,1%</div></div>
+          </div>
+          <div class="vt2"><b data-en="Gross margin by category">Margem bruta por categoria</b><span>%</span></div>
           <svg class="chart" id="chartCategorias" viewBox="0 0 520 300" role="img" aria-label="Gráfico de barras horizontais com a margem bruta por categoria"></svg>
           <div class="legend">
-            <span><i style="background:var(--yellow)"></i>Acima da meta (24%)</span>
-            <span><i style="background:var(--coral)"></i>Abaixo da meta</span>
+            <span data-en-html="<i style='background:var(--yellow)'></i>Above target (24%)"><i style="background:var(--yellow)"></i>Acima da meta (24%)</span>
+            <span data-en-html="<i style='background:var(--coral)'></i>Below target"><i style="background:var(--coral)"></i>Abaixo da meta</span>
           </div>
+          <table class="rank">
+            <caption data-en="Category ranking (demo)">Ranking de categorias (demonstrativo)</caption>
+            <thead><tr><th data-en="Category">Categoria</th><th class="num" data-en="Revenue">Receita</th><th class="num" data-en="Margin">Margem</th></tr></thead>
+            <tbody>
+              <tr><td><b data-en="Produce">Hortifrúti</b></td><td class="num">R$ 0,71 mi</td><td class="num">31,2%</td></tr>
+              <tr><td><b data-en="Grocery">Mercearia</b></td><td class="num">R$ 1,38 mi</td><td class="num">22,8%</td></tr>
+              <tr><td><b data-en="Dairy &amp; cold cuts">Frios e laticínios</b></td><td class="num">R$ 0,64 mi</td><td class="num">18,3%</td></tr>
+            </tbody>
+          </table>
+          <p class="viz-note" data-en="The panel is what I implemented; the percentages here are demonstrative — no real company numbers on this page.">O painel é o que implementei; os percentuais aqui são demonstrativos — nenhum número real de empresa nesta página.</p>
         </div>
-      </div>
-      <div class="decisions">
-        <h4>Para que serve, na prática</h4>
-        <p>Com receita e margem lado a lado, a conversa muda: em vez de comemorar (ou lamentar) só o faturamento, dá para <strong>ver onde o resultado está sendo ganho e onde está apertando</strong>, comparar períodos com a mesma régua e decidir com o número na frente — não com a impressão do mês. <em>(O painel é o que implementei na prática; já os percentuais do gráfico acima são demonstrativos — os números reais da empresa não estão nesta página.)</em></p>
       </div>
     </article>
 
     <article class="case" data-area="estoque">
       <div class="case-top">
         <span class="case-num">02</span>
-        <h3>Ruptura de estoque zero × ruptura de vendas</h3>
-        <span class="real-tag">implementação real</span>
-        <span class="area">operação · varejo alimentar</span>
+        <h3 data-en="Zero-stock stockout × sales stockout">Ruptura de estoque zero × ruptura de vendas</h3>
+        <span class="real-tag" data-en="real implementation">implementação real</span>
+        <span class="area" data-en="operations · grocery retail">operação · varejo alimentar</span>
       </div>
-      <p class="problem">Esse aqui não é só um exemplo de portfólio: <strong>implementei esse acompanhamento numa operação de supermercado</strong>. A ideia central é separar duas coisas que costumam ser jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — aí a falta já aconteceu e o problema é de abastecimento. Ou pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. Se os dois viram um índice só, ninguém sabe onde agir, e a cobrança cai no setor errado. <em>(A cobertura de estoque, que olha para a frente e antecipa a falta, é o case seguinte.)</em></p>
+      <p class="problem" data-en-html="<strong>I implemented this tracker in a supermarket operation.</strong> The core idea is separating two things usually thrown into the same bucket called “stockout”. An item can be <strong>zeroed in stock</strong> — the shortage already happened and it's a supply problem. Or it can have <strong>stock in the system and still not sell</strong> — then buying more won't fix it; the problem is probably inside the store. Blend both into one index and nobody knows where to act."><strong>Implementei esse acompanhamento numa operação de supermercado.</strong> A ideia central é separar duas coisas jogadas no mesmo saco chamado “ruptura”. Um item pode estar <strong>zerado no estoque</strong> — a falta já aconteceu e o problema é de abastecimento. Ou pode ter <strong>saldo no sistema e mesmo assim não vender</strong> — aí comprar mais não resolve; o problema provavelmente está dentro da loja. Se os dois viram um índice só, ninguém sabe onde agir.</p>
 
-      <div class="rupture-types">
-        <div class="rupture-type zero">
-          <h4>1. Ruptura de estoque zero</h4>
-          <p>O item está <strong>ativo no mix da loja, mas o saldo de estoque é zero</strong>. É a indisponibilidade objetiva: não tem produto para vender, ponto. A conversa aqui é com compra e abastecimento — <strong>lead time do fornecedor, ponto de pedido, estoque mínimo e reposição</strong>.</p>
-          <div class="formula">% estoque zero = itens ativos com saldo zero ÷ total de itens ativos</div>
-          <p>Esse percentual sozinho engana: a mesma proporção de itens zerados pesa bem menos na cauda longa do mix do que nos itens de curva A. Por isso a leitura precisa ser <strong>ponderada por curva ABC, venda média e margem</strong> — é isso que diz por onde começar.</p>
-          <p class="action"><b>Ação:</b> abastecer. Revisar pedido, prazo e ponto de reposição dos itens que mais fazem falta.</p>
+      <div class="duo">
+        <div class="duo-type coral">
+          <h4 data-en="1. Zero-stock stockout">1. Ruptura de estoque zero</h4>
+          <p data-en-html="The item is <strong>active in the store's assortment, but stock is zero</strong>. Objective unavailability: there's no product to sell. The conversation is with purchasing and supply — <strong>supplier lead time, reorder point, safety stock</strong>.">O item está <strong>ativo no mix da loja, mas o saldo é zero</strong>. Indisponibilidade objetiva: não tem produto para vender. A conversa é com compra e abastecimento — <strong>lead time do fornecedor, ponto de pedido, estoque de segurança</strong>.</p>
+          <div class="formula" data-en="% zero stock = active items with zero stock ÷ total active items">% estoque zero = itens ativos com saldo zero ÷ total de itens ativos</div>
+          <p data-en-html="Alone, this percentage misleads: the same share of zeroed items weighs far less in the long tail than among A-curve items. The reading has to be <strong>weighted by ABC curve, average sales and margin</strong>.">Sozinho, esse percentual engana: a mesma proporção de itens zerados pesa bem menos na cauda longa do que nos itens de curva A. A leitura precisa ser <strong>ponderada por curva ABC, venda média e margem</strong>.</p>
+          <p class="action" data-en-html="<b>Action:</b> supply. Review orders, lead times and reorder points for the items that matter most."><b>Ação:</b> abastecer. Revisar pedido, prazo e ponto de reposição dos itens que mais fazem falta.</p>
         </div>
-        <div class="rupture-type vendas">
-          <h4>2. Ruptura de vendas</h4>
-          <p>O item está ativo, <strong>tem saldo positivo, mas não vende</strong> há mais tempo do que o esperado para o giro dele. O sistema jura que o produto existe; a venda diz que, para o cliente, ele não está lá. Isso levanta outras hipóteses: <strong>falta de exposição na gôndola, produto preso no depósito, estoque fantasma</strong> (saldo no sistema diferente do físico), <strong>localização ou planograma, cadastro ou preço</strong>.</p>
-          <div class="formula">ruptura de vendas = saldo &gt; 0, com dias sem venda além do limite da curva do item na loja</div>
-          <p>A régua não pode ser uma só para o mix inteiro. Por isso o limite de dias sem venda variava conforme a <strong>curva do item naquela loja</strong>: mais curto para os itens de maior giro, que deveriam vender quase todo dia, e mais longo para os de menor giro, que naturalmente passam mais tempo sem sair. E um detalhe que faz diferença: <strong>produto com estoque zero ficava fora dessa base</strong> — ele já é contado no indicador anterior, e misturar os dois só embaralharia a leitura.</p>
-          <p class="action"><b>Ação:</b> investigar na loja antes de comprar — conferir gôndola, depósito, saldo físico e cadastro.</p>
+        <div class="duo-type blue">
+          <h4 data-en="2. Sales stockout">2. Ruptura de vendas</h4>
+          <p data-en-html="The item is active, <strong>has positive stock, but isn't selling</strong> for longer than its turnover would suggest. The system swears the product exists; sales say that, for the customer, it isn't there: <strong>not on the shelf, stuck in the back room, phantom stock</strong> (system stock ≠ physical), <strong>placement, master data or price</strong>.">O item está ativo, <strong>tem saldo positivo, mas não vende</strong> há mais tempo do que o giro dele sugere. O sistema jura que o produto existe; a venda diz que, para o cliente, ele não está lá: <strong>falta de exposição na gôndola, produto preso no depósito, estoque fantasma</strong> (saldo do sistema ≠ físico), <strong>localização, cadastro ou preço</strong>.</p>
+          <div class="formula" data-en="sales stockout = stock &gt; 0, with days without sale beyond the limit for the item's curve in that store">ruptura de vendas = saldo &gt; 0, com dias sem venda além do limite da curva do item na loja</div>
+          <p data-en-html="One ruler can't fit the whole assortment: the limit follows the <strong>item's curve in that store</strong> — shorter for fast movers, longer for slow ones. And <strong>zero-stock items stay out of this base</strong>; they're already counted by the other indicator.">Uma régua só não serve para o mix inteiro: o limite acompanha a <strong>curva do item naquela loja</strong> — mais curto no giro alto, mais longo no giro baixo. E <strong>produto com estoque zero fica fora dessa base</strong>; ele já é contado no outro indicador.</p>
+          <p class="action" data-en-html="<b>Action:</b> investigate in the store before buying — check shelf, back room, physical stock and master data."><b>Ação:</b> investigar na loja antes de comprar — conferir gôndola, depósito, saldo físico e cadastro.</p>
         </div>
       </div>
 
-      <div class="curve-criteria">
-        <h4>Uma régua para cada ritmo de giro</h4>
-        <p>A curva é calculada <strong>por loja</strong>, porque o mesmo item pode girar muito numa unidade e pouco em outra — e o limite de dias sem venda acompanha esse giro. Produtos com <strong>estoque zero ficam fora dessa base</strong>, pois já são tratados pelo indicador de estoque zero.</p>
+      <div class="curve-box">
+        <h4 data-en="One ruler for each turnover pace">Uma régua para cada ritmo de giro</h4>
+        <p data-en-html="The curve is computed <strong>per store</strong>, because the same item can move fast in one unit and slowly in another — and the days-without-sale limit follows that pace. <strong>Zero-stock items stay out of this base.</strong>">A curva é calculada <strong>por loja</strong>, porque o mesmo item pode girar muito numa unidade e pouco em outra — e o limite de dias sem venda acompanha esse giro. <strong>Itens com estoque zero ficam fora dessa base.</strong></p>
         <div class="curve-groups">
           <div class="curve-group a">
-            <h5>GIRO ALTO</h5>
+            <h5 data-en="FAST MOVERS">GIRO ALTO</h5>
             <span class="pace" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-            <p>Itens que deveriam vender quase todo dia. Aqui o limite é o <strong>mais curto</strong>: poucos dias sem venda já são sinal de que algo está errado na loja.</p>
+            <p data-en-html="Should sell almost every day. The limit is the <strong>shortest</strong>: a few days without a sale already signal something's wrong in the store.">Deveriam vender quase todo dia. O limite é o <strong>mais curto</strong>: poucos dias sem venda já são sinal de problema na loja.</p>
           </div>
           <div class="curve-group b">
-            <h5>GIRO MÉDIO</h5>
+            <h5 data-en="MEDIUM MOVERS">GIRO MÉDIO</h5>
             <span class="pace" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
-            <p>Itens com saída regular, mas sem a mesma frequência. O limite fica no <strong>meio do caminho</strong>, acompanhando o ritmo esperado deles.</p>
+            <p data-en-html="Steady sellers, less frequent. The limit sits <strong>in between</strong>, following their expected pace.">Saída regular, sem a mesma frequência. O limite fica no <strong>meio do caminho</strong>, acompanhando o ritmo esperado.</p>
           </div>
           <div class="curve-group c">
-            <h5>GIRO BAIXO</h5>
+            <h5 data-en="SLOW MOVERS">GIRO BAIXO</h5>
             <span class="pace" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-            <p>A cauda longa do mix, que naturalmente passa mais tempo sem vender. Aqui o limite é o <strong>mais longo</strong>, para não gerar alerta à toa.</p>
+            <p data-en-html="The long tail, naturally longer between sales. The limit is the <strong>longest</strong>, to avoid false alarms.">A cauda longa do mix, naturalmente mais tempo sem vender. O limite é o <strong>mais longo</strong>, para não gerar alerta à toa.</p>
           </div>
         </div>
       </div>
 
       <div class="case-grid">
         <div>
-          <h4>Como implementei</h4>
-          <ul>
-            <li><strong>Base:</strong> cruzo o saldo de estoque por item e loja com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</li>
-            <li><strong>Regras separadas:</strong> ruptura de estoque zero é saldo igual a zero em item ativo; ruptura de vendas é saldo positivo sem venda além do limite definido para a curva do item naquela loja — mais curto no giro alto, mais longo no giro baixo —, com os produtos de estoque zero fora dessa base. Dois indicadores, nunca somados num número só.</li>
-            <li><strong>Priorização:</strong> ordeno as listas pela curva do item na loja, venda média e margem. Lista de ruptura sem prioridade vira uma planilha enorme que ninguém ataca; lista curta e ordenada pelo impacto vira tarefa do dia.</li>
-            <li><strong>Na tela:</strong> os dois indicadores lado a lado, por loja e categoria, com a lista acionável de itens logo abaixo — separando o que é para o setor de compras do que é para a operação da loja conferir.</li>
-          </ul>
+          <dl class="struct">
+            <div><dt data-en="Question">Pergunta</dt><dd data-en-html="Is the shortage a <strong>supply</strong> problem or an <strong>in-store</strong> problem? Each one goes to whoever can actually fix it.">A falta é problema de <strong>abastecimento</strong> ou de <strong>dentro da loja</strong>? Cada um vai para quem consegue resolver.</dd></div>
+            <div><dt data-en="Data">Dados</dt><dd data-en-html="Stock by item and store, crossed with the active assortment and sales history. Key detail: an item with no sales at all <strong>can't disappear from the base</strong> — it's exactly what sales stockout needs to see.">Saldo por item e loja, cruzado com o cadastro de itens ativos e o histórico de vendas. Detalhe importante: item sem venda nenhuma <strong>não pode sumir da base</strong> — é justamente ele que a ruptura de vendas precisa enxergar.</dd></div>
+            <div><dt data-en="Rule">Regra</dt><dd data-en-html="Two separate indicators, <strong>never summed into one number</strong>: zero stock in an active item; and positive stock without sale beyond the curve limit in that store.">Dois indicadores separados, <strong>nunca somados num número só</strong>: saldo zero em item ativo; e saldo positivo sem venda além do limite da curva naquela loja.</dd></div>
+            <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Both indicators side by side, by store and category, with the actionable item list right below — sorted by <strong>curve, average sales and margin</strong>, so the list becomes the day's task, not a huge spreadsheet nobody touches.">Os dois indicadores lado a lado, por loja e categoria, com a lista acionável logo abaixo — ordenada por <strong>curva, venda média e margem</strong>, para a lista virar tarefa do dia, e não uma planilha enorme que ninguém ataca.</dd></div>
+            <div><dt data-en="Action">Ação</dt><dd data-en-html="Purchasing handles what zeroed out; store operations check what has stock and doesn't sell. Buying more of an item stuck in the back room only piles up idle stock.">Compras cuida do que zerou; a operação confere o que tem saldo e não vende. Comprar mais de um item preso no depósito só aumenta o estoque parado.</dd></div>
+          </dl>
           <div class="code">
-            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Ruptura de estoque zero: saldo = 0</span>
 <span class="kw">% Itens Estoque Zero</span> =
 <span class="fn2">DIVIDE</span>( [Itens Ativos Estoque Zero],
@@ -490,56 +545,72 @@
     <span class="fn2">DISTINCTCOUNT</span>( ProdutoLoja[SKU] ),
     <span class="fn2">FILTER</span>( ProdutoLoja,
         [Estoque Atual] &gt; 0
-        &amp;&amp; [Flag Ruptura de Vendas] = 1 ) )
-</pre>
+        &amp;&amp; [Flag Ruptura de Vendas] = 1 ) )</pre>
           </div>
         </div>
-        <div class="viz">
-          <div class="vt"><b>Leitura cruzada: estoque × venda</b><span>limite por curva na loja</span></div>
-          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda: estoque zero sem venda pede abastecimento; estoque positivo sem venda além do limite da curva na loja pede investigação na loja; estoque positivo com venda é a situação esperada; estoque zero com venda indica item que vendeu e acabou, pedindo reposição.">
+        <div class="viz" aria-label="Miniatura demonstrativa do painel de ruptura">
+          <div class="vt"><b data-en="Panel: stockout">Painel: ruptura</b><span data-en="synthetic data">dados sintéticos</span></div>
+          <div class="chips" aria-hidden="true">
+            <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
+            <span data-en-html="Category: <b>All</b>">Categoria: <b>Todas</b></span>
+            <span data-en-html="Curve: <b>A · B · C</b>">Curva: <b>A · B · C</b></span>
+          </div>
+          <div class="mini-kpis">
+            <div class="mini-kpi"><div class="l" data-en="Active items, zero stock">Itens ativos zerados</div><div class="v">3,6%</div><div class="d down" data-en="supply">abastecimento</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Sales stockout items">Itens em ruptura de vendas</div><div class="v">128</div><div class="d" data-en="check in store">conferir na loja</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Of those, A-curve">Desses, curva A</div><div class="v">21</div><div class="d" data-en="priority">prioridade</div></div>
+          </div>
+          <div class="vt2"><b data-en="Cross-reading: stock × sales">Leitura cruzada: estoque × venda</b><span data-en="limit by store curve">limite por curva na loja</span></div>
+          <div class="matrix" role="img" aria-label="Matriz de leitura cruzada entre estoque e venda">
             <span class="mh"></span>
-            <span class="mh col">Vendeu</span>
-            <span class="mh col">Dias sem venda pelo critério da curva</span>
-            <span class="mh">Estoque zero</span>
-            <div class="cell"><b>Vendeu e acabou</b>Teve saída e zerou. Repor antes que vire falta.</div>
-            <div class="cell alert"><b>Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
-            <span class="mh">Estoque positivo</span>
-            <div class="cell ok"><b>Situação esperada</b>Tem saldo e está girando. É o esperado.</div>
-            <div class="cell investigate"><b>Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
+            <span class="mh col" data-en="Sold">Vendeu</span>
+            <span class="mh col" data-en="Days without sale by curve criterion">Dias sem venda pelo critério da curva</span>
+            <span class="mh" data-en="Zero stock">Estoque zero</span>
+            <div class="cell" data-en-html="<b>Sold out</b>It sold and hit zero. Replenish before it becomes a shortage."><b>Vendeu e acabou</b>Teve saída e zerou. Repor antes que vire falta.</div>
+            <div class="cell alert" data-en-html="<b>Zero-stock stockout</b>No stock, no sale. Order and supply."><b>Ruptura de estoque zero</b>Sem saldo e sem venda. Pedido e abastecimento.</div>
+            <span class="mh" data-en="Positive stock">Estoque positivo</span>
+            <div class="cell ok" data-en-html="<b>As expected</b>Has stock and is moving. That's the norm."><b>Situação esperada</b>Tem saldo e está girando. É o esperado.</div>
+            <div class="cell investigate" data-en-html="<b>Sales stockout</b>Has stock, doesn't sell. Check shelf, back room, physical stock."><b>Ruptura de vendas</b>Tem saldo, não vende. Conferir gôndola, depósito e saldo físico.</div>
           </div>
-          <div class="vt"><b>Itens ativos com estoque zero, por semana</b><span>% · dados sintéticos</span></div>
-          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha demonstrativo do percentual de itens ativos com estoque zero ao longo das semanas"></svg>
+          <div class="vt2"><b data-en="Active items with zero stock, by week">Itens ativos com estoque zero, por semana</b><span>%</span></div>
+          <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha demonstrativo do percentual de itens ativos com estoque zero"></svg>
           <div class="legend">
-            <span><i style="background:var(--teal)"></i>% de itens ativos com saldo zero</span>
-            <span><i style="background:var(--coral)"></i>Referência ilustrativa (4%)</span>
+            <span data-en-html="<i style='background:var(--teal)'></i>% of active items at zero"><i style="background:var(--teal)"></i>% de itens ativos com saldo zero</span>
+            <span data-en-html="<i style='background:var(--coral)'></i>Illustrative reference (4%)"><i style="background:var(--coral)"></i>Referência ilustrativa (4%)</span>
           </div>
+          <table class="rank">
+            <caption data-en="Actionable list (demo)">Lista acionável (demonstrativa)</caption>
+            <thead><tr><th data-en="Item">Item</th><th data-en="Situation">Situação</th><th class="num" data-en="Curve">Curva</th></tr></thead>
+            <tbody>
+              <tr><td><b data-en="Item A — grocery">Item A — mercearia</b></td><td><span class="pill coral" data-en="zero stock">estoque zero</span></td><td class="num">A</td></tr>
+              <tr><td><b data-en="Item B — dairy">Item B — laticínios</b></td><td><span class="pill blue" data-en="stock, no sale">saldo sem venda</span></td><td class="num">A</td></tr>
+              <tr><td><b data-en="Item C — cleaning">Item C — limpeza</b></td><td><span class="pill blue" data-en="stock, no sale">saldo sem venda</span></td><td class="num">B</td></tr>
+            </tbody>
+          </table>
+          <p class="viz-note" data-en="Exact limits per curve and the chart percentages aren't on this page — what I show is the tracker's logic.">Os limites exatos por curva e os percentuais do gráfico não estão nesta página — o que mostro é a lógica do acompanhamento.</p>
         </div>
-      </div>
-      <div class="decisions">
-        <h4>Para que serve, na prática</h4>
-        <p>A leitura cruzada muda a conversa: <strong>estoque zero é a falta já instalada e pede abastecimento; estoque positivo sem venda pede investigação na loja</strong>. Sem essa separação, o reflexo é comprar mais — e comprar mais de um item que já está preso no depósito ou com saldo fantasma só aumenta o estoque parado, sem resolver a falta na gôndola. Separando os dois, cada problema vai para quem consegue resolver: compras cuida do que zerou, a operação confere o que tem saldo e não vende. <em>(Os limites exatos por curva e os percentuais do gráfico não estão nesta página — o que mostro é a lógica do acompanhamento.)</em></p>
       </div>
     </article>
 
     <article class="case" data-area="cobertura">
       <div class="case-top">
         <span class="case-num">03</span>
-        <h3>Cobertura de estoque: quantos dias o saldo aguenta</h3>
-        <span class="real-tag">implementação real</span>
-        <span class="area">operação e compras · varejo alimentar</span>
+        <h3 data-en="Stock coverage: how many days the stock lasts">Cobertura de estoque: quantos dias o saldo aguenta</h3>
+        <span class="real-tag" data-en="real implementation">implementação real</span>
+        <span class="area" data-en="operations &amp; purchasing · grocery retail">operação e compras · varejo alimentar</span>
       </div>
-      <p class="problem">Esse também é trabalho real: <strong>implementei o acompanhamento da cobertura de estoque numa operação de supermercado</strong>. Se o case anterior mostra o problema já instalado — item zerado ou item com saldo que não vende —, a cobertura olha para a frente. A pergunta que ela responde é simples: <strong>se nada novo chegar, por quantos dias o saldo de hoje sustenta a venda?</strong> É a diferença entre descobrir a falta quando ela acontece e enxergar, com antecedência, o item que vai zerar no meio do caminho até a próxima entrega. E ela aponta o outro extremo também: saldo que dura tempo demais para o giro do item é <strong>excesso</strong> — capital parado na prateleira, com risco de perda e de validade.</p>
+      <p class="problem" data-en-html="<strong>I implemented the stock coverage tracker in a supermarket operation.</strong> If the previous case shows the installed problem, coverage looks ahead: <strong>if nothing new arrives, how many days does today's stock sustain sales?</strong> It's the difference between discovering the shortage when it happens and seeing, in advance, the item that will zero out before the next delivery. It also flags the opposite extreme: stock that lasts far too long for the item's turnover is <strong>excess</strong> — capital sitting on the shelf, with loss and expiry risk."><strong>Implementei o acompanhamento da cobertura de estoque numa operação de supermercado.</strong> Se o case anterior mostra o problema já instalado, a cobertura olha para a frente: <strong>se nada novo chegar, por quantos dias o saldo de hoje sustenta a venda?</strong> É a diferença entre descobrir a falta quando ela acontece e enxergar, com antecedência, o item que vai zerar antes da próxima entrega. E ela aponta o outro extremo: saldo que dura tempo demais para o giro é <strong>excesso</strong> — capital parado, com risco de perda e de validade.</p>
       <div class="case-grid">
         <div>
-          <h4>Como implementei</h4>
-          <ul>
-            <li><strong>A conta:</strong> cobertura em dias = <strong>estoque disponível ÷ venda média diária</strong>, com a venda média diária calculada em uma <strong>janela móvel recente</strong> do histórico de vendas. A ideia da janela é suavizar um fim de semana atípico sem ficar presa a um ritmo antigo demais. E vale separar bem: <strong>essa janela móvel é só da cobertura</strong> — não tem relação com a ruptura de vendas, que segue o limite de dias sem venda da curva do item na loja, nem com a ruptura de estoque zero, que é saldo igual a zero.</li>
-            <li><strong>A leitura:</strong> o número de dias, sozinho, não diz muito. Ele só ganha sentido comparado ao <strong>lead time do fornecedor</strong>, ao <strong>intervalo entre pedidos</strong> e ao <strong>estoque de segurança</strong>. Se a cobertura não atravessa esse caminho, o item tende a faltar antes de o próximo pedido chegar — e aí a conversa é antecipar o pedido ou rever o ponto de reposição, principalmente nos itens de curva A da loja, onde a falta aparece rápido. Se atravessa com folga de sobra, a conversa é a contrária: dosar a compra e liberar o capital que está parado.</li>
-            <li><strong>Um cuidado na base:</strong> item sem venda nenhuma no histórico recente tem venda média zero, e aí a cobertura não é um número — é outro problema. Esses itens não entram na conta como “cobertura infinita”; eles aparecem separados, porque saldo sem giro é assunto do case anterior, não deste.</li>
-            <li><strong>Na tela:</strong> a distribuição da cobertura por curva do item na loja e, logo abaixo, a lista acionável ordenada pela <strong>folga sobre o lead time</strong> — quem está prestes a faltar aparece primeiro; quem está estocado além do giro aparece numa lista própria, de excesso.</li>
-          </ul>
+          <dl class="struct">
+            <div><dt data-en="Question">Pergunta</dt><dd data-en-html="Where will the shortage be — and where, on the contrary, is there <strong>stock to spare</strong>?">Onde a falta vai estar — e onde, ao contrário, tem <strong>estoque sobrando</strong>?</dd></div>
+            <div><dt data-en="Data">Dados</dt><dd data-en-html="Available stock by item and store, plus sales history. Careful with the base: an item with <strong>no recent sales</strong> has zero average sales, so coverage isn't a number — those items show up separately, because stock without turnover belongs to the previous case.">Saldo disponível por item e loja, mais o histórico de vendas. Cuidado na base: item <strong>sem venda recente</strong> tem venda média zero, e aí a cobertura não é um número — esses itens aparecem separados, porque saldo sem giro é assunto do case anterior.</dd></div>
+            <div><dt data-en="Rule">Regra</dt><dd data-en-html="Coverage in days = <strong>available stock ÷ average daily sales</strong>, with average daily sales over a <strong>recent rolling window</strong> — enough to smooth an atypical weekend without clinging to an old pace. That window belongs to coverage only; it has nothing to do with the sales-stockout limit.<span class='formula'>Coverage (days) = Available stock ÷ Average daily sales</span>">Cobertura em dias = <strong>estoque disponível ÷ venda média diária</strong>, com a venda média numa <strong>janela móvel recente</strong> — o bastante para suavizar um fim de semana atípico sem ficar presa a um ritmo antigo. Essa janela é só da cobertura; não tem relação com o limite da ruptura de vendas.<span class="formula">Cobertura (dias) = Estoque disponível ÷ Venda média diária</span></dd></div>
+            <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Days alone say little. They only mean something against the <strong>supplier lead time</strong>, the <strong>order interval</strong> and the <strong>safety stock</strong>. The actionable list is sorted by <strong>slack over lead time</strong>: who's about to run out comes first; overstock gets its own list.">Dias sozinhos dizem pouco. Eles só ganham sentido contra o <strong>lead time do fornecedor</strong>, o <strong>intervalo entre pedidos</strong> e o <strong>estoque de segurança</strong>. A lista acionável é ordenada pela <strong>folga sobre o lead time</strong>: quem está prestes a faltar aparece primeiro; o excesso tem lista própria.</dd></div>
+            <div><dt data-en="Action">Ação</dt><dd data-en-html="Bring forward the order for items whose coverage doesn't cross the lead time, revisit reorder points for chronic zero-outs, and <strong>hold purchases</strong> where coverage already exceeds turnover.">Antecipar o pedido do item cuja cobertura não atravessa o lead time, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra</strong> de quem já está coberto além do giro.</dd></div>
+          </dl>
           <div class="code">
-            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Cobertura, e só ela: janela móvel recente.
 -- A duração vem de parâmetro; o valor real
 -- não é exibido aqui</span>
@@ -565,55 +636,72 @@
         - [Lead Time Fornecedor (dias)]</pre>
           </div>
         </div>
-        <div class="viz">
-          <div class="vt"><b>Cobertura mediana por curva na loja</b><span>dias · dados sintéticos</span></div>
+        <div class="viz" aria-label="Miniatura demonstrativa do painel de cobertura de estoque">
+          <div class="vt"><b data-en="Panel: stock coverage">Painel: cobertura de estoque</b><span data-en="synthetic data">dados sintéticos</span></div>
+          <div class="chips" aria-hidden="true">
+            <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
+            <span data-en-html="Category: <b>All</b>">Categoria: <b>Todas</b></span>
+            <span data-en-html="Curve: <b>A · B · C</b>">Curva: <b>A · B · C</b></span>
+          </div>
+          <div class="mini-kpis">
+            <div class="mini-kpi"><div class="l" data-en="Median coverage">Cobertura mediana</div><div class="v" data-en="16 days">16 dias</div><div class="d" data-en="whole assortment">mix inteiro</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Below lead time">Abaixo do lead time</div><div class="v">47</div><div class="d down" data-en="items at risk">itens em risco</div></div>
+            <div class="mini-kpi"><div class="l" data-en="In excess">Em excesso</div><div class="v">93</div><div class="d" data-en="items overstocked">itens estocados demais</div></div>
+          </div>
+          <div class="vt2"><b data-en="Median coverage by store curve">Cobertura mediana por curva na loja</b><span data-en="days">dias</span></div>
           <div id="coberturaList"></div>
-          <p style="color:var(--faint);font-size:.86rem;margin-top:14px">O desenho esperado é esse: item de curva A gira rápido e trabalha com poucos dias de saldo; o de curva C, devagar, acumula cobertura longa. O que o painel procura é o item fora do padrão da própria curva — curto demais para o lead time, ou longo demais para o giro. Os dias aqui são ilustrativos, não são faixas-alvo.</p>
+          <p class="viz-note" data-en="The expected shape: A-curve items turn fast and run on few days of stock; C-curve items accumulate long coverage. The panel hunts for the item out of pattern for its own curve. Days here are illustrative, not target bands.">O desenho esperado: item de curva A gira rápido e trabalha com poucos dias de saldo; o de curva C acumula cobertura longa. O painel procura o item fora do padrão da própria curva. Os dias aqui são ilustrativos, não faixas-alvo.</p>
+          <table class="rank">
+            <caption data-en="Shortest slack over lead time (demo)">Menor folga sobre o lead time (demonstrativo)</caption>
+            <thead><tr><th data-en="Item">Item</th><th class="num" data-en="Coverage">Cobertura</th><th class="num" data-en="Slack">Folga</th></tr></thead>
+            <tbody>
+              <tr><td><b data-en="Item D — meat">Item D — açougue</b></td><td class="num" data-en="4 days">4 dias</td><td class="num down" data-en="−2 days">−2 dias</td></tr>
+              <tr><td><b data-en="Item E — bakery">Item E — padaria</b></td><td class="num" data-en="6 days">6 dias</td><td class="num down" data-en="−1 day">−1 dia</td></tr>
+              <tr><td><b data-en="Item F — beverages">Item F — bebidas</b></td><td class="num" data-en="58 days">58 dias</td><td class="num"><span class="pill yellow" data-en="excess">excesso</span></td></tr>
+            </tbody>
+          </table>
+          <p class="viz-note" data-en="The averaging window's length and the days above aren't the operation's — what I show is the logic.">A duração da janela da venda média e os dias acima não são os da operação — o que mostro é a lógica.</p>
         </div>
-      </div>
-      <div class="decisions">
-        <h4>Para que serve, na prática</h4>
-        <p>Juntando os cases até aqui, a leitura fica quase completa: vendas e margem mostram o resultado, a ruptura mostra <strong>onde a falta já está</strong> e a cobertura mostra <strong>onde ela vai estar</strong> — e onde, ao contrário, tem estoque sobrando. Na prática, isso muda a conversa com compras: em vez de pedir “mais estoque” no geral, dá para <strong>antecipar o pedido do item cuja cobertura não atravessa o lead time</strong>, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra de quem já está coberto além do giro</strong>. Nem falta antes da entrega, nem capital parado sem necessidade. <em>(A duração da janela da venda média e os dias do gráfico acima não são os da operação — o que mostro é a lógica do acompanhamento.)</em></p>
       </div>
     </article>
 
-    <article class="case loss-block" data-area="quebras">
+    <article class="case" data-area="quebras">
       <div class="case-top">
         <span class="case-num">04</span>
-        <h3>Quebras: perda identificada × perda não identificada</h3>
-        <span class="real-tag">implementação real</span>
-        <span class="area">estoque e margem · varejo alimentar</span>
+        <h3 data-en="Shrinkage: identified loss × unidentified loss">Quebras: perda identificada × perda não identificada</h3>
+        <span class="real-tag" data-en="real implementation">implementação real</span>
+        <span class="area" data-en="stock &amp; margin · grocery retail">estoque e margem · varejo alimentar</span>
       </div>
-      <p class="problem">Esse também é trabalho real: <strong>implementei o acompanhamento de quebras numa operação de supermercado</strong>, separando a <strong>perda identificada</strong> da <strong>perda não identificada</strong>. “Quebra” costuma virar um número só, mas ela tem duas naturezas bem diferentes. Uma parte a operação <strong>vê acontecer e lança</strong>, com causa conhecida. A outra é a que o <strong>inventário</strong> revela, ao comparar o estoque do sistema com o estoque físico. Se as duas viram um percentual único, não dá para saber quanto da perda foi registrada no caminho e quanto só apareceu no resultado do inventário — e é essa separação que o acompanhamento faz.</p>
+      <p class="problem" data-en-html="<strong>I implemented the shrinkage tracker in a supermarket operation</strong>, separating <strong>identified loss</strong> from <strong>unidentified loss</strong>. “Shrinkage” tends to become a single number, but it has two very different natures: part of it the operation <strong>sees happen and records</strong>, with a known cause; the other part is what the <strong>inventory count</strong> reveals when system stock is compared with physical stock."><strong>Implementei o acompanhamento de quebras numa operação de supermercado</strong>, separando a <strong>perda identificada</strong> da <strong>perda não identificada</strong>. “Quebra” costuma virar um número só, mas tem duas naturezas bem diferentes: uma parte a operação <strong>vê acontecer e lança</strong>, com causa conhecida; a outra é o que o <strong>inventário</strong> revela ao comparar o estoque do sistema com o estoque físico.</p>
 
-      <div class="rupture-types">
-        <div class="rupture-type loss-id">
-          <h4>1. Perda identificada (conhecida)</h4>
-          <p>É a quebra <strong>registrada no controle de estoque quando ocorre ou é constatada</strong>, com a causa conhecida. Entram aqui <strong>avaria, embalagem violada ou danificada, vencimento, deterioração de perecível, produto incompleto</strong> e o descarte sem aproveitamento, devolução ou troca.</p>
-          <div class="formula">perda identificada % = valor da quebra identificada a custo ÷ venda líquida</div>
-          <p>Como a causa está lançada, dá para atacar o processo: <strong>manuseio, armazenamento, controle de validade, tamanho da compra e exposição</strong>. Quebra identificada alta e concentrada num motivo ou numa seção costuma ser sintoma de operação — não de mistério.</p>
-          <p class="action"><b>O que ela pede:</b> corrigir o processo que gerou a perda, motivo a motivo.</p>
+      <div class="duo">
+        <div class="duo-type yellow">
+          <h4 data-en="1. Identified loss (known)">1. Perda identificada (conhecida)</h4>
+          <p data-en-html="Shrinkage <strong>recorded in stock control when it happens or is found</strong>, with the cause known: <strong>damage, broken or violated packaging, expiry, perishable deterioration, incomplete product</strong>, and disposal with no recovery, return or exchange.">É a quebra <strong>registrada no controle de estoque quando ocorre ou é constatada</strong>, com a causa conhecida: <strong>avaria, embalagem violada ou danificada, vencimento, deterioração de perecível, produto incompleto</strong> e o descarte sem aproveitamento, devolução ou troca.</p>
+          <div class="formula" data-en="identified loss % = identified shrinkage at cost ÷ net sales">perda identificada % = valor da quebra identificada a custo ÷ venda líquida</div>
+          <p data-en-html="Since the cause is recorded, the process can be attacked: <strong>handling, storage, expiry control, purchase size, display</strong>. High identified loss concentrated in one reason or department is usually an operations symptom — not a mystery.">Como a causa está lançada, dá para atacar o processo: <strong>manuseio, armazenamento, controle de validade, tamanho da compra e exposição</strong>. Quebra identificada alta e concentrada num motivo ou seção costuma ser sintoma de operação — não de mistério.</p>
+          <p class="action" data-en-html="<b>What it asks for:</b> fix the process that generated the loss, reason by reason."><b>O que ela pede:</b> corrigir o processo que gerou a perda, motivo a motivo.</p>
         </div>
-        <div class="rupture-type loss-unid">
-          <h4>2. Perda não identificada (desconhecida)</h4>
-          <p>É só o que o <strong>inventário</strong> apura: a <strong>diferença a menor entre o estoque sistêmico e o estoque físico</strong>. O sistema indicava um saldo; o inventário encontrou menos. Essa diferença, valorizada a custo, é a perda não identificada — ela não vem de um lançamento de quebra, vem do <strong>resultado do inventário</strong>.</p>
-          <div class="formula">perda não identificada % = valor da diferença negativa de inventário a custo ÷ venda líquida</div>
-          <p>O que esse resultado revela é direto: até o inventário, o <strong>estoque sistêmico estava maior que o físico</strong>. Ou seja, parte do saldo que os outros painéis enxergavam era <strong>estoque fantasma</strong> — e isso distorce tanto a leitura da ruptura de vendas quanto a da cobertura, como conto mais abaixo.</p>
-          <p class="action"><b>O que ela pede:</b> ajustar o saldo sistêmico ao físico apurado no inventário e reler ruptura e cobertura com o estoque corrigido.</p>
+        <div class="duo-type violet">
+          <h4 data-en="2. Unidentified loss (unknown)">2. Perda não identificada (desconhecida)</h4>
+          <p data-en-html="Only what the <strong>inventory count</strong> measures: the <strong>shortfall between system stock and physical stock</strong>. The system showed a balance; the count found less. That difference, valued at cost, is the unidentified loss — it doesn't come from a shrinkage entry, it comes from the <strong>inventory result</strong>.">É só o que o <strong>inventário</strong> apura: a <strong>diferença a menor entre o estoque sistêmico e o estoque físico</strong>. O sistema indicava um saldo; o inventário encontrou menos. Essa diferença, valorizada a custo, é a perda não identificada — ela não vem de um lançamento de quebra, vem do <strong>resultado do inventário</strong>.</p>
+          <div class="formula" data-en="unidentified loss % = negative inventory difference at cost ÷ net sales">perda não identificada % = valor da diferença negativa de inventário a custo ÷ venda líquida</div>
+          <p data-en-html="What this result reveals is direct: until the count, <strong>system stock was higher than physical</strong> — part of the balance the other panels saw was <strong>phantom stock</strong>, distorting both sales stockout and coverage readings.">O que esse resultado revela é direto: até o inventário, o <strong>estoque sistêmico estava maior que o físico</strong> — parte do saldo que os outros painéis enxergavam era <strong>estoque fantasma</strong>, distorcendo a leitura da ruptura de vendas e da cobertura.</p>
+          <p class="action" data-en-html="<b>What it asks for:</b> adjust system stock to the counted physical stock and re-read stockout and coverage with corrected balances."><b>O que ela pede:</b> ajustar o saldo sistêmico ao físico apurado no inventário e reler ruptura e cobertura com o estoque corrigido.</p>
         </div>
       </div>
 
       <div class="case-grid">
         <div>
-          <h4>Como implementei</h4>
-          <ul>
-            <li><strong>Duas fontes, duas medidas:</strong> de um lado, a <strong>quebra lançada</strong>, com causa conhecida; do outro, a <strong>diferença a menor apurada no inventário</strong> entre estoque sistêmico e físico. Nunca somadas num percentual só sem mostrar a composição.</li>
-            <li><strong>Valorização a custo:</strong> as duas perdas entram pelo <strong>valor a custo</strong> e são relacionadas à venda, para a leitura ser comparável com a margem. Quem olha só a quebra lançada pode achar a perda controlada — até o inventário revelar a outra parte dela.</li>
-            <li><strong>Participação na perda total:</strong> além dos dois percentuais, acompanho quanto da perda total é <strong>não identificada</strong>. É esse número que diz quanto da perda só apareceu no resultado do inventário.</li>
-            <li><strong>Base declarada:</strong> o denominador pode variar conforme a leitura gerencial — venda líquida, faturamento ou outra base. O que não pode é mudar de base sem avisar e comparar percentuais que não são comparáveis.</li>
-          </ul>
+          <dl class="struct">
+            <div><dt data-en="Question">Pergunta</dt><dd data-en-html="How much of the loss was <strong>recorded along the way</strong>, and how much only showed up in the <strong>inventory result</strong>?">Quanto da perda foi <strong>registrado no caminho</strong> e quanto só apareceu no <strong>resultado do inventário</strong>?</dd></div>
+            <div><dt data-en="Data">Dados</dt><dd data-en-html="Two sources: the <strong>recorded shrinkage</strong>, with known cause, and the <strong>inventory shortfall</strong> between system and physical stock. Never summed into one percentage without showing the composition.">Duas fontes: a <strong>quebra lançada</strong>, com causa conhecida, e a <strong>diferença a menor do inventário</strong> entre estoque sistêmico e físico. Nunca somadas num percentual só sem mostrar a composição.</dd></div>
+            <div><dt data-en="Rule">Regra</dt><dd data-en-html="Both losses valued <strong>at cost</strong> and related to sales, so the reading is comparable with margin. I also track the <strong>unidentified share of total loss</strong> — how much of it only appeared at inventory. The denominator can vary by management reading; what can't happen is switching bases silently.">As duas perdas valorizadas <strong>a custo</strong> e relacionadas à venda, para a leitura ser comparável com a margem. Acompanho também a <strong>participação não identificada na perda total</strong> — quanto dela só apareceu no inventário. O denominador pode variar conforme a leitura gerencial; o que não pode é mudar de base sem avisar.</dd></div>
+            <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Composition first: identified vs. unidentified, by department and recorded reason. Looking only at recorded shrinkage can make loss seem under control — until inventory reveals the other part.">Composição primeiro: identificada × não identificada, por seção e motivo lançado. Quem olha só a quebra lançada pode achar a perda controlada — até o inventário revelar a outra parte.</dd></div>
+            <div><dt data-en="Action">Ação</dt><dd data-en-html="High identified loss asks for <strong>process review</strong> (purchasing, expiry, storage, handling); unidentified loss asks for the <strong>stock adjustment</strong> and a re-read of the other panels.">Identificada alta pede <strong>revisão de processo</strong> (compra, validade, armazenamento, manuseio); a não identificada pede o <strong>ajuste de saldo</strong> e a releitura dos outros painéis.</dd></div>
+          </dl>
           <div class="code">
-            <div class="fn">Medidas em DAX (versão demonstrativa)</div>
+            <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Quebra lançada, com causa conhecida</span>
 <span class="kw">Perda Identificada %</span> =
 <span class="fn2">DIVIDE</span>( [Quebra Identificada (custo)],
@@ -630,94 +718,145 @@
         + [Diferença Inventário (custo)] )</pre>
           </div>
         </div>
-        <div class="viz">
-          <div class="vt"><b>Composição da perda total</b><span>% da venda líquida · dados sintéticos</span></div>
-          <div class="loss-stack" role="img" aria-label="Barra de composição demonstrativa da perda total: perda identificada de 0,62% da venda líquida e perda não identificada de 0,48%, somando 1,10%.">
+        <div class="viz" aria-label="Miniatura demonstrativa do painel de quebras">
+          <div class="vt"><b data-en="Panel: shrinkage">Painel: quebras</b><span data-en="synthetic data">dados sintéticos</span></div>
+          <div class="chips" aria-hidden="true">
+            <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
+            <span data-en-html="Department: <b>All</b>">Seção: <b>Todas</b></span>
+            <span data-en-html="Base: <b>Net sales</b>">Base: <b>Venda líquida</b></span>
+          </div>
+          <div class="mini-kpis">
+            <div class="mini-kpi"><div class="l" data-en="Identified">Identificada</div><div class="v">0,62%</div><div class="d" data-en="of net sales">da venda líquida</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Unidentified">Não identificada</div><div class="v">0,48%</div><div class="d" data-en="of net sales">da venda líquida</div></div>
+            <div class="mini-kpi"><div class="l" data-en="Total loss">Perda total</div><div class="v">1,10%</div><div class="d" data-en="44% with no recorded cause">44% sem causa lançada</div></div>
+          </div>
+          <div class="vt2"><b data-en="Total loss composition">Composição da perda total</b><span data-en="% of net sales">% da venda líquida</span></div>
+          <div class="loss-stack" role="img" aria-label="Barra de composição demonstrativa da perda total: identificada 0,62% e não identificada 0,48% da venda líquida">
             <i class="seg-id" style="width:56%"></i>
             <i class="seg-unid" style="width:44%"></i>
           </div>
           <div class="legend">
-            <span><i style="background:var(--yellow)"></i>Identificada — lançada, com causa</span>
-            <span><i style="background:var(--violet)"></i>Não identificada — diferença de inventário</span>
+            <span data-en-html="<i style='background:var(--yellow)'></i>Identified — recorded, with cause"><i style="background:var(--yellow)"></i>Identificada — lançada, com causa</span>
+            <span data-en-html="<i style='background:var(--violet)'></i>Unidentified — inventory difference"><i style="background:var(--violet)"></i>Não identificada — diferença de inventário</span>
           </div>
-          <div class="loss-figures">
-            <div class="loss-fig"><div class="l">Identificada</div><div class="v">0,62%</div><div class="d">da venda líquida</div></div>
-            <div class="loss-fig"><div class="l">Não identificada</div><div class="v">0,48%</div><div class="d">da venda líquida</div></div>
-            <div class="loss-fig"><div class="l">Perda total</div><div class="v">1,10%</div><div class="d">44% dela sem causa lançada</div></div>
-          </div>
-          <p class="loss-note">Números inventados só para mostrar a leitura: se a gestão olhasse apenas a quebra lançada, veria 0,62% e perderia quase metade da perda de vista. A base aqui é a venda líquida; em outra leitura gerencial, o denominador pode ser outro — o importante é declarar qual é.</p>
+          <table class="rank">
+            <caption data-en="Identified loss by recorded reason (demo)">Perda identificada por motivo lançado (demonstrativo)</caption>
+            <thead><tr><th data-en="Reason">Motivo</th><th class="num" data-en="Share">Participação</th></tr></thead>
+            <tbody>
+              <tr><td><b data-en="Expiry">Vencimento</b></td><td class="num">38%</td></tr>
+              <tr><td><b data-en="Damage / packaging">Avaria / embalagem</b></td><td class="num">27%</td></tr>
+              <tr><td><b data-en="Perishable deterioration">Deterioração de perecível</b></td><td class="num">21%</td></tr>
+              <tr><td><b data-en="Other recorded reasons">Outros motivos lançados</b></td><td class="num">14%</td></tr>
+            </tbody>
+          </table>
+          <p class="viz-note" data-en="Made-up numbers to show the reading: looking only at recorded shrinkage, management would see 0,62% and miss almost half the loss. The base here is net sales — in another management reading the denominator may differ; what matters is declaring it.">Números inventados para mostrar a leitura: olhando só a quebra lançada, a gestão veria 0,62% e perderia quase metade da perda de vista. A base aqui é a venda líquida — em outra leitura gerencial o denominador pode ser outro; o importante é declarar qual é.</p>
         </div>
       </div>
 
-      <div class="loss-links">
-        <div class="loss-link">
-          <h5>Ligação com a margem</h5>
-          <p>Quebra é custo sem venda correspondente: ela <strong>pressiona a margem</strong> do primeiro case. Separar identificada de não identificada diz quanto dessa pressão veio da <strong>quebra registrada no caminho</strong> e quanto só apareceu no <strong>resultado do inventário</strong>.</p>
+      <div class="links3">
+        <div>
+          <h5 data-en="Link to margin">Ligação com a margem</h5>
+          <p data-en-html="Shrinkage is cost with no matching sale: it <strong>pressures the margin</strong> from the first case. Splitting identified from unidentified says how much of that pressure was <strong>recorded along the way</strong> and how much only appeared at <strong>inventory</strong>.">Quebra é custo sem venda correspondente: ela <strong>pressiona a margem</strong> do primeiro case. Separar identificada de não identificada diz quanto dessa pressão foi <strong>registrado no caminho</strong> e quanto só apareceu no <strong>inventário</strong>.</p>
         </div>
-        <div class="loss-link">
-          <h5>Ligação com a ruptura</h5>
-          <p>Enquanto o inventário não apura a diferença, o <strong>estoque sistêmico fica maior que o físico</strong>: o sistema jura que tem saldo, a gôndola não tem produto. É o <strong>estoque fantasma</strong> que aparece na ruptura de vendas — item com saldo no sistema e sem venda pode ser, simplesmente, saldo que o físico não confirma.</p>
+        <div>
+          <h5 data-en="Link to stockout">Ligação com a ruptura</h5>
+          <p data-en-html="Until inventory measures the difference, <strong>system stock stays higher than physical</strong>: the system swears there's stock, the shelf has no product. That's the <strong>phantom stock</strong> behind sales stockout.">Enquanto o inventário não apura a diferença, o <strong>estoque sistêmico fica maior que o físico</strong>: o sistema jura que tem saldo, a gôndola não tem produto. É o <strong>estoque fantasma</strong> por trás da ruptura de vendas.</p>
         </div>
-        <div class="loss-link">
-          <h5>Ligação com a cobertura</h5>
-          <p>Cobertura longa demais vira <strong>validade vencendo e quebra identificada</strong>; e saldo fantasma faz a cobertura parecer confortável quando, no físico, ela já acabou. Quebra e cobertura se explicam mutuamente: <strong>excesso hoje, perda amanhã</strong>.</p>
+        <div>
+          <h5 data-en="Link to coverage">Ligação com a cobertura</h5>
+          <p data-en-html="Coverage that's too long becomes <strong>expiry and identified loss</strong>; phantom stock makes coverage look comfortable when, physically, it's already gone. <strong>Excess today, loss tomorrow.</strong>">Cobertura longa demais vira <strong>validade vencendo e perda identificada</strong>; saldo fantasma faz a cobertura parecer folgada quando, no físico, ela já acabou. <strong>Excesso hoje, perda amanhã.</strong></p>
         </div>
-      </div>
-
-      <div class="decisions">
-        <h4>Para que serve, na prática</h4>
-        <p>Separando as duas perdas, cada uma pede uma resposta — igualzinho à lógica dos outros cases. <strong>Identificada alta</strong> pede revisão do processo que gerou a quebra registrada: compra, validade, armazenamento e manuseio. <strong>Não identificada</strong> é o resultado do inventário: ela pede o <strong>ajuste do saldo sistêmico ao físico</strong> e a releitura da ruptura de vendas e da cobertura com o estoque corrigido, porque até ali parte do saldo era fantasma. E as duas juntas explicam parte do que os outros painéis mostram: margem que aperta, item com saldo que não vende e cobertura que parecia folgada. <em>(O acompanhamento é o que implementei na prática; já os percentuais acima são demonstrativos e nenhum número real de empresa aparece aqui.)</em></p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="processo">
+<section id="modelagem">
   <div class="wrap">
     <div class="sec-head">
-      <p class="where">Como eu trabalho</p>
-      <h2>Do arquivo bagunçado até o painel que o pessoal usa</h2>
-      <p>Não tem muito mistério, mas tem uma ordem que eu sigo porque já vi o que acontece quando ela é pulada: dashboard bonito com número errado é pior do que planilha feia com número certo.</p>
+      <p class="where" data-en="Under the hood">Por baixo do painel</p>
+      <h2 data-en="Modeling and data quality">Modelagem e qualidade de dados</h2>
+      <p data-en-html="The screen is the last step. What makes the four cases trustworthy is what happens before: a <strong>star schema</strong> that answers correctly in any cut, and <strong>quality checks</strong> that catch the problem in the base before it becomes a wrong number in a meeting.">A tela é a última etapa. O que faz os quatro cases serem confiáveis é o que vem antes: um <strong>modelo estrela</strong> que responde certo em qualquer recorte e <strong>conferências de qualidade</strong> que pegam o problema na base antes de ele virar número errado numa reunião.</p>
+    </div>
+    <div class="model-grid">
+      <div class="star">
+        <h3 data-en="Star schema (generic shape)">Modelo estrela (desenho genérico)</h3>
+        <p class="sub" data-en="Facts in the center, dimensions around them.">Fatos no centro, dimensões ao redor.</p>
+        <div class="star-diagram" role="img" aria-label="Diagrama de modelo estrela: fatos de vendas e de estoque no centro, ligados às dimensões produto, loja e tempo">
+          <div class="dim"><b data-en="Product">Produto</b><span data-en="category · department · curve">categoria · seção · curva</span></div>
+          <div class="star-mid">
+            <div class="factbox"><b data-en="Sales fact">Fato vendas</b><span data-en="quantity · revenue · margin">quantidade · receita · margem</span></div>
+            <div class="factbox"><b data-en="Stock fact">Fato estoque</b><span data-en="balance · shrinkage · inventory">saldo · quebras · inventário</span></div>
+          </div>
+          <div class="dim"><b data-en="Store">Loja</b><span data-en="unit · region">unidade · região</span></div>
+          <div class="dim"><b data-en="Time / calendar">Tempo / calendário</b><span data-en="day · week · month · year">dia · semana · mês · ano</span></div>
+          <div class="dim"><b data-en="Supplier">Fornecedor</b><span data-en="lead time · order cycle">lead time · ciclo de pedido</span></div>
+          <div class="dim"><b data-en="Parameters">Parâmetros</b><span data-en="curve limits · windows · targets">limites por curva · janelas · metas</span></div>
+        </div>
+        <p class="star-note" data-en-html="With facts separated from dimensions and a proper calendar, the same measure answers by store, category or period without being rewritten — and parameters (curve limits, windows) live in their own table, <strong>adjustable without touching the formulas</strong>.">Com fatos separados das dimensões e calendário próprio, a mesma medida responde por loja, categoria ou período sem ser reescrita — e os parâmetros (limites por curva, janelas) vivem numa tabela própria, <strong>ajustáveis sem mexer nas fórmulas</strong>.</p>
+      </div>
+      <div class="quality">
+        <h3 data-en="Checks I run on the base">Conferências que faço na base</h3>
+        <p data-en="Examples of what I look for before publishing a panel:">Exemplos do que procuro antes de publicar um painel:</p>
+        <ul>
+          <li data-en-html="<strong>Duplicate or inconsistent master data</strong> — the same item registered two ways splits sales and stock in half."><strong>Cadastro duplicado ou inconsistente</strong> — o mesmo item registrado de dois jeitos divide venda e saldo ao meio.</li>
+          <li data-en-html="<strong>Negative stock balance</strong> — a sign something was sold or written off without the matching entry."><strong>Saldo de estoque negativo</strong> — sinal de venda ou baixa sem o lançamento correspondente.</li>
+          <li data-en-html="<strong>Active item with no sales</strong> — it can't vanish from the base; it's exactly what sales stockout needs to see."><strong>Item ativo sem venda</strong> — não pode sumir da base; é justamente o que a ruptura de vendas precisa enxergar.</li>
+          <li data-en-html="<strong>Phantom stock</strong> — system balance the shelf doesn't confirm, which distorts stockout and coverage."><strong>Estoque fantasma</strong> — saldo no sistema que a gôndola não confirma, distorcendo ruptura e cobertura.</li>
+          <li data-en-html="<strong>System × physical reconciliation at inventory</strong> — the shortfall is the unidentified loss, and the corrected balance feeds the other panels."><strong>Conciliação sistema × físico no inventário</strong> — a diferença a menor é a perda não identificada, e o saldo corrigido alimenta os outros painéis.</li>
+          <li data-en-html="<strong>Totals tied out</strong> — panel revenue and stock checked against the source before anyone sees a chart."><strong>Totais amarrados</strong> — receita e estoque do painel conferidos contra a origem antes de alguém ver um gráfico.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="processo" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="where" data-en="How I work">Como eu trabalho</p>
+      <h2 data-en="From the messy file to the panel people actually use">Do arquivo bagunçado até o painel que o pessoal usa</h2>
+      <p data-en="No mystery, but there is an order I follow — because I've seen what happens when it's skipped: a beautiful dashboard with wrong numbers is worse than an ugly spreadsheet with right ones.">Não tem muito mistério, mas tem uma ordem que eu sigo — porque já vi o que acontece quando ela é pulada: dashboard bonito com número errado é pior do que planilha feia com número certo.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="n">1.</div>
         <div>
-          <h3>Primeiro, arrumo os dados</h3>
-          <p>Quase sempre o dado chega com código duplicado, cadastro escrito de três jeitos e valor fora do padrão. Trato isso na origem, no Power Query, para o problema não se repetir a cada atualização.</p>
+          <h3 data-en="First, I fix the data">Primeiro, arrumo os dados</h3>
+          <p data-en="Data usually arrives with duplicate codes, master data written three ways and out-of-pattern values. I treat that at the source, in Power Query, so the problem doesn't repeat at every refresh.">Quase sempre o dado chega com código duplicado, cadastro escrito de três jeitos e valor fora do padrão. Trato isso na origem, no Power Query, para o problema não se repetir a cada atualização.</p>
           <div class="tools">Power Query · Excel · Python</div>
         </div>
       </div>
       <div class="step">
         <div class="n">2.</div>
         <div>
-          <h3>Depois, modelo as tabelas</h3>
-          <p>Organizo fato e dimensões num esquema estrela, com calendário próprio. Parece detalhe técnico, mas é isso que faz o relatório abrir rápido e a medida responder certo quando alguém filtra por loja.</p>
-          <div class="tools">Esquema estrela · calendário da operação</div>
+          <h3 data-en="Then I model the tables">Depois, modelo as tabelas</h3>
+          <p data-en="Facts and dimensions in a star schema, with its own calendar. It sounds like a technical detail, but it's what makes the report open fast and the measure answer correctly when someone filters by store.">Fato e dimensões num esquema estrela, com calendário próprio. Parece detalhe técnico, mas é isso que faz o relatório abrir rápido e a medida responder certo quando alguém filtra por loja.</p>
+          <div class="tools" data-en="Star schema · operation calendar">Esquema estrela · calendário da operação</div>
         </div>
       </div>
       <div class="step">
         <div class="n">3.</div>
         <div>
-          <h3>Escrevo as medidas em DAX</h3>
-          <p>Margem, comparativo com o ano passado, cobertura de estoque: tudo como medida, com nome claro. Se um dia outra pessoa precisar mexer, ela entende o que eu fiz — e consegue conferir.</p>
-          <div class="tools">DAX · comparativos de período</div>
+          <h3 data-en="I write the DAX measures">Escrevo as medidas em DAX</h3>
+          <p data-en="Margin, year-over-year comparison, stock coverage: everything as a measure with a clear name. If someone else needs to touch it one day, they understand what I did — and can check it.">Margem, comparativo com o ano passado, cobertura de estoque: tudo como medida, com nome claro. Se um dia outra pessoa precisar mexer, ela entende o que eu fiz — e consegue conferir.</p>
+          <div class="tools" data-en="DAX · period comparisons">DAX · comparativos de período</div>
         </div>
       </div>
       <div class="step">
         <div class="n">4.</div>
         <div>
-          <h3>Monto a tela pensando em quem vai olhar</h3>
-          <p>Quem abre o painel geralmente tem dois minutos. Então o número principal vai no topo, o detalhe fica a um clique e cada gráfico responde a uma pergunta só. Se não responde a nada, sai.</p>
-          <div class="tools">Power BI · visualização</div>
+          <h3 data-en="I build the screen for whoever will look at it">Monto a tela pensando em quem vai olhar</h3>
+          <p data-en="Whoever opens the panel usually has two minutes. So the headline number goes on top, detail stays one click away, and each chart answers exactly one question. If it answers nothing, it's out.">Quem abre o painel geralmente tem dois minutos. Então o número principal vai no topo, o detalhe fica a um clique e cada gráfico responde a uma pergunta só. Se não responde a nada, sai.</p>
+          <div class="tools" data-en="Power BI · visualization">Power BI · visualização</div>
         </div>
       </div>
       <div class="step">
         <div class="n">5.</div>
         <div>
-          <h3>E acompanho o uso</h3>
-          <p>Painel publicado não é painel terminado. Volto para ver o que o pessoal realmente usa, o que confunde, o que falta. É nessa conversa que o relatório vira ferramenta de verdade, e não só um link esquecido.</p>
-          <div class="tools">Conversa com comercial, compras e operação</div>
+          <h3 data-en="And I follow up on usage">E acompanho o uso</h3>
+          <p data-en="A published panel isn't a finished panel. I come back to see what people actually use, what confuses them, what's missing. That's the conversation that turns a report into a real tool instead of a forgotten link.">Painel publicado não é painel terminado. Volto para ver o que o pessoal realmente usa, o que confunde, o que falta. É nessa conversa que o relatório vira ferramenta de verdade, e não só um link esquecido.</p>
+          <div class="tools" data-en="Talking with commercial, purchasing and operations">Conversa com comercial, compras e operação</div>
         </div>
       </div>
     </div>
@@ -727,42 +866,32 @@
 <section id="trajetoria" style="padding-top:8px">
   <div class="wrap">
     <div class="sec-head">
-      <p class="where">Trajetória</p>
-      <h2>Formação, publicações e cursos</h2>
-      <p>Um resumo do que está no meu LinkedIn, para quem quiser conferir.</p>
+      <p class="where" data-en="Background">Trajetória</p>
+      <h2 data-en="Education, publications and courses">Formação, publicações e cursos</h2>
+      <p data-en="A short summary of what's on my LinkedIn, for anyone who wants to check.">Um resumo curto do que está no meu LinkedIn, para quem quiser conferir.</p>
     </div>
-    <div class="traj-grid">
-      <div class="traj-card">
-        <h3>Formação e publicações</h3>
-        <ul class="tl">
-          <li><span class="yr">2023</span><span><span class="what">Publicação sobre Scrum no gerenciamento de projetos</span><br><span class="where">Vinculada ao MBA USP/ESALQ</span></span></li>
-          <li><span class="yr">2021</span><span><span class="what">Trabalho de conclusão em Ciência da Computação: um algoritmo de detecção de atividade de voz, feito em Python</span><br><span class="where">UNESP</span></span></li>
-          <li><span class="yr">—</span><span><span class="what">Escola de Comunicações e Artes</span><br><span class="where">ECA-USP</span></span></li>
-        </ul>
-      </div>
-      <div class="traj-card">
-        <h3>Certificados</h3>
-        <ul class="certs">
-          <li><span>Liderança<span class="who">Escola Conquer</span></span><span class="yr">2022</span></li>
-          <li><span>Gestão de Projetos e Scrum<span class="who">LinkedIn</span></span><span class="yr">2021–2022</span></li>
-          <li><span>Excel Essencial<span class="who">FM2S</span></span><span class="yr">2021</span></li>
-          <li><span>Gestão de Processos<span class="who">FM2S</span></span><span class="yr">2021</span></li>
-        </ul>
-      </div>
+    <div class="traj">
+      <ul>
+        <li><span class="yr">2023</span><span class="what" data-en-html="<b>Publication on Scrum in project management</b> — linked to the MBA USP/ESALQ"><b>Publicação sobre Scrum no gerenciamento de projetos</b> — vinculada ao MBA USP/ESALQ</span></li>
+        <li><span class="yr">2022</span><span class="what" data-en-html="<b>Leadership</b> — Escola Conquer"><b>Liderança</b> — Escola Conquer</span></li>
+        <li><span class="yr">2021</span><span class="what" data-en-html="<b>Computer Science capstone (UNESP)</b> — a voice activity detection algorithm, built in Python"><b>TCC em Ciência da Computação (UNESP)</b> — algoritmo de detecção de atividade de voz, feito em Python</span></li>
+        <li><span class="yr">2021–2022</span><span class="what" data-en-html="<b>Project Management and Scrum</b> — LinkedIn · <b>Essential Excel</b> and <b>Process Management</b> — FM2S"><b>Gestão de Projetos e Scrum</b> — LinkedIn · <b>Excel Essencial</b> e <b>Gestão de Processos</b> — FM2S</span></li>
+        <li><span class="yr">—</span><span class="what" data-en-html="<b>School of Communications and Arts</b> — ECA-USP"><b>Escola de Comunicações e Artes</b> — ECA-USP</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contato">
   <div class="wrap">
-    <h2>Quer conversar sobre dados, BI ou varejo?</h2>
-    <p>Se você trabalha com supermercado e está cansado de decidir no escuro — ou só quer trocar ideia sobre Power BI — me chama no LinkedIn. Respondo por lá.</p>
+    <h2 data-en="Want to talk about data, BI or grocery retail?">Quer conversar sobre dados, BI ou varejo?</h2>
+    <p data-en="If you work in grocery retail and you're tired of deciding in the dark — or just want to swap ideas about Power BI — reach me on LinkedIn. That's where I reply.">Se você trabalha com supermercado e está cansado de decidir no escuro — ou só quer trocar ideia sobre Power BI — me chama no LinkedIn. Respondo por lá.</p>
     <div class="row">
       <a class="btn btn-yellow" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
         linkedin.com/in/oericrocha
       </a>
-      <a class="btn btn-ghost" href="#projetos">Voltar aos exemplos</a>
+      <a class="btn btn-ghost" href="#projetos" data-en="Back to the cases">Voltar aos cases</a>
     </div>
   </div>
 </section>
@@ -772,12 +901,13 @@
     <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP</span>
     <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
-  <p class="wrap foot-note">Uma nota rápida de privacidade: esta página não tem formulário, cookies de rastreamento nem analytics — eu não coleto dados de quem visita. Os gráficos usam números sintéticos, de demonstração, e nenhum dado interno de empresa aparece aqui. Para falar comigo, é pelo LinkedIn.</p>
+  <p class="wrap foot-note" data-en="A quick privacy note: this page has no form, no tracking cookies and no analytics — I don't collect data from visitors. The charts use synthetic, demonstrative numbers, and no internal company data appears here. To talk to me, LinkedIn is the way.">Uma nota rápida de privacidade: esta página não tem formulário, cookies de rastreamento nem analytics — eu não coleto dados de quem visita. Os gráficos usam números sintéticos, de demonstração, e nenhum dado interno de empresa aparece aqui. Para falar comigo, é pelo LinkedIn.</p>
 </footer>
 
 <script>
 (function(){
   "use strict";
+  var lang = "pt";
   var NS = "http://www.w3.org/2000/svg";
   function el(name, attrs){
     var n = document.createElementNS(NS, name);
@@ -790,26 +920,31 @@
     t.textContent = s;
     return t;
   }
+  function num(v, dec){ return v.toFixed(dec).replace(".", lang === "pt" ? "," : "."); }
 
   var PERIODS = {
-    mes: { title:"Receita por semana",
-      labels:["Sem 1","Sem 2","Sem 3","Sem 4"], values:[1.08,1.19,1.14,1.41], fmt:function(v){return v.toFixed(2).replace(".",",");},
-      receita:"R$ 4,82 mi", receitaD:["▲ 8,4% vs. mês anterior",true],
-      margem:"24,6%", margemD:["▲ 1,2 p.p. vs. mês anterior",true],
-      ticket:"R$ 118", ticketD:["▼ 2,1% vs. mês anterior",false] },
-    tri: { title:"Receita por mês",
-      labels:["Out","Nov","Dez"], values:[4.45,4.68,5.32], fmt:function(v){return v.toFixed(2).replace(".",",");},
-      receita:"R$ 14,45 mi", receitaD:["▲ 6,1% vs. trimestre anterior",true],
-      margem:"24,1%", margemD:["▲ 0,8 p.p. vs. trimestre anterior",true],
-      ticket:"R$ 121", ticketD:["▲ 1,4% vs. trimestre anterior",true] },
-    ano: { title:"Receita por trimestre",
-      labels:["T1","T2","T3","T4"], values:[12.9,13.6,14.1,14.45], fmt:function(v){return v.toFixed(1).replace(".",",");},
-      receita:"R$ 55,05 mi", receitaD:["▲ 9,7% vs. ano anterior",true],
-      margem:"23,8%", margemD:["▲ 0,5 p.p. vs. ano anterior",true],
-      ticket:"R$ 119", ticketD:["▲ 3,2% vs. ano anterior",true] }
+    mes: { title:{pt:"Receita por semana",en:"Revenue by week"},
+      labels:{pt:["Sem 1","Sem 2","Sem 3","Sem 4"],en:["Wk 1","Wk 2","Wk 3","Wk 4"]},
+      values:[1.08,1.19,1.14,1.41],
+      receita:"R$ 4,82 mi", receitaD:{pt:"▲ 8,4% vs. mês anterior",en:"▲ 8.4% vs. previous month"}, receitaUp:true,
+      margem:"24,6%", margemD:{pt:"▲ 1,2 p.p. vs. mês anterior",en:"▲ 1.2 p.p. vs. previous month"}, margemUp:true,
+      ticket:"R$ 118", ticketD:{pt:"▼ 2,1% vs. mês anterior",en:"▼ 2.1% vs. previous month"}, ticketUp:false },
+    tri: { title:{pt:"Receita por mês",en:"Revenue by month"},
+      labels:{pt:["Out","Nov","Dez"],en:["Oct","Nov","Dec"]},
+      values:[4.45,4.68,5.32],
+      receita:"R$ 14,45 mi", receitaD:{pt:"▲ 6,1% vs. trimestre anterior",en:"▲ 6.1% vs. previous quarter"}, receitaUp:true,
+      margem:"24,1%", margemD:{pt:"▲ 0,8 p.p. vs. trimestre anterior",en:"▲ 0.8 p.p. vs. previous quarter"}, margemUp:true,
+      ticket:"R$ 121", ticketD:{pt:"▲ 1,4% vs. trimestre anterior",en:"▲ 1.4% vs. previous quarter"}, ticketUp:true },
+    ano: { title:{pt:"Receita por trimestre",en:"Revenue by quarter"},
+      labels:{pt:["T1","T2","T3","T4"],en:["Q1","Q2","Q3","Q4"]},
+      values:[12.9,13.6,14.1,14.45],
+      receita:"R$ 55,05 mi", receitaD:{pt:"▲ 9,7% vs. ano anterior",en:"▲ 9.7% vs. previous year"}, receitaUp:true,
+      margem:"23,8%", margemD:{pt:"▲ 0,5 p.p. vs. ano anterior",en:"▲ 0.5 p.p. vs. previous year"}, margemUp:true,
+      ticket:"R$ 119", ticketD:{pt:"▲ 3,2% vs. ano anterior",en:"▲ 3.2% vs. previous year"}, ticketUp:true }
   };
+  var currentPeriod = "mes";
 
-  function drawBars(svg, labels, values, fmt, color){
+  function drawBars(svg, labels, values){
     svg.innerHTML = "";
     var W = 520, H = 210, padL = 14, padR = 14, padT = 30, padB = 34;
     var max = Math.max.apply(null, values) * 1.12;
@@ -825,28 +960,29 @@
       var x = padL + slot * i + (slot - bw) / 2;
       var last = i === values.length - 1;
       svg.appendChild(el("rect",{x:x, y:base-h, width:bw, height:h, rx:5,
-        fill: last ? "#e8bd2a" : color, opacity: last ? 1 : 0.72}));
-      svg.appendChild(txt(x + bw/2, base - h - 9, fmt(v), last ? "#e8bd2a" : "#b3bdc9", 14, "middle", true));
-      svg.appendChild(txt(x + bw/2, base + 22, labels[i], "#8a96a6", 13));
+        fill: last ? "#e8bd2a" : "#7aa7d9", opacity: last ? 1 : 0.72}));
+      svg.appendChild(txt(x + bw/2, base - h - 9, num(v, v < 10 ? 2 : 1), last ? "#e8bd2a" : "#bcc6d2", 14, "middle", true));
+      svg.appendChild(txt(x + bw/2, base + 22, labels[i], "#9aa7b8", 13));
     });
     svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:base,y2:base,stroke:"rgba(190,205,225,.32)"}));
   }
 
-  function setDelta(id, pair){
+  function setDelta(id, text, up){
     var n = document.getElementById(id);
-    n.textContent = pair[0];
-    n.className = "d " + (pair[1] ? "up" : "down");
+    n.textContent = text;
+    n.className = "d " + (up ? "up" : "down");
   }
   function renderPeriod(key){
+    currentPeriod = key;
     var p = PERIODS[key];
-    document.getElementById("chartTitle").textContent = p.title + " (R$ mi)";
+    document.getElementById("chartTitle").textContent = p.title[lang] + " (R$ mi)";
     document.getElementById("kReceita").textContent = p.receita;
     document.getElementById("kMargem").textContent = p.margem;
     document.getElementById("kTicket").textContent = p.ticket;
-    setDelta("kReceitaD", p.receitaD);
-    setDelta("kMargemD", p.margemD);
-    setDelta("kTicketD", p.ticketD);
-    drawBars(document.getElementById("heroChart"), p.labels, p.values, p.fmt, "#7aa7d9");
+    setDelta("kReceitaD", p.receitaD[lang], p.receitaUp);
+    setDelta("kMargemD", p.margemD[lang], p.margemUp);
+    setDelta("kTicketD", p.ticketD[lang], p.ticketUp);
+    drawBars(document.getElementById("heroChart"), p.labels[lang], p.values);
   }
   var segBtns = document.querySelectorAll(".seg button");
   segBtns.forEach(function(b){
@@ -856,39 +992,39 @@
       renderPeriod(b.getAttribute("data-period"));
     });
   });
-  renderPeriod("mes");
 
-  (function(){
+  function drawCategorias(){
     var svg = document.getElementById("chartCategorias");
-    var data = [
-      ["Hortifrúti",31.2],["Padaria",28.4],["Açougue",26.1],["Mercearia",22.8],
-      ["Bebidas",21.5],["Limpeza",19.9],["Frios e laticínios",18.3]
-    ];
+    svg.innerHTML = "";
+    var data = lang === "pt"
+      ? [["Hortifrúti",31.2],["Padaria",28.4],["Açougue",26.1],["Mercearia",22.8],["Bebidas",21.5],["Limpeza",19.9],["Frios e laticínios",18.3]]
+      : [["Produce",31.2],["Bakery",28.4],["Meat",26.1],["Grocery",22.8],["Beverages",21.5],["Cleaning",19.9],["Dairy & cold cuts",18.3]];
     var W=520,H=300,padL=118,padR=52,top=14,rowH=38,meta=24;
     var max=35, plotW=W-padL-padR;
     var metaX = padL + plotW * meta / max;
     data.forEach(function(d,i){
       var y = top + i*rowH, bw = plotW * d[1] / max;
-      svg.appendChild(txt(padL-12, y+19, d[0], "#b3bdc9", 13.5, "end"));
+      svg.appendChild(txt(padL-12, y+19, d[0], "#bcc6d2", 13.5, "end"));
       svg.appendChild(el("rect",{x:padL,y:y+4,width:plotW,height:20,rx:5,fill:"rgba(190,205,225,.09)"}));
       svg.appendChild(el("rect",{x:padL,y:y+4,width:bw,height:20,rx:5,
         fill: d[1] >= meta ? "#e8bd2a" : "#e07a63", opacity:.92}));
-      svg.appendChild(txt(padL+bw+9, y+19, d[1].toFixed(1).replace(".",",")+"%", "#eceff3", 13, "start", true));
+      svg.appendChild(txt(padL+bw+9, y+19, num(d[1],1)+"%", "#eceff3", 13, "start", true));
     });
     svg.appendChild(el("line",{x1:metaX,x2:metaX,y1:6,y2:top+data.length*rowH-6,
       stroke:"#3fbfa9","stroke-width":1.6,"stroke-dasharray":"5 4"}));
-    svg.appendChild(txt(metaX, H-6, "meta 24%", "#3fbfa9", 12.5, "middle", true));
-  })();
+    svg.appendChild(txt(metaX, H-6, (lang==="pt"?"meta ":"target ")+"24%", "#3fbfa9", 12.5, "middle", true));
+  }
 
-  (function(){
+  function drawRuptura(){
     var svg = document.getElementById("chartRuptura");
+    svg.innerHTML = "";
     var vals = [7.8,7.4,6.9,7.1,6.2,5.6,5.9,5.1,4.6,4.3,3.9,3.6];
     var W=520,H=260,padL=44,padR=18,padT=26,padB=36,base=H-padB,max=9;
     function X(i){ return padL + (W-padL-padR) * i/(vals.length-1); }
     function Y(v){ return padT + (base-padT) * (1 - v/max); }
     [0,3,6,9].forEach(function(g){
       svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(g),y2:Y(g),stroke:"rgba(190,205,225,.13)","stroke-dasharray":"3 5"}));
-      svg.appendChild(txt(padL-9, Y(g)+4, g+"%", "#8a96a6", 12, "end", true));
+      svg.appendChild(txt(padL-9, Y(g)+4, g+"%", "#9aa7b8", 12, "end", true));
     });
     var area = "M"+X(0)+","+base+" ";
     vals.forEach(function(v,i){ area += "L"+X(i)+","+Y(v)+" "; });
@@ -900,31 +1036,69 @@
     vals.forEach(function(v,i){
       if (i===0 || i===vals.length-1){
         svg.appendChild(el("circle",{cx:X(i),cy:Y(v),r:4.5,fill:"#10151d",stroke:"#3fbfa9","stroke-width":2.4}));
-        svg.appendChild(txt(X(i), Y(v)-13, v.toFixed(1).replace(".",",")+"%", "#3fbfa9", 13.5, "middle", true));
+        svg.appendChild(txt(X(i), Y(v)-13, num(v,1)+"%", "#3fbfa9", 13.5, "middle", true));
       }
       if (i%3===0 || i===vals.length-1)
-        svg.appendChild(txt(X(i), base+22, "S"+(i+1), "#8a96a6", 12));
+        svg.appendChild(txt(X(i), base+22, (lang==="pt"?"S":"W")+(i+1), "#9aa7b8", 12));
     });
-  })();
+  }
 
-  (function(){
+  function drawCobertura(){
     var rows = [
-      {cls:"A", name:"itens de maior giro na loja", dias:9,  color:"#e07a63", bg:"rgba(224,122,99,.13)", fg:"#e07a63"},
-      {cls:"B", name:"giro do meio", dias:18, color:"#e8bd2a", bg:"rgba(232,189,42,.13)", fg:"#e8bd2a"},
-      {cls:"C", name:"menor giro, a cauda longa do mix", dias:41, color:"#7aa7d9", bg:"rgba(122,167,217,.13)", fg:"#7aa7d9"}
+      {cls:"A", name:{pt:"itens de maior giro na loja",en:"fastest movers in the store"}, dias:9,  color:"#e07a63", bg:"rgba(224,122,99,.13)", fg:"#e07a63"},
+      {cls:"B", name:{pt:"giro do meio",en:"medium movers"}, dias:18, color:"#e8bd2a", bg:"rgba(232,189,42,.13)", fg:"#e8bd2a"},
+      {cls:"C", name:{pt:"menor giro, a cauda longa do mix",en:"slow movers, the long tail"}, dias:41, color:"#7aa7d9", bg:"rgba(122,167,217,.13)", fg:"#7aa7d9"}
     ];
     var host = document.getElementById("coberturaList");
+    host.innerHTML = "";
     rows.forEach(function(r){
       var d = document.createElement("div");
       d.className = "abc-row";
       d.innerHTML =
         '<span class="cls" style="background:'+r.bg+';color:'+r.fg+'">'+r.cls+'</span>' +
-        '<span><span class="nm">'+r.name+'</span>' +
+        '<span><span class="nm">'+r.name[lang]+'</span>' +
         '<span class="bar"><i style="width:'+Math.round(r.dias/45*100)+'%;background:'+r.color+'"></i></span></span>' +
-        '<span class="pct">'+r.dias+' dias</span>';
+        '<span class="pct">'+r.dias+(lang==="pt"?" dias":" days")+'</span>';
       host.appendChild(d);
     });
-  })();
+  }
+
+  function renderAll(){
+    renderPeriod(currentPeriod);
+    drawCategorias();
+    drawRuptura();
+    drawCobertura();
+  }
+  renderAll();
+
+  /* Alternância PT/EN — sem armazenamento; volta ao PT a cada visita */
+  var textEls = document.querySelectorAll("[data-en]");
+  var htmlEls = document.querySelectorAll("[data-en-html]");
+  textEls.forEach(function(n){ n.setAttribute("data-pt", n.textContent); });
+  htmlEls.forEach(function(n){ n.setAttribute("data-pt-html", n.innerHTML); });
+  var TITLES = {
+    pt:"Eric Rocha — Analista de Dados e BI · Power BI",
+    en:"Eric Rocha — Data & BI Analyst · Power BI"
+  };
+  var langBtns = document.querySelectorAll(".lang button");
+  function setLang(next){
+    lang = next;
+    document.documentElement.setAttribute("lang", next === "pt" ? "pt-BR" : "en");
+    document.title = TITLES[next];
+    textEls.forEach(function(n){
+      n.textContent = next === "en" ? n.getAttribute("data-en") : n.getAttribute("data-pt");
+    });
+    htmlEls.forEach(function(n){
+      n.innerHTML = next === "en" ? n.getAttribute("data-en-html") : n.getAttribute("data-pt-html");
+    });
+    langBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === next ? "true" : "false");
+    });
+    renderAll();
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
 
   var filterBtns = document.querySelectorAll(".filters button");
   var cases = document.querySelectorAll("[data-area]");
