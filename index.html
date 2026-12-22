@@ -5,201 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Eric Rocha — Portfólio Power BI</title>
-<meta name="description" content="Eric Rocha, Analista de Dados com foco em Business Intelligence. Portfólio Power BI: do dado bruto à decisão.">
+<title>Eric Rocha — Analista de Dados e Power BI</title>
+<meta name="description" content="Sou Eric Rocha, analista de dados em Olímpia (SP). Trabalho com Business Intelligence e Power BI, principalmente com dados do varejo e de supermercados.">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Eric Rocha — Portfólio Power BI">
-<meta property="og:description" content="Analista de Dados com 5 anos de experiência e foco em Business Intelligence. Do dado bruto à decisão: dashboards Power BI para o varejo — vendas e margem, estoque e ruptura, promoções e mix.">
+<meta property="og:title" content="Eric Rocha — Analista de Dados e Power BI">
+<meta property="og:description" content="Trabalho com dados há 5 anos, com foco em BI. Aqui mostro como monto dashboards no Power BI para acompanhar vendas, margem, estoque e promoções no varejo.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Eric Rocha — Portfólio Power BI">
-<meta name="twitter:description" content="Analista de Dados · Business Intelligence. Do dado bruto à decisão — portfólio Power BI com cases de varejo.">
+<meta name="twitter:title" content="Eric Rocha — Analista de Dados e Power BI">
+<meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, estoque e ruptura, promoções e mix.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a1120; --bg2:#0e1830; --panel:#111e38; --panel2:#152544;
-    --line:rgba(148,178,230,.16); --line2:rgba(148,178,230,.28);
-    --ink:#eef3fc; --muted:#a7b8d4; --faint:#7286a8;
-    --yellow:#f2c811; --yellow-ink:#1a1503; --teal:#2dd4bf; --blue:#5ea8ff; --coral:#ff7a66; --violet:#b18cff;
-    --radius:18px;
+    --bg:#10151d; --bg2:#141b25; --panel:#171f2a; --panel2:#1a2431;
+    --line:rgba(190,205,225,.13); --line2:rgba(190,205,225,.24);
+    --ink:#eceff3; --muted:#b3bdc9; --faint:#8a96a6;
+    --yellow:#e8bd2a; --yellow-ink:#211a03; --teal:#3fbfa9; --blue:#7aa7d9; --coral:#e07a63; --violet:#a58fd6;
+    --radius:10px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--yellow);color:var(--yellow-ink)}
   a{color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.08;letter-spacing:-.01em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Libre Franklin",sans-serif;line-height:1.14;letter-spacing:-.015em}
 
-  nav{position:sticky;top:0;z-index:50;background:rgba(10,17,32,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:26px;height:64px}
-  .brand{display:flex;align-items:center;gap:11px;font-family:"Archivo";font-weight:800;font-size:1.05rem;text-decoration:none;white-space:nowrap;min-height:44px}
-  .brand .bars{display:flex;align-items:flex-end;gap:3px;height:22px}
-  .brand .bars i{display:block;width:6px;border-radius:2px;background:var(--yellow)}
-  .brand .bars i:nth-child(1){height:9px;opacity:.55}
-  .brand .bars i:nth-child(2){height:15px;opacity:.8}
-  .brand .bars i:nth-child(3){height:22px}
-  .brand small{display:block;font-family:"IBM Plex Mono";font-weight:400;font-size:.62rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-  .nav-links{display:flex;gap:4px;margin-left:auto}
-  .nav-links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
-  .nav-links a:hover{color:var(--ink);background:rgba(148,178,230,.08)}
-  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:12px;min-height:48px;border:1px solid transparent;transition:transform .15s ease,background .15s ease;cursor:pointer;font-family:inherit}
-  .btn:active{transform:scale(.98)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(16,21,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:26px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Libre Franklin";font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;min-height:44px}
+  .brand .bars{display:flex;align-items:flex-end;gap:3px;height:20px}
+  .brand .bars i{display:block;width:5px;border-radius:1px;background:var(--yellow)}
+  .brand .bars i:nth-child(1){height:8px;opacity:.5}
+  .brand .bars i:nth-child(2){height:14px;opacity:.75}
+  .brand .bars i:nth-child(3){height:20px}
+  .brand small{display:block;font-family:"IBM Plex Sans";font-weight:400;font-size:.72rem;color:var(--faint)}
+  .nav-links{display:flex;gap:2px;margin-left:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink);background:rgba(190,205,225,.07)}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 20px;border-radius:9px;min-height:47px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
   .btn-yellow{background:var(--yellow);color:var(--yellow-ink)}
-  .btn-yellow:hover{background:#ffd83d}
+  .btn-yellow:hover{background:#f0c93e}
   .btn-ghost{border-color:var(--line2);color:var(--ink);background:transparent}
-  .btn-ghost:hover{background:rgba(148,178,230,.08)}
-  .btn-nav{padding:9px 18px;min-height:42px;font-size:.9rem}
+  .btn-ghost:hover{background:rgba(190,205,225,.07)}
+  .btn-nav{padding:8px 16px;min-height:41px;font-size:.9rem}
   @media(max-width:820px){.nav-links{display:none}.nav-in{gap:12px}.btn-nav{margin-left:auto}}
-  @media(max-width:480px){
-    .brand{font-size:.98rem;gap:9px;min-width:0}
-    .brand small{display:none}
-    .btn-nav{padding:8px 14px;font-size:.86rem;white-space:nowrap}
-  }
+  @media(max-width:480px){.brand{font-size:.97rem}.brand small{display:none}.btn-nav{padding:8px 13px;font-size:.86rem;white-space:nowrap}}
 
-  .hero{position:relative;padding:72px 0 64px;background:
-    radial-gradient(900px 480px at 85% -10%,rgba(242,200,17,.10),transparent 60%),
-    radial-gradient(800px 520px at -10% 30%,rgba(94,168,255,.10),transparent 60%),
-    linear-gradient(180deg,var(--bg2),var(--bg))}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
-  @media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 52px}}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono";font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);border:1px solid rgba(242,200,17,.35);background:rgba(242,200,17,.07);padding:7px 14px;border-radius:999px;margin-bottom:24px}
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
-  h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:900}
-  h1 .hl{color:var(--yellow)}
-  .hero-sub{margin-top:22px;font-size:1.14rem;color:var(--muted);max-width:34em}
+  .hero{padding:64px 0 58px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:54px;align-items:center}
+  @media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:38px}.hero{padding:42px 0 46px}}
+  .hello{color:var(--yellow);font-weight:600;font-size:.98rem;margin-bottom:16px}
+  h1{font-size:clamp(2.15rem,4.6vw,3.35rem);font-weight:800;max-width:13em}
+  h1 em{font-style:normal;color:var(--yellow)}
+  .hero-sub{margin-top:20px;font-size:1.08rem;color:var(--muted);max-width:35em}
   .hero-sub strong{color:var(--ink);font-weight:600}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--faint);font-size:.92rem}
-  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
-  .hero-meta svg{flex:none}
+  .hero-sub + .hero-sub{margin-top:12px;font-size:1rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-meta{margin-top:28px;color:var(--faint);font-size:.92rem;line-height:1.9}
+  .hero-meta span{white-space:normal}
+  .hero-meta span:not(:last-child)::after{content:"·";margin:0 10px;color:var(--line2)}
 
-  .dash{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-  .dash-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-  .dash-head .t{font-family:"Archivo";font-weight:700;font-size:.98rem}
-  .dash-head .tag{font-family:"IBM Plex Mono";font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);border:1px solid rgba(242,200,17,.4);padding:3px 9px;border-radius:999px}
-  .seg{margin-left:auto;display:flex;background:rgba(10,17,32,.55);border:1px solid var(--line);border-radius:10px;padding:3px}
-  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;min-height:38px}
+  .dash{min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+  .dash-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .dash-head .t{font-family:"Libre Franklin";font-weight:700;font-size:.97rem}
+  .dash-head .tag{font-size:.72rem;color:var(--yellow);border:1px solid rgba(232,189,42,.4);padding:2px 8px;border-radius:999px}
+  .seg{margin-left:auto;max-width:100%;flex-wrap:wrap;display:flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;padding:3px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:6px;cursor:pointer;min-height:37px}
   .seg button[aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink)}
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
   @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
-  .kpi{background:rgba(10,17,32,.45);border:1px solid var(--line);border-radius:14px;padding:14px 15px;min-width:0}
-  .kpi .l{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
-  .kpi .v{font-family:"IBM Plex Mono";font-size:clamp(1.05rem,2.6vw,1.45rem);font-weight:600;margin-top:3px;white-space:nowrap}
-  .kpi .d{font-family:"IBM Plex Mono";font-size:.76rem;margin-top:2px}
+  .kpi{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
+  .kpi .l{font-size:.78rem;color:var(--faint);font-weight:500}
+  .kpi .v{font-family:"IBM Plex Mono";font-size:clamp(1.02rem,2.6vw,1.38rem);font-weight:500;margin-top:2px;white-space:nowrap}
+  .kpi .d{font-size:.76rem;margin-top:2px}
   .up{color:var(--teal)} .down{color:var(--coral)}
-  .chart-box{background:rgba(10,17,32,.45);border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px}
-  .chart-box .cl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 8px;flex-wrap:wrap}
+  .chart-box{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:15px 13px 7px}
+  .chart-box .cl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 7px;flex-wrap:wrap}
   .chart-box .cl b{font-size:.88rem;font-weight:600}
-  .chart-box .cl span{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--faint)}
+  .chart-box .cl span{font-size:.76rem;color:var(--faint)}
   svg.chart{width:100%;height:auto;display:block}
-  .dash-foot{margin-top:14px;font-size:.8rem;color:var(--faint);display:flex;gap:8px;align-items:flex-start}
-  .dash-foot svg{flex:none;margin-top:3px}
+  .dash-foot{margin-top:13px;font-size:.84rem;color:var(--faint)}
 
-  section{padding:76px 0}
-  @media(max-width:700px){section{padding:54px 0}}
-  .sec-head{max-width:44em;margin-bottom:42px}
-  .sec-kicker{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
-  h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800}
-  .sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+  section{padding:68px 0}
+  @media(max-width:700px){section{padding:48px 0}}
+  .sec-head{max-width:42em;margin-bottom:36px}
+  .sec-head .where{color:var(--faint);font-size:.92rem;margin-bottom:8px}
+  h2{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:750}
+  .sec-head p{color:var(--muted);margin-top:13px;font-size:1.03rem}
 
-  .skills-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:30px 0}
-  .skills{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .skills .lbl{font-family:"IBM Plex Mono";font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:8px}
-  .chip{border:1px solid var(--line2);border-radius:999px;padding:9px 17px;font-size:.92rem;font-weight:500;background:rgba(148,178,230,.05)}
-  .chip.hot{border-color:rgba(242,200,17,.5);color:var(--yellow);background:rgba(242,200,17,.06)}
+  .skills-band{border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0}
+  .skills{color:var(--muted);font-size:.96rem;line-height:2}
+  .skills b{color:var(--ink);font-weight:600}
+  .skills .sep{color:var(--faint);margin:0 7px}
 
-  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:start}
-  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px}}
-  .about-grid p{color:var(--muted);font-size:1.06rem;margin-bottom:16px}
-  .about-grid p strong{color:var(--ink)}
-  .fact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
-  .fact{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .fact:last-child{border-bottom:0}
-  .fact .k{font-family:"IBM Plex Mono";font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px;white-space:nowrap}
-  .fact .v{text-align:right;font-weight:500;font-size:.97rem;overflow-wrap:anywhere}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
+  @media(max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+  .about-grid p{color:var(--muted);font-size:1.05rem;margin-bottom:16px;max-width:38em}
+  .about-grid p strong{color:var(--ink);font-weight:600}
+  .fact-card{border-top:2px solid var(--yellow);padding-top:6px}
+  .fact{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .fact .k{font-size:.84rem;color:var(--faint);white-space:nowrap;padding-top:2px}
+  .fact .v{text-align:right;font-weight:500;font-size:.95rem;overflow-wrap:anywhere}
   .fact .v small{display:block;color:var(--muted);font-weight:400;font-size:.86rem}
 
-  #projetos{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
-  .demo-note{display:flex;gap:12px;align-items:flex-start;background:rgba(242,200,17,.06);border:1px solid rgba(242,200,17,.3);border-radius:14px;padding:16px 20px;color:var(--muted);font-size:.95rem;margin-bottom:36px}
-  .demo-note svg{flex:none;margin-top:3px}
-  .demo-note strong{color:var(--yellow)}
-  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-  .filters button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.92rem;font-weight:600;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
-  .filters button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
-  .case{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;margin-bottom:26px}
-  @media(max-width:700px){.case{padding:24px 20px}}
+  #projetos{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo-note{border-left:3px solid var(--yellow);padding:4px 0 4px 18px;color:var(--muted);font-size:.98rem;max-width:46em;margin-bottom:32px}
+  .demo-note strong{color:var(--ink)}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+  .filters button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.91rem;font-weight:500;padding:9px 17px;border-radius:999px;cursor:pointer;min-height:43px}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#141b25;font-weight:600}
+  .case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
+  @media(max-width:700px){.case{padding:23px 19px}}
   .case[hidden]{display:none}
-  .case-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-bottom:8px}
-  .case-num{font-family:"IBM Plex Mono";font-size:.8rem;color:var(--yellow);border:1px solid rgba(242,200,17,.4);border-radius:9px;padding:5px 11px;white-space:nowrap}
-  .case h3{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:800;flex:1;min-width:200px}
-  .case .area{font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding-top:8px}
-  .case .problem{color:var(--muted);font-size:1.03rem;max-width:52em;margin-bottom:26px}
-  .case .problem strong{color:var(--ink)}
-  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-  @media(max-width:900px){.case-grid{grid-template-columns:1fr}}
-  .case h4{font-family:"IBM Plex Mono";font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;font-weight:600}
+  .case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
+  .case-num{font-family:"IBM Plex Mono";font-size:.82rem;color:var(--yellow)}
+  .case h3{font-size:clamp(1.32rem,2.8vw,1.7rem);font-weight:750;flex:1;min-width:200px}
+  .case .area{font-size:.86rem;color:var(--faint)}
+  .case .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:26px}
+  .case .problem strong{color:var(--ink);font-weight:600}
+  .case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .case:nth-of-type(even) .case-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+  @media(max-width:900px){.case-grid,.case:nth-of-type(even) .case-grid{grid-template-columns:minmax(0,1fr)}}
+  .case h4{font-size:.92rem;color:var(--ink);margin-bottom:11px;font-weight:600}
   .case ul{list-style:none}
-  .case li{position:relative;padding-left:24px;color:var(--muted);margin-bottom:10px;font-size:.97rem}
-  .case li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--yellow)}
+  .case li{position:relative;padding-left:20px;color:var(--muted);margin-bottom:10px;font-size:.96rem}
+  .case li::before{content:"—";position:absolute;left:0;color:var(--yellow)}
   .case li strong{color:var(--ink);font-weight:600}
-  .code{background:#08101f;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;margin-top:20px}
-  .code .fn{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-  .code pre{font-family:"IBM Plex Mono";font-size:.84rem;line-height:1.65;color:#c9d9f2;white-space:pre}
+  .code{background:#0c1118;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;margin-top:19px}
+  .code .fn{font-size:.76rem;color:var(--faint);margin-bottom:9px}
+  .code pre{font-family:"IBM Plex Mono";font-size:.83rem;line-height:1.65;color:#c3cedd;white-space:pre}
   .code .kw{color:var(--yellow)} .code .fn2{color:var(--teal)} .code .cm{color:var(--faint)}
-  .decisions{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
-  .decisions .row{display:flex;flex-wrap:wrap;gap:10px}
-  .decision{background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.28);color:#b9f2e8;border-radius:11px;padding:9px 15px;font-size:.9rem;font-weight:500}
-  .viz{background:rgba(10,17,32,.45);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .decisions{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
+  .decisions p{color:var(--muted);max-width:52em}
+  .decisions p strong{color:var(--ink);font-weight:600}
+  .viz{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:17px}
   .viz .vt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
-  .viz .vt b{font-size:.94rem}
-  .viz .vt span{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--faint)}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.85rem;color:var(--muted)}
-  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-  .abc-row{display:grid;grid-template-columns:34px 1fr 84px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .viz .vt b{font-size:.93rem}
+  .viz .vt span{font-size:.76rem;color:var(--faint)}
+  .legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:9px;font-size:.85rem;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+  .abc-row{display:grid;grid-template-columns:32px 1fr 82px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
   .abc-row:last-child{border-bottom:0}
-  .abc-row .cls{font-family:"IBM Plex Mono";font-weight:600;text-align:center;border-radius:8px;padding:4px 0}
-  .abc-row .bar{display:block;height:10px;border-radius:5px;background:rgba(148,178,230,.14);overflow:hidden}
+  .abc-row .cls{font-family:"IBM Plex Mono";font-weight:500;text-align:center;border-radius:7px;padding:4px 0}
+  .abc-row .bar{display:block;height:9px;border-radius:5px;background:rgba(190,205,225,.13);overflow:hidden}
   .abc-row .bar i{display:block;height:100%;border-radius:5px}
-  .abc-row .pct{font-family:"IBM Plex Mono";text-align:right;color:var(--muted);font-size:.84rem}
+  .abc-row .pct{font-family:"IBM Plex Mono";text-align:right;color:var(--muted);font-size:.83rem}
   .abc-row .nm{display:block;color:var(--muted);font-size:.86rem;margin-bottom:6px}
 
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-  @media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
-  .step .n{font-family:"IBM Plex Mono";font-size:.8rem;color:var(--yellow);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-  .step .n::after{content:"";flex:1;height:1px;background:var(--line2)}
-  .step h3{font-size:1.12rem;font-weight:700;margin-bottom:9px}
-  .step p{color:var(--muted);font-size:.93rem}
-  .step .tools{margin-top:15px;font-family:"IBM Plex Mono";font-size:.74rem;color:var(--teal);letter-spacing:.04em}
+  .steps{max-width:860px}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .step:first-child{border-top:1px solid var(--line)}
+  .step .n{font-family:"IBM Plex Mono";font-size:.9rem;color:var(--yellow);padding-top:3px}
+  .step h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.98rem;max-width:42em}
+  .step .tools{margin-top:8px;font-size:.85rem;color:var(--faint)}
+  @media(max-width:560px){.step{grid-template-columns:38px 1fr;gap:12px}}
 
-  .traj-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-  @media(max-width:900px){.traj-grid{grid-template-columns:1fr}}
-  .traj-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .traj-card h3{font-size:1.15rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:11px}
-  .traj-card h3 svg{color:var(--yellow);flex:none}
-  .tl{list-style:none}
+  .traj-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:start}
+  @media(max-width:900px){.traj-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
+  .traj-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .tl,.certs{list-style:none}
   .tl li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .tl li:last-child{border-bottom:0;padding-bottom:2px}
   .tl .yr{font-family:"IBM Plex Mono";font-size:.86rem;color:var(--yellow);padding-top:2px}
-  .tl .what{font-weight:600;font-size:.98rem}
+  .tl .what{font-weight:600;font-size:.97rem}
   .tl .where{color:var(--muted);font-size:.9rem}
-  .certs{list-style:none}
   .certs li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem}
-  .certs li:last-child{border-bottom:0;padding-bottom:2px}
   .certs .who{color:var(--muted);font-size:.88rem;display:block}
   .certs .yr{font-family:"IBM Plex Mono";color:var(--faint);font-size:.86rem;white-space:nowrap;padding-top:2px}
 
-  .contact{background:radial-gradient(800px 420px at 50% 120%,rgba(242,200,17,.14),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center;padding:88px 0}
-  .contact h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:900;max-width:16em;margin:0 auto}
-  .contact h2 .hl{color:var(--yellow)}
-  .contact p{color:var(--muted);margin:20px auto 34px;max-width:36em;font-size:1.06rem}
-  .contact .row{display:flex;flex-wrap:wrap;gap:13px;justify-content:center}
-  footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
-  .foot-in{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;align-items:center}
+  .contact{background:var(--bg2);border-top:1px solid var(--line);padding:72px 0}
+  .contact h2{font-size:clamp(1.85rem,4.2vw,2.7rem);font-weight:800;max-width:19em}
+  .contact p{color:var(--muted);margin:17px 0 30px;max-width:38em;font-size:1.04rem}
+  .contact .row{display:flex;flex-wrap:wrap;gap:12px}
+  footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
   footer a{color:var(--muted);text-decoration:none;padding:10px 0;display:inline-block;min-height:40px}
   footer a:hover{color:var(--yellow)}
 
@@ -212,12 +195,12 @@
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="Eric Rocha — início">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>Eric Rocha<small>Power BI · Business Intelligence</small></span>
+      <span>Eric Rocha<small>analista de dados · Power BI</small></span>
     </a>
     <div class="nav-links">
-      <a href="#sobre">Sobre</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#processo">Processo</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="#projetos">Exemplos</a>
+      <a href="#processo">Como trabalho</a>
       <a href="#trajetoria">Trajetória</a>
     </div>
     <a class="btn btn-yellow btn-nav" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">
@@ -230,26 +213,23 @@
 <header class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span> Analista de Dados · Business Intelligence</span>
-      <h1>Do dado bruto<br>à <span class="hl">decisão.</span></h1>
-      <p class="hero-sub">Sou <strong>Eric Rocha</strong>, analista de dados com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Transformo dados de operação — especialmente do varejo — em dashboards Power BI que respondem perguntas de negócio: onde está a margem, onde falta produto, onde a promoção realmente funciona.</p>
+      <p class="hello">Olá, eu sou o Eric.</p>
+      <h1>Trabalho com dados para responder perguntas bem concretas da <em>operação.</em></h1>
+      <p class="hero-sub">Sou analista de dados, com <strong>5 anos de experiência</strong> e foco em Business Intelligence. Meu trabalho, no fim das contas, é pegar os dados que a empresa já tem — vendas, estoque, preços, promoções — e organizar tudo de um jeito que dê para olhar e entender o que está acontecendo.</p>
+      <p class="hero-sub">A maior parte do que faço é no <strong>Power BI</strong>, principalmente com varejo e supermercados. É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>. Aqui embaixo mostro como isso funciona na prática.</p>
       <div class="hero-ctas">
-        <a class="btn btn-yellow" href="#projetos">Ver projetos
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+        <a class="btn btn-yellow" href="#projetos">Ver os exemplos</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">Meu LinkedIn</a>
       </div>
-      <div class="hero-meta">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Olímpia, São Paulo — Brasil</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Contexto de varejo e supermercados</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>Português nativo · Inglês intermediário</span>
-      </div>
+      <p class="hero-meta">
+        <span>Olímpia, SP</span><span>varejo e supermercados</span><span>inglês intermediário</span>
+      </p>
     </div>
 
     <div class="dash" aria-label="Exemplo interativo de dashboard de vendas com dados demonstrativos">
       <div class="dash-head">
-        <span class="t">Vendas &amp; Margem — varejo</span>
-        <span class="tag">Demonstrativo</span>
+        <span class="t">Vendas e margem</span>
+        <span class="tag">exemplo</span>
         <div class="seg" role="group" aria-label="Período do dashboard">
           <button type="button" data-period="mes" aria-pressed="true">Mês</button>
           <button type="button" data-period="tri" aria-pressed="false">Trimestre</button>
@@ -262,48 +242,37 @@
         <div class="kpi"><div class="l">Ticket médio</div><div class="v" id="kTicket">R$ 118</div><div class="d down" id="kTicketD">▼ 2,1% vs. mês anterior</div></div>
       </div>
       <div class="chart-box">
-        <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span>dados sintéticos</span></div>
+        <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span>números inventados</span></div>
         <svg class="chart" id="heroChart" viewBox="0 0 520 210" role="img" aria-label="Gráfico de barras da receita no período selecionado"></svg>
       </div>
-      <p class="dash-foot">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
-        <span>Prévia interativa do tipo de painel que construo no Power BI. Os números são sintéticos, criados para demonstração — troque o período para ver os indicadores reagirem, como num relatório publicado.</span>
-      </p>
+      <p class="dash-foot">Isso aqui é só uma amostra do tipo de painel que monto. Os números são inventados para demonstração — troca o período ali em cima e vê como os indicadores mudam, parecido com o que acontece num relatório publicado no Power BI.</p>
     </div>
   </div>
 </header>
 
 <div class="skills-band">
   <div class="wrap skills">
-    <span class="lbl">Ferramentas &amp; práticas</span>
-    <span class="chip hot">Power BI</span>
-    <span class="chip hot">DAX</span>
-    <span class="chip hot">Power Query</span>
-    <span class="chip">Modelagem de dados</span>
-    <span class="chip">Qualidade e tratamento de dados</span>
-    <span class="chip">Visualização &amp; storytelling</span>
-    <span class="chip">Excel</span>
-    <span class="chip">Python</span>
+    No dia a dia uso principalmente <b>Power BI</b>, <b>DAX</b> e <b>Power Query</b><span class="sep">·</span>modelagem de dados<span class="sep">·</span>tratamento e qualidade dos dados<span class="sep">·</span>visualização<span class="sep">·</span>Excel e Python como apoio
   </div>
 </div>
 
 <section id="sobre">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Sobre</div>
-      <h2>Dados com contexto de negócio</h2>
+      <p class="where">Um pouco sobre mim</p>
+      <h2>Comecei na computação, fui parar nos dados da loja</h2>
     </div>
     <div class="about-grid">
       <div>
-        <p>Minha trajetória combina <strong>formação em Ciência da Computação</strong> com <strong>5 anos de atuação em análise de dados e Business Intelligence</strong>. O fio condutor é simples: dado bruto não decide nada — quem decide é a pessoa que enxerga, no painel certo, o que mudou, por quê e o que fazer a respeito.</p>
-        <p>Atuando no contexto de <strong>varejo e supermercados</strong> — perfil associado à <strong>Iquegami Supermercados</strong> —, trabalho com as perguntas que movem a operação: desempenho de vendas e margem por categoria e loja, ruptura e giro de estoque, efetividade de promoções e composição do mix. Cada dashboard nasce de uma dessas perguntas, não de um gráfico bonito.</p>
-        <p>Por trás da visualização, cuido da base: <strong>tratamento e qualidade dos dados</strong> no Power Query, <strong>modelagem dimensional</strong> limpa e <strong>medidas DAX</strong> auditáveis. Excel e Python entram como apoio — conferências, automações e análises pontuais que alimentam o modelo.</p>
+        <p>Minha formação é em <strong>Ciência da Computação</strong>, e nos últimos <strong>5 anos</strong> venho trabalhando com análise de dados e BI. Com o tempo, fui percebendo que a parte difícil raramente é o gráfico. É entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
+        <p>Hoje meu contexto é o de <strong>varejo e supermercados</strong> (meu perfil está associado à <strong>Iquegami Supermercados</strong>). As perguntas que aparecem são bem pé no chão: a margem caiu em qual categoria? Por que tal item vive faltando no sábado de manhã? Aquela promoção do encarte vendeu mais ou só deu desconto em quem já ia comprar?</p>
+        <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
         <div class="fact"><span class="k">Nome</span><span class="v">Eric Vinicius Reginaldo Rocha</span></div>
-        <div class="fact"><span class="k">Atuação</span><span class="v">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
+        <div class="fact"><span class="k">Trabalho</span><span class="v">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
         <div class="fact"><span class="k">Contexto</span><span class="v">Varejo / supermercados<small>Iquegami Supermercados</small></span></div>
-        <div class="fact"><span class="k">Base</span><span class="v">Olímpia, São Paulo<small>Brasil</small></span></div>
+        <div class="fact"><span class="k">Onde moro</span><span class="v">Olímpia, São Paulo<small>Brasil</small></span></div>
         <div class="fact"><span class="k">Idiomas</span><span class="v">Português nativo<small>Inglês intermediário</small></span></div>
         <div class="fact"><span class="k">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
       </div>
@@ -314,41 +283,38 @@
 <section id="projetos">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Projetos</div>
-      <h2>Cases de dashboard para o varejo</h2>
-      <p>Três estudos de caso que mostram como eu estruturo um painel Power BI de ponta a ponta: o problema de negócio, a modelagem, as medidas e as decisões que o relatório apoia.</p>
+      <p class="where">Exemplos do meu trabalho</p>
+      <h2>Três painéis que eu montaria para um supermercado</h2>
+      <p>Em vez de só listar ferramentas, preferi mostrar três situações comuns do varejo e como eu estruturaria um dashboard para cada uma: de onde vêm os dados, como modelo, quais medidas escrevo e o que dá para decidir olhando o resultado.</p>
     </div>
 
-    <div class="demo-note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c811" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
-      <span><strong>Projetos demonstrativos.</strong> Estes cases foram construídos para este portfólio com dados sintéticos de um supermercado fictício. Eles ilustram método, modelagem e visualização — não são resultados reais de cliente ou empresa.</span>
-    </div>
+    <p class="demo-note"><strong>Um aviso honesto:</strong> esses três exemplos eu montei para este portfólio, com dados sintéticos de um supermercado fictício. Os números não são de nenhuma empresa real. O que é real aqui é o método — é assim que eu trabalho.</p>
 
-    <div class="filters" role="group" aria-label="Filtrar projetos por área">
+    <div class="filters" role="group" aria-label="Filtrar exemplos por tema">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-      <button type="button" data-filter="vendas" aria-pressed="false">Vendas &amp; margem</button>
-      <button type="button" data-filter="estoque" aria-pressed="false">Estoque &amp; ruptura</button>
-      <button type="button" data-filter="promocoes" aria-pressed="false">Promoções &amp; mix</button>
+      <button type="button" data-filter="vendas" aria-pressed="false">Vendas e margem</button>
+      <button type="button" data-filter="estoque" aria-pressed="false">Estoque e ruptura</button>
+      <button type="button" data-filter="promocoes" aria-pressed="false">Promoções e mix</button>
     </div>
 
     <article class="case" data-area="vendas">
       <div class="case-top">
-        <span class="case-num">Case 01</span>
-        <h3>Vendas &amp; margem por categoria e loja</h3>
-        <span class="area">Comercial</span>
+        <span class="case-num">01</span>
+        <h3>Vendas e margem, por categoria e por loja</h3>
+        <span class="area">comercial</span>
       </div>
-      <p class="problem"><strong>Problema:</strong> a receita crescia, mas ninguém sabia dizer quais categorias e lojas sustentavam a margem — e quais vendiam muito ganhando pouco. O fechamento mensal dependia de planilhas manuais que chegavam tarde para corrigir rota.</p>
+      <p class="problem">Imagine que a receita subiu no mês. Ótimo — mas <strong>quem puxou esse resultado?</strong> Às vezes uma categoria vende muito e ganha pouco, e ninguém percebe porque o fechamento só chega semanas depois, numa planilha montada à mão. Esse painel existe para enxergar isso enquanto ainda dá tempo de corrigir.</p>
       <div class="case-grid">
         <div>
-          <h4>Como foi construído</h4>
+          <h4>Como eu monto</h4>
           <ul>
-            <li><strong>Power Query:</strong> ingestão das vendas do ERP com padronização de códigos de produto, remoção de devoluções duplicadas e tabela de calendário fiscal.</li>
-            <li><strong>Modelagem:</strong> esquema estrela — fato de vendas ligada a dimensões de produto, loja, categoria e data; custo médio como medida, não coluna calculada.</li>
-            <li><strong>DAX:</strong> margem bruta, variação vs. período anterior e participação na receita com inteligência de tempo.</li>
-            <li><strong>Visualização:</strong> KPIs no topo, ranking de categorias, mapa de calor loja × categoria e drill-through para o detalhe do produto.</li>
+            <li><strong>Power Query:</strong> trago as vendas do sistema, padronizo os códigos de produto, tiro devolução duplicada e monto um calendário que respeita o fechamento da loja.</li>
+            <li><strong>Modelagem:</strong> uma tabela de vendas ligada a produto, loja, categoria e data. O custo médio vira medida, não coluna calculada — assim ele acompanha os filtros.</li>
+            <li><strong>DAX:</strong> margem bruta, comparação com o período anterior e participação de cada categoria na receita.</li>
+            <li><strong>Na tela:</strong> os números principais no topo, o ranking das categorias logo abaixo e um mapa de calor de loja × categoria. Clicando, dá para descer até o produto.</li>
           </ul>
           <div class="code">
-            <div class="fn">Medidas DAX</div>
+            <div class="fn">Algumas medidas em DAX</div>
             <pre><span class="kw">Margem Bruta %</span> =
 <span class="fn2">DIVIDE</span>( [Receita] - [Custo Mercadoria], [Receita] )
 
@@ -361,7 +327,7 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Margem bruta por categoria</b><span>% · sintético</span></div>
+          <div class="vt"><b>Margem bruta por categoria</b><span>% · dados sintéticos</span></div>
           <svg class="chart" id="chartCategorias" viewBox="0 0 520 300" role="img" aria-label="Gráfico de barras horizontais com a margem bruta por categoria"></svg>
           <div class="legend">
             <span><i style="background:var(--yellow)"></i>Acima da meta (24%)</span>
@@ -370,33 +336,29 @@
         </div>
       </div>
       <div class="decisions">
-        <h4>Decisões que o painel apoia</h4>
-        <div class="row">
-          <span class="decision">Revisar preço e mix das categorias abaixo da meta</span>
-          <span class="decision">Comparar lojas em pé de igualdade (mesmo período)</span>
-          <span class="decision">Priorizar negociação com fornecedores críticos</span>
-        </div>
+        <h4>Para que serve, na prática</h4>
+        <p>Com esse painel na mão, dá para <strong>revisar preço e mix</strong> das categorias que estão abaixo da meta, comparar as lojas no mesmo período (sem cada uma mandar um número de um jeito) e saber onde vale a pena apertar a negociação com o fornecedor.</p>
       </div>
     </article>
 
     <article class="case" data-area="estoque">
       <div class="case-top">
-        <span class="case-num">Case 02</span>
-        <h3>Estoque, giro e ruptura na gôndola</h3>
-        <span class="area">Operação</span>
+        <span class="case-num">02</span>
+        <h3>Estoque, giro e o produto que falta na prateleira</h3>
+        <span class="area">operação</span>
       </div>
-      <p class="problem"><strong>Problema:</strong> produto campeão de venda faltando na prateleira enquanto o estoque parado consumia capital de giro. Sem visibilidade diária, a ruptura só aparecia no inventário — semanas depois da venda perdida.</p>
+      <p class="problem">Todo supermercado conhece essa cena: o item que mais vende <strong>falta na gôndola</strong>, enquanto no depósito tem produto parado há meses ocupando espaço e dinheiro. Sem acompanhar isso todo dia, a ruptura só aparece no inventário — quando a venda já foi perdida faz tempo.</p>
       <div class="case-grid">
         <div>
-          <h4>Como foi construído</h4>
+          <h4>Como eu monto</h4>
           <ul>
-            <li><strong>Power Query:</strong> cruzamento de saldo de estoque, vendas dos últimos 28 dias e cadastro de produtos; tratamento de itens sem movimentação.</li>
-            <li><strong>Modelagem:</strong> fato de estoque (foto diária) separada da fato de vendas, ligadas pelas dimensões de produto e loja — sem relacionamentos ambíguos.</li>
-            <li><strong>DAX:</strong> dias de cobertura, giro, índice de ruptura e venda perdida estimada por item/loja.</li>
-            <li><strong>Visualização:</strong> semáforo de cobertura, lista acionável de itens em risco e tendência de ruptura por semana.</li>
+            <li><strong>Power Query:</strong> cruzo o saldo de estoque com as vendas dos últimos 28 dias e o cadastro de produtos. Item sem movimentação nenhuma também entra na conta, é ele que interessa.</li>
+            <li><strong>Modelagem:</strong> estoque e vendas ficam em tabelas separadas — um é foto do dia, o outro é movimento — ligadas por produto e loja.</li>
+            <li><strong>DAX:</strong> dias de cobertura, giro, índice de ruptura e uma estimativa da venda perdida por item e loja.</li>
+            <li><strong>Na tela:</strong> um semáforo de cobertura e, o mais importante, uma lista curta dos itens em risco, ordenada pelo tamanho do prejuízo. Lista que ninguém consegue agir não serve.</li>
           </ul>
           <div class="code">
-            <div class="fn">Medidas DAX</div>
+            <div class="fn">Algumas medidas em DAX</div>
             <pre><span class="kw">Dias de Cobertura</span> =
 <span class="fn2">DIVIDE</span>( [Estoque Atual], [Venda Média Diária] )
 
@@ -408,48 +370,44 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Índice de ruptura por semana</b><span>% dos SKUs ativos · sintético</span></div>
+          <div class="vt"><b>Índice de ruptura por semana</b><span>% dos itens ativos · dados sintéticos</span></div>
           <svg class="chart" id="chartRuptura" viewBox="0 0 520 260" role="img" aria-label="Gráfico de linha do índice de ruptura ao longo das semanas"></svg>
           <div class="legend">
-            <span><i style="background:var(--teal)"></i>Ruptura semanal</span>
-            <span><i style="background:var(--coral)"></i>Meta máxima (4%)</span>
+            <span><i style="background:var(--teal)"></i>Ruptura da semana</span>
+            <span><i style="background:var(--coral)"></i>Teto aceitável (4%)</span>
           </div>
         </div>
       </div>
       <div class="decisions">
-        <h4>Decisões que o painel apoia</h4>
-        <div class="row">
-          <span class="decision">Reposição priorizada pelos itens de maior venda perdida</span>
-          <span class="decision">Ajuste de estoque mínimo por giro real</span>
-          <span class="decision">Liquidação planejada do estoque parado</span>
-        </div>
+        <h4>Para que serve, na prática</h4>
+        <p>A reposição passa a começar <strong>pelos itens que mais fazem falta</strong>, não pelo que está mais perto da porta do depósito. Também fica mais fácil ajustar o estoque mínimo pelo giro de verdade e planejar a liquidação do que está encalhado, em vez de descobrir no susto.</p>
       </div>
     </article>
 
     <article class="case" data-area="promocoes">
       <div class="case-top">
-        <span class="case-num">Case 03</span>
-        <h3>Promoções, curva ABC e mix de produtos</h3>
-        <span class="area">Marketing &amp; compras</span>
+        <span class="case-num">03</span>
+        <h3>Promoções, curva ABC e o tamanho do mix</h3>
+        <span class="area">marketing e compras</span>
       </div>
-      <p class="problem"><strong>Problema:</strong> o encarte promocional era montado por intuição e pressão de fornecedor. Faltava saber quais promoções geravam tráfego e margem incremental — e quais só descontavam o que já venderia sozinho.</p>
+      <p class="problem">Encarte de promoção costuma nascer de uma mistura de intuição e pressão de fornecedor. O problema é que ninguém volta depois para conferir: <strong>aquela oferta trouxe cliente e margem, ou só deu desconto em quem compraria de qualquer jeito?</strong> Esse painel tenta responder isso com número, não com achismo.</p>
       <div class="case-grid">
         <div>
-          <h4>Como foi construído</h4>
+          <h4>Como eu monto</h4>
           <ul>
-            <li><strong>Power Query:</strong> calendário promocional unido às vendas, com flag de item em oferta e preço regular de referência por loja.</li>
-            <li><strong>Modelagem:</strong> dimensão de promoção ligada à fato de vendas; curva ABC calculada por participação acumulada na receita.</li>
-            <li><strong>DAX:</strong> uplift promocional vs. linha de base, margem incremental e classificação ABC dinâmica conforme o filtro.</li>
-            <li><strong>Visualização:</strong> ranking de promoções por retorno, curva ABC interativa e leitura de canibalização entre itens da mesma categoria.</li>
+            <li><strong>Power Query:</strong> junto o calendário de promoções com as vendas, marcando o que estava em oferta e qual era o preço normal em cada loja.</li>
+            <li><strong>Modelagem:</strong> a promoção vira uma dimensão ligada às vendas. A curva ABC sai da participação acumulada de cada item na receita.</li>
+            <li><strong>DAX:</strong> quanto a promoção vendeu acima do normal (o famoso <em>uplift</em>), a margem que ela gerou de verdade e a classe ABC recalculando conforme o filtro.</li>
+            <li><strong>Na tela:</strong> ranking das promoções pelo retorno, a curva ABC e um olhar para a canibalização — quando um item em oferta só rouba a venda do vizinho de prateleira.</li>
           </ul>
           <div class="code">
-            <div class="fn">Medidas DAX</div>
+            <div class="fn">Algumas medidas em DAX</div>
             <pre><span class="kw">Uplift Promocional %</span> =
 <span class="kw">VAR</span> Promo = [Unidades em Promoção]
 <span class="kw">VAR</span> Base  = [Unidades Linha de Base]
 <span class="kw">RETURN</span> <span class="fn2">DIVIDE</span>( Promo - Base, Base )
 
-<span class="cm">-- Classe ABC por participação acumulada</span>
+<span class="cm">-- Classe ABC pela participação acumulada</span>
 <span class="kw">Classe ABC</span> =
 <span class="fn2">SWITCH</span>( <span class="fn2">TRUE</span>(),
     [Participação Acumulada] &lt;= 0.80, "A",
@@ -457,18 +415,14 @@
           </div>
         </div>
         <div class="viz">
-          <div class="vt"><b>Curva ABC do mix</b><span>participação na receita · sintético</span></div>
+          <div class="vt"><b>Curva ABC do mix</b><span>participação na receita · dados sintéticos</span></div>
           <div id="abcList"></div>
-          <p style="color:var(--faint);font-size:.85rem;margin-top:14px">Leitura clássica do varejo: poucos SKUs concentram a maior parte da receita — são eles que não podem faltar nem ficar fora da estratégia de preço.</p>
+          <p style="color:var(--faint);font-size:.86rem;margin-top:14px">É o padrão clássico do varejo: uma parte pequena dos itens concentra a maior parte da receita. São esses que não podem faltar — nem ficar de fora da estratégia de preço.</p>
         </div>
       </div>
       <div class="decisions">
-        <h4>Decisões que o painel apoia</h4>
-        <div class="row">
-          <span class="decision">Repetir promoções com uplift e margem comprovados</span>
-          <span class="decision">Negociar verba de fornecedor com base em retorno</span>
-          <span class="decision">Enxugar o mix C sem perder cobertura de categoria</span>
-        </div>
+        <h4>Para que serve, na prática</h4>
+        <p>Dá para <strong>repetir as promoções que funcionaram</strong> (e aposentar as que não), negociar verba com fornecedor mostrando o retorno da última ação e enxugar a cauda do mix — os itens C — sem deixar a categoria manca.</p>
       </div>
     </article>
   </div>
@@ -477,62 +431,73 @@
 <section id="processo">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Processo</div>
-      <h2>Como um dashboard nasce</h2>
-      <p>Meu método segue o caminho do dado até a decisão — cada etapa com uma entrega verificável, para o painel final ser confiável e não só bonito.</p>
+      <p class="where">Como eu trabalho</p>
+      <h2>Do arquivo bagunçado até o painel que o pessoal usa</h2>
+      <p>Não tem muito mistério, mas tem uma ordem que eu sigo porque já vi o que acontece quando ela é pulada: dashboard bonito com número errado é pior do que planilha feia com número certo.</p>
     </div>
     <div class="steps">
       <div class="step">
-        <div class="n">01</div>
-        <h3>Tratamento &amp; qualidade</h3>
-        <p>Limpeza, padronização e regras de qualidade na origem: duplicidades, códigos inconsistentes e valores fora do padrão são tratados antes de virarem número no painel.</p>
-        <div class="tools">Power Query · Excel · Python</div>
+        <div class="n">1.</div>
+        <div>
+          <h3>Primeiro, arrumo os dados</h3>
+          <p>Quase sempre o dado chega com código duplicado, cadastro escrito de três jeitos e valor fora do padrão. Trato isso na origem, no Power Query, para o problema não se repetir a cada atualização.</p>
+          <div class="tools">Power Query · Excel · Python</div>
+        </div>
       </div>
       <div class="step">
-        <div class="n">02</div>
-        <h3>Modelagem</h3>
-        <p>Esquema estrela com fatos e dimensões bem definidos, calendário próprio e relacionamentos sem ambiguidade — a base para medidas rápidas e corretas.</p>
-        <div class="tools">Star schema · Calendário fiscal</div>
+        <div class="n">2.</div>
+        <div>
+          <h3>Depois, modelo as tabelas</h3>
+          <p>Organizo fato e dimensões num esquema estrela, com calendário próprio. Parece detalhe técnico, mas é isso que faz o relatório abrir rápido e a medida responder certo quando alguém filtra por loja.</p>
+          <div class="tools">Esquema estrela · calendário da operação</div>
+        </div>
       </div>
       <div class="step">
-        <div class="n">03</div>
-        <h3>Medidas &amp; DAX</h3>
-        <p>Indicadores escritos como medidas auditáveis, com inteligência de tempo e comparativos justos entre períodos, lojas e categorias.</p>
-        <div class="tools">DAX · Inteligência de tempo</div>
+        <div class="n">3.</div>
+        <div>
+          <h3>Escrevo as medidas em DAX</h3>
+          <p>Margem, comparativo com o ano passado, cobertura de estoque: tudo como medida, com nome claro. Se um dia outra pessoa precisar mexer, ela entende o que eu fiz — e consegue conferir.</p>
+          <div class="tools">DAX · comparativos de período</div>
+        </div>
       </div>
       <div class="step">
-        <div class="n">04</div>
-        <h3>Visualização</h3>
-        <p>Cada gráfico responde a uma pergunta. Hierarquia clara: KPI primeiro, detalhe sob demanda com drill-through e filtros que fazem sentido para quem usa.</p>
-        <div class="tools">Power BI · Storytelling</div>
+        <div class="n">4.</div>
+        <div>
+          <h3>Monto a tela pensando em quem vai olhar</h3>
+          <p>Quem abre o painel geralmente tem dois minutos. Então o número principal vai no topo, o detalhe fica a um clique e cada gráfico responde a uma pergunta só. Se não responde a nada, sai.</p>
+          <div class="tools">Power BI · visualização</div>
+        </div>
       </div>
       <div class="step">
-        <div class="n">05</div>
-        <h3>Análise &amp; decisão</h3>
-        <p>O painel termina em ação: listas priorizadas, alertas de desvio e leitura do “e daí?” junto de quem decide — comercial, compras ou operação.</p>
-        <div class="tools">Insights acionáveis</div>
+        <div class="n">5.</div>
+        <div>
+          <h3>E acompanho o uso</h3>
+          <p>Painel publicado não é painel terminado. Volto para ver o que o pessoal realmente usa, o que confunde, o que falta. É nessa conversa que o relatório vira ferramenta de verdade, e não só um link esquecido.</p>
+          <div class="tools">Conversa com comercial, compras e operação</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="trajetoria" style="padding-top:0">
+<section id="trajetoria" style="padding-top:8px">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Trajetória</div>
-      <h2>Formação, publicações e certificados</h2>
+      <p class="where">Trajetória</p>
+      <h2>Formação, publicações e cursos</h2>
+      <p>Um resumo do que está no meu LinkedIn, para quem quiser conferir.</p>
     </div>
     <div class="traj-grid">
       <div class="traj-card">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>Formação &amp; publicações</h3>
+        <h3>Formação e publicações</h3>
         <ul class="tl">
           <li><span class="yr">2023</span><span><span class="what">Publicação sobre Scrum no gerenciamento de projetos</span><br><span class="where">Vinculada ao MBA USP/ESALQ</span></span></li>
-          <li><span class="yr">2021</span><span><span class="what">TCC de Ciência da Computação — algoritmo de detecção de atividade de voz em Python</span><br><span class="where">UNESP</span></span></li>
+          <li><span class="yr">2021</span><span><span class="what">Trabalho de conclusão em Ciência da Computação: um algoritmo de detecção de atividade de voz, feito em Python</span><br><span class="where">UNESP</span></span></li>
           <li><span class="yr">—</span><span><span class="what">Escola de Comunicações e Artes</span><br><span class="where">ECA-USP</span></span></li>
         </ul>
       </div>
       <div class="traj-card">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>Certificados</h3>
+        <h3>Certificados</h3>
         <ul class="certs">
           <li><span>Liderança<span class="who">Escola Conquer</span></span><span class="yr">2022</span></li>
           <li><span>Gestão de Projetos e Scrum<span class="who">LinkedIn</span></span><span class="yr">2021–2022</span></li>
@@ -546,22 +511,22 @@
 
 <section class="contact" id="contato">
   <div class="wrap">
-    <h2>Vamos transformar seus dados em <span class="hl">decisão?</span></h2>
-    <p>Se você precisa de um dashboard Power BI que a operação realmente use — ou quer trocar ideia sobre BI no varejo — me chama no LinkedIn.</p>
+    <h2>Quer conversar sobre dados, BI ou varejo?</h2>
+    <p>Se você trabalha com supermercado e está cansado de decidir no escuro — ou só quer trocar ideia sobre Power BI — me chama no LinkedIn. Respondo por lá.</p>
     <div class="row">
       <a class="btn btn-yellow" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
         linkedin.com/in/oericrocha
       </a>
-      <a class="btn btn-ghost" href="#projetos">Rever os projetos</a>
+      <a class="btn btn-ghost" href="#projetos">Voltar aos exemplos</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot-in">
-    <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP — Brasil</span>
-    <span>Portfólio Power BI · cases demonstrativos com dados sintéticos</span>
+    <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP</span>
+    <span>Os exemplos desta página usam dados sintéticos, só para demonstração.</span>
     <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
 </footer>
@@ -609,18 +574,18 @@
     var base = H - padB;
     [0.25,0.5,0.75,1].forEach(function(f){
       var y = padT + (base - padT) * (1 - f);
-      svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:y,y2:y,stroke:"rgba(148,178,230,.14)","stroke-dasharray":"3 5"}));
+      svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:y,y2:y,stroke:"rgba(190,205,225,.13)","stroke-dasharray":"3 5"}));
     });
     values.forEach(function(v,i){
       var h = (base - padT) * (v / max);
       var x = padL + slot * i + (slot - bw) / 2;
       var last = i === values.length - 1;
-      svg.appendChild(el("rect",{x:x, y:base-h, width:bw, height:h, rx:7,
-        fill: last ? "#f2c811" : color, opacity: last ? 1 : 0.75}));
-      svg.appendChild(txt(x + bw/2, base - h - 9, fmt(v), last ? "#f2c811" : "#a7b8d4", 14, "middle", true));
-      svg.appendChild(txt(x + bw/2, base + 22, labels[i], "#7286a8", 13));
+      svg.appendChild(el("rect",{x:x, y:base-h, width:bw, height:h, rx:5,
+        fill: last ? "#e8bd2a" : color, opacity: last ? 1 : 0.72}));
+      svg.appendChild(txt(x + bw/2, base - h - 9, fmt(v), last ? "#e8bd2a" : "#b3bdc9", 14, "middle", true));
+      svg.appendChild(txt(x + bw/2, base + 22, labels[i], "#8a96a6", 13));
     });
-    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:base,y2:base,stroke:"rgba(148,178,230,.35)"}));
+    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:base,y2:base,stroke:"rgba(190,205,225,.32)"}));
   }
 
   function setDelta(id, pair){
@@ -637,7 +602,7 @@
     setDelta("kReceitaD", p.receitaD);
     setDelta("kMargemD", p.margemD);
     setDelta("kTicketD", p.ticketD);
-    drawBars(document.getElementById("heroChart"), p.labels, p.values, p.fmt, "#5ea8ff");
+    drawBars(document.getElementById("heroChart"), p.labels, p.values, p.fmt, "#7aa7d9");
   }
   var segBtns = document.querySelectorAll(".seg button");
   segBtns.forEach(function(b){
@@ -660,15 +625,15 @@
     var metaX = padL + plotW * meta / max;
     data.forEach(function(d,i){
       var y = top + i*rowH, bw = plotW * d[1] / max;
-      svg.appendChild(txt(padL-12, y+19, d[0], "#a7b8d4", 13.5, "end"));
-      svg.appendChild(el("rect",{x:padL,y:y+4,width:plotW,height:20,rx:6,fill:"rgba(148,178,230,.10)"}));
-      svg.appendChild(el("rect",{x:padL,y:y+4,width:bw,height:20,rx:6,
-        fill: d[1] >= meta ? "#f2c811" : "#ff7a66", opacity:.92}));
-      svg.appendChild(txt(padL+bw+9, y+19, d[1].toFixed(1).replace(".",",")+"%", "#eef3fc", 13, "start", true));
+      svg.appendChild(txt(padL-12, y+19, d[0], "#b3bdc9", 13.5, "end"));
+      svg.appendChild(el("rect",{x:padL,y:y+4,width:plotW,height:20,rx:5,fill:"rgba(190,205,225,.09)"}));
+      svg.appendChild(el("rect",{x:padL,y:y+4,width:bw,height:20,rx:5,
+        fill: d[1] >= meta ? "#e8bd2a" : "#e07a63", opacity:.92}));
+      svg.appendChild(txt(padL+bw+9, y+19, d[1].toFixed(1).replace(".",",")+"%", "#eceff3", 13, "start", true));
     });
     svg.appendChild(el("line",{x1:metaX,x2:metaX,y1:6,y2:top+data.length*rowH-6,
-      stroke:"#2dd4bf","stroke-width":1.6,"stroke-dasharray":"5 4"}));
-    svg.appendChild(txt(metaX, H-6, "meta 24%", "#2dd4bf", 12.5, "middle", true));
+      stroke:"#3fbfa9","stroke-width":1.6,"stroke-dasharray":"5 4"}));
+    svg.appendChild(txt(metaX, H-6, "meta 24%", "#3fbfa9", 12.5, "middle", true));
   })();
 
   (function(){
@@ -678,31 +643,31 @@
     function X(i){ return padL + (W-padL-padR) * i/(vals.length-1); }
     function Y(v){ return padT + (base-padT) * (1 - v/max); }
     [0,3,6,9].forEach(function(g){
-      svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(g),y2:Y(g),stroke:"rgba(148,178,230,.14)","stroke-dasharray":"3 5"}));
-      svg.appendChild(txt(padL-9, Y(g)+4, g+"%", "#7286a8", 12, "end", true));
+      svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(g),y2:Y(g),stroke:"rgba(190,205,225,.13)","stroke-dasharray":"3 5"}));
+      svg.appendChild(txt(padL-9, Y(g)+4, g+"%", "#8a96a6", 12, "end", true));
     });
     var area = "M"+X(0)+","+base+" ";
     vals.forEach(function(v,i){ area += "L"+X(i)+","+Y(v)+" "; });
     area += "L"+X(vals.length-1)+","+base+" Z";
-    svg.appendChild(el("path",{d:area, fill:"rgba(45,212,191,.13)"}));
+    svg.appendChild(el("path",{d:area, fill:"rgba(63,191,169,.12)"}));
     var line = vals.map(function(v,i){ return (i?"L":"M")+X(i)+","+Y(v); }).join(" ");
-    svg.appendChild(el("path",{d:line, fill:"none", stroke:"#2dd4bf","stroke-width":2.6,"stroke-linejoin":"round","stroke-linecap":"round"}));
-    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(4),y2:Y(4),stroke:"#ff7a66","stroke-width":1.6,"stroke-dasharray":"5 4"}));
+    svg.appendChild(el("path",{d:line, fill:"none", stroke:"#3fbfa9","stroke-width":2.6,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(4),y2:Y(4),stroke:"#e07a63","stroke-width":1.6,"stroke-dasharray":"5 4"}));
     vals.forEach(function(v,i){
       if (i===0 || i===vals.length-1){
-        svg.appendChild(el("circle",{cx:X(i),cy:Y(v),r:4.5,fill:"#0a1120",stroke:"#2dd4bf","stroke-width":2.4}));
-        svg.appendChild(txt(X(i), Y(v)-13, v.toFixed(1).replace(".",",")+"%", "#2dd4bf", 13.5, "middle", true));
+        svg.appendChild(el("circle",{cx:X(i),cy:Y(v),r:4.5,fill:"#10151d",stroke:"#3fbfa9","stroke-width":2.4}));
+        svg.appendChild(txt(X(i), Y(v)-13, v.toFixed(1).replace(".",",")+"%", "#3fbfa9", 13.5, "middle", true));
       }
       if (i%3===0 || i===vals.length-1)
-        svg.appendChild(txt(X(i), base+22, "S"+(i+1), "#7286a8", 12));
+        svg.appendChild(txt(X(i), base+22, "S"+(i+1), "#8a96a6", 12));
     });
   })();
 
   (function(){
     var rows = [
-      {cls:"A", name:"1.180 SKUs · itens de alto giro", pct:80, color:"#f2c811", bg:"rgba(242,200,17,.14)", fg:"#f2c811"},
-      {cls:"B", name:"2.340 SKUs · giro intermediário", pct:15, color:"#5ea8ff", bg:"rgba(94,168,255,.14)", fg:"#5ea8ff"},
-      {cls:"C", name:"4.960 SKUs · cauda longa do mix", pct:5,  color:"#b18cff", bg:"rgba(177,140,255,.14)", fg:"#b18cff"}
+      {cls:"A", name:"1.180 itens · os que mais giram", pct:80, color:"#e8bd2a", bg:"rgba(232,189,42,.13)", fg:"#e8bd2a"},
+      {cls:"B", name:"2.340 itens · giro do meio", pct:15, color:"#7aa7d9", bg:"rgba(122,167,217,.13)", fg:"#7aa7d9"},
+      {cls:"C", name:"4.960 itens · a cauda longa do mix", pct:5,  color:"#a58fd6", bg:"rgba(165,143,214,.13)", fg:"#a58fd6"}
     ];
     var host = document.getElementById("abcList");
     rows.forEach(function(r){
