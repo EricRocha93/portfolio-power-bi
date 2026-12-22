@@ -1882,3 +1882,26 @@ document.addEventListener("click",function(){
  [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+var orig=new Map();
+function apply(){
+ var en=new URLSearchParams(location.search).get("lang")==="en";
+ document.querySelectorAll("p,div,li").forEach(function(el){
+  if(el.children.length>2)return;
+  var t=(orig.get(el)||el.textContent).trim();
+  if(t.indexOf("Atualmente construo")===0){
+   if(en){if(!orig.has(el))orig.set(el,el.innerHTML);
+    el.textContent="Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links, without requiring a license for readers, keeping the same modeling and validation rigor.";}
+   else if(orig.has(el))el.innerHTML=orig.get(el);
+  }});
+ if(en)document.querySelectorAll("iframe[title]").forEach(function(f){
+  f.title=f.title.replace("no Google Maps","on Google Maps");});
+}
+apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
+document.addEventListener("click",function(){
+ [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
+})();
+</script>
