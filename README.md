@@ -61,11 +61,10 @@ Parâmetros operacionais exatos também não são publicados aqui. A página nã
 - SQL
 - Excel
 - Python
-- ETL e Power Automate
 - IA aplicada a negócios e BI
 - HTML, CSS e JavaScript para a apresentação do portfólio
 
-Formação: IA e Negócios na ECA-USP (2026), MBA em Gestão de Projetos na USP/Esalq (2021–2023), Ciência de Dados na Escola DNC (2022–2023) e Bacharelado em Ciência da Computação na UNESP (2016–2021).
+Formação: Formação Executiva em Inteligência Artificial Aplicada a Negócios na ECA-USP (2026), Formação Python + IA para Desenvolvedores na Rocketseat (2025–2026), MBA em Gestão de Projetos na USP/Esalq (2021–2023), Data Science na Awari (2022–2023), Escola DNC (2022–2023) e Bacharelado em Ciência da Computação na UNESP (2016–2021).
 
 ## Estrutura
 
