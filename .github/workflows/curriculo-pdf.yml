@@ -1,0 +1,27 @@
+name: Gerar PDFs do currículo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - curriculo.html
+      - curriculo-en.html
+      - .github/workflows/curriculo-pdf.yml
+permissions:
+  contents: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar PDFs
+        run: |
+          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha.pdf "file://$PWD/curriculo.html"
+          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha-en.pdf "file://$PWD/curriculo-en.html"
+          ls -lh assets/curriculo-eric-rocha.pdf assets/curriculo-eric-rocha-en.pdf
+      - name: Commitar PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/curriculo-eric-rocha.pdf assets/curriculo-eric-rocha-en.pdf
+          git diff --cached --quiet || git commit -m "Gerar PDFs do currículo PT e EN"
+          git push
