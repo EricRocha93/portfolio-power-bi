@@ -78,7 +78,7 @@ A venda média diária usa uma janela móvel parametrizada. Cobertura curta ante
 - **Perda identificada:** quebra registrada com motivo conhecido, como avaria, vencimento, deterioração ou embalagem danificada.
 - **Perda não identificada:** somente a diferença a menor entre estoque do sistema e estoque físico apurada no inventário.
 
-Separar as duas evita olhar só para a quebra lançada e perder o que o inventário revela. A diferença de inventário também ajuda a explicar estoque fantasma, que distorce ruptura de vendas e cobertura.
+O indicador quebra/venda usa a quebra valorizada a custo no numerador e a venda bruta no denominador. Separar as duas evita olhar só para a quebra lançada e perder o que o inventário revela. A diferença de inventário também ajuda a explicar estoque fantasma, que distorce ruptura de vendas e cobertura.
 
 ## Observação
 

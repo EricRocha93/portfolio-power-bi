@@ -1,17 +1,17 @@
 -- Medidas demonstrativas. Parâmetros são genéricos e devem ser definidos
 -- na tabela Parametros por quem reproduz o exercício.
 
-Receita =
+Venda bruta =
 SUM ( fato_vendas[receita] )
 
 Custo das vendas =
 SUM ( fato_vendas[custo] )
 
 Margem bruta =
-[Receita] - [Custo das vendas]
+[Venda bruta] - [Custo das vendas]
 
 Margem % =
-DIVIDE ( [Margem bruta], [Receita] )
+DIVIDE ( [Margem bruta], [Venda bruta] )
 
 Quantidade vendida =
 SUM ( fato_vendas[quantidade] )
@@ -92,8 +92,8 @@ DIVIDE ( [Estoque sistema], [Venda média diária] )
 Perda identificada valor =
 SUM ( fato_quebras_identificadas[valor_custo] )
 
-Perda identificada % venda =
-DIVIDE ( [Perda identificada valor], [Receita] )
+Perda identificada % venda bruta =
+DIVIDE ( [Perda identificada valor], [Venda bruta] )
 
 Perda não identificada valor =
 ABS (
@@ -103,8 +103,8 @@ ABS (
     )
 )
 
-Perda não identificada % venda =
-DIVIDE ( [Perda não identificada valor], [Receita] )
+Perda não identificada % venda bruta =
+DIVIDE ( [Perda não identificada valor], [Venda bruta] )
 
 Perda total valor =
 [Perda identificada valor] + [Perda não identificada valor]
