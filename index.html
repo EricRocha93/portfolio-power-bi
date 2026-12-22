@@ -14,9 +14,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Eric Rocha — Analista de Dados e Power BI">
 <meta name="twitter:description" content="Dashboards em Power BI para o varejo: vendas e margem, ruptura de estoque zero e de vendas, e cobertura de estoque.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#10151d; --bg2:#141b25; --panel:#171f2a; --panel2:#1a2431;
@@ -27,21 +24,21 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--yellow);color:var(--yellow-ink)}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:"Libre Franklin",sans-serif;line-height:1.14;letter-spacing:-.015em}
+  h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.14;letter-spacing:-.015em}
 
   nav{position:sticky;top:0;z-index:50;background:rgba(16,21,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;gap:26px;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Libre Franklin";font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;min-height:44px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;min-height:44px}
   .brand .bars{display:flex;align-items:flex-end;gap:3px;height:20px}
   .brand .bars i{display:block;width:5px;border-radius:1px;background:var(--yellow)}
   .brand .bars i:nth-child(1){height:8px;opacity:.5}
   .brand .bars i:nth-child(2){height:14px;opacity:.75}
   .brand .bars i:nth-child(3){height:20px}
-  .brand small{display:block;font-family:"IBM Plex Sans";font-weight:400;font-size:.72rem;color:var(--faint)}
+  .brand small{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:.72rem;color:var(--faint)}
   .nav-links{display:flex;gap:2px;margin-left:auto}
   .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
   .nav-links a:hover{color:var(--ink);background:rgba(190,205,225,.07)}
@@ -71,7 +68,7 @@
 
   .dash{min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
   .dash-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-  .dash-head .t{font-family:"Libre Franklin";font-weight:700;font-size:.97rem}
+  .dash-head .t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:.97rem}
   .dash-head .tag{font-size:.72rem;color:var(--yellow);border:1px solid rgba(232,189,42,.4);padding:2px 8px;border-radius:999px}
   .seg{margin-left:auto;max-width:100%;flex-wrap:wrap;display:flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;padding:3px}
   .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:6px;cursor:pointer;min-height:37px}
@@ -80,7 +77,7 @@
   @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
   .kpi{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
   .kpi .l{font-size:.78rem;color:var(--faint);font-weight:500}
-  .kpi .v{font-family:"IBM Plex Mono";font-size:clamp(1.02rem,2.6vw,1.38rem);font-weight:500;margin-top:2px;white-space:nowrap}
+  .kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(1.02rem,2.6vw,1.38rem);font-weight:500;margin-top:2px;white-space:nowrap}
   .kpi .d{font-size:.76rem;margin-top:2px}
   .up{color:var(--teal)} .down{color:var(--coral)}
   .chart-box{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:15px 13px 7px}
@@ -122,7 +119,7 @@
   @media(max-width:700px){.case{padding:23px 19px}}
   .case[hidden]{display:none}
   .case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
-  .case-num{font-family:"IBM Plex Mono";font-size:.82rem;color:var(--yellow)}
+  .case-num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;color:var(--yellow)}
   .case h3{font-size:clamp(1.32rem,2.8vw,1.7rem);font-weight:750;flex:1;min-width:200px}
   .case .area{font-size:.86rem;color:var(--faint)}
   .case .problem{color:var(--muted);font-size:1.02rem;max-width:50em;margin-bottom:26px}
@@ -137,7 +134,7 @@
   .case li strong{color:var(--ink);font-weight:600}
   .code{background:#0c1118;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;margin-top:19px}
   .code .fn{font-size:.76rem;color:var(--faint);margin-bottom:9px}
-  .code pre{font-family:"IBM Plex Mono";font-size:.83rem;line-height:1.65;color:#c3cedd;white-space:pre}
+  .code pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.83rem;line-height:1.65;color:#c3cedd;white-space:pre}
   .code .kw{color:var(--yellow)} .code .fn2{color:var(--teal)} .code .cm{color:var(--faint)}
   .decisions{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
   .decisions p{color:var(--muted);max-width:52em}
@@ -150,10 +147,10 @@
   .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
   .abc-row{display:grid;grid-template-columns:32px 1fr 82px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
   .abc-row:last-child{border-bottom:0}
-  .abc-row .cls{font-family:"IBM Plex Mono";font-weight:500;text-align:center;border-radius:7px;padding:4px 0}
+  .abc-row .cls{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;text-align:center;border-radius:7px;padding:4px 0}
   .abc-row .bar{display:block;height:9px;border-radius:5px;background:rgba(190,205,225,.13);overflow:hidden}
   .abc-row .bar i{display:block;height:100%;border-radius:5px}
-  .abc-row .pct{font-family:"IBM Plex Mono";text-align:right;color:var(--muted);font-size:.83rem}
+  .abc-row .pct{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;text-align:right;color:var(--muted);font-size:.83rem}
   .abc-row .nm{display:block;color:var(--muted);font-size:.86rem;margin-bottom:6px}
   .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow);padding:3px 10px;border-radius:999px;white-space:nowrap}
   .rupture-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-bottom:28px}
@@ -164,7 +161,7 @@
   .rupture-type h4{font-size:1rem;margin-bottom:8px}
   .rupture-type p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
   .rupture-type p strong{color:var(--ink);font-weight:600}
-  .rupture-type .formula{font-family:"IBM Plex Mono";font-size:.8rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-bottom:10px;overflow-wrap:anywhere}
+  .rupture-type .formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.8rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-bottom:10px;overflow-wrap:anywhere}
   .rupture-type .action{font-size:.93rem}
   .rupture-type .action b{color:var(--yellow);font-weight:600}
   .matrix{display:grid;grid-template-columns:86px 1fr 1fr;gap:6px;margin:4px 0 20px;font-size:.82rem;line-height:1.45}
@@ -183,21 +180,21 @@
   .curve-criteria>p strong{color:var(--ink);font-weight:600}
   .curve-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
   @media(max-width:760px){.curve-groups{grid-template-columns:minmax(0,1fr);gap:18px}}
-  .curve-group h5{font-family:"IBM Plex Mono";font-size:.82rem;font-weight:500;margin-bottom:6px}
+  .curve-group h5{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;font-weight:500;margin-bottom:6px}
   .curve-group.a h5{color:var(--coral)} .curve-group.b h5{color:var(--yellow)} .curve-group.c h5{color:var(--blue)}
   .curve-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
   .curve-row:last-child{border-bottom:0}
-  .curve-row .cls{font-family:"IBM Plex Mono";font-weight:500;color:var(--ink)}
+  .curve-row .cls{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
   .curve-row .bar{display:block;height:7px;border-radius:4px;background:rgba(190,205,225,.12);overflow:hidden}
   .curve-row .bar i{display:block;height:100%;border-radius:4px}
   .curve-group.a .bar i{background:var(--coral)} .curve-group.b .bar i{background:var(--yellow)} .curve-group.c .bar i{background:var(--blue)}
   .curve-row .days{color:var(--muted);white-space:nowrap}
-  .curve-row .days b{font-family:"IBM Plex Mono";font-weight:500;color:var(--ink)}
+  .curve-row .days b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:500;color:var(--ink)}
 
   .steps{max-width:860px}
   .step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
   .step:first-child{border-top:1px solid var(--line)}
-  .step .n{font-family:"IBM Plex Mono";font-size:.9rem;color:var(--yellow);padding-top:3px}
+  .step .n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.9rem;color:var(--yellow);padding-top:3px}
   .step h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
   .step p{color:var(--muted);font-size:.98rem;max-width:42em}
   .step .tools{margin-top:8px;font-size:.85rem;color:var(--faint)}
@@ -208,12 +205,12 @@
   .traj-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
   .tl,.certs{list-style:none}
   .tl li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .tl .yr{font-family:"IBM Plex Mono";font-size:.86rem;color:var(--yellow);padding-top:2px}
+  .tl .yr{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;color:var(--yellow);padding-top:2px}
   .tl .what{font-weight:600;font-size:.97rem}
   .tl .where{color:var(--muted);font-size:.9rem}
   .certs li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem}
   .certs .who{color:var(--muted);font-size:.88rem;display:block}
-  .certs .yr{font-family:"IBM Plex Mono";color:var(--faint);font-size:.86rem;white-space:nowrap;padding-top:2px}
+  .certs .yr{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;color:var(--faint);font-size:.86rem;white-space:nowrap;padding-top:2px}
 
   .contact{background:var(--bg2);border-top:1px solid var(--line);padding:72px 0}
   .contact h2{font-size:clamp(1.85rem,4.2vw,2.7rem);font-weight:800;max-width:19em}
@@ -221,6 +218,7 @@
   .contact .row{display:flex;flex-wrap:wrap;gap:12px}
   footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
   .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
+  .foot-note{margin-top:14px;max-width:62em;line-height:1.65}
   footer a{color:var(--muted);text-decoration:none;padding:10px 0;display:inline-block;min-height:40px}
   footer a:hover{color:var(--yellow)}
 
@@ -307,7 +305,7 @@
         <p>Para responder, eu cuido da base antes de pensar no visual: trato e confiro os dados no <strong>Power Query</strong>, modelo as tabelas com calma e escrevo as medidas em <strong>DAX</strong> de um jeito que outra pessoa consiga auditar depois. Excel e Python entram quando preciso conferir alguma coisa ou automatizar uma tarefa chata.</p>
       </div>
       <div class="fact-card">
-        <div class="fact"><span class="k">Nome</span><span class="v">Eric Vinicius Reginaldo Rocha</span></div>
+        <div class="fact"><span class="k">Nome</span><span class="v">Eric Rocha</span></div>
         <div class="fact"><span class="k">Trabalho</span><span class="v">Analista de Dados<small>Business Intelligence · 5 anos de experiência</small></span></div>
         <div class="fact"><span class="k">Contexto</span><span class="v">Varejo / supermercados<small>loja, compras e comercial</small></span></div>
         <div class="fact"><span class="k">Onde moro</span><span class="v">Olímpia, São Paulo<small>Brasil</small></span></div>
@@ -640,9 +638,9 @@
 <footer>
   <div class="wrap foot-in">
     <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP</span>
-    <span>Os exemplos desta página usam dados sintéticos, só para demonstração.</span>
     <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
+  <p class="wrap foot-note">Uma nota rápida de privacidade: esta página não tem formulário, cookies de rastreamento nem analytics — eu não coleto dados de quem visita. Os gráficos usam números sintéticos, de demonstração, e nenhum dado interno de empresa aparece aqui. Para falar comigo, é pelo LinkedIn.</p>
 </footer>
 
 <script>
@@ -656,7 +654,7 @@
   }
   function txt(x, y, s, fill, size, anchor, mono){
     var t = el("text", {x:x, y:y, fill:fill, "font-size":size, "text-anchor":anchor||"middle",
-      "font-family": mono ? "IBM Plex Mono, monospace" : "IBM Plex Sans, sans-serif"});
+      "font-family": mono ? "ui-monospace, SF Mono, Menlo, Consolas, monospace" : "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"});
     t.textContent = s;
     return t;
   }
