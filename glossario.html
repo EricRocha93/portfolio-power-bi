@@ -59,3 +59,79 @@ footer a{color:var(--muted)}
 <footer><div class="wrap">Eric Rocha · Analista de Dados e BI · Olímpia/SP · <a href="https://www.linkedin.com/in/oericrocha" rel="me">LinkedIn</a> · <a href="index.html">Voltar ao portfólio</a></div></footer>
 </body>
 </html>
+
+<script>
+/* Glossário EN (2026-12-22): ?lang=en traduz; alternador PT/EN; favicon/manifest/offline. */
+(function(){
+"use strict";
+[["icon","favicon.svg"],["manifest","manifest.webmanifest"]].forEach(function(p){
+ if(!document.head.querySelector('link[rel="'+p[0]+'"]')){var l=document.createElement("link");l.rel=p[0];l.href=p[1];document.head.appendChild(l);}});
+var en=new URLSearchParams(location.search).get("lang")==="en";
+var nav=document.querySelector(".nav-in");
+if(nav&&!document.getElementById("langToggle")){var a=document.createElement("a");a.id="langToggle";
+ a.href=en?"glossario.html":"glossario.html?lang=en";a.textContent=en?"PT":"EN";nav.appendChild(a);}
+if("serviceWorker" in navigator&&location.protocol==="https:")
+ window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+if(!en)return;
+document.documentElement.lang="en";document.title="Glossary — Eric Rocha, Data and BI Analyst";
+var P=[
+["Glossário de varejo e BI","Retail and BI glossary"],
+["Os termos que aparecem nos cases, explicados em linguagem simples — sem fórmula. Cada termo aponta para o case onde ele aparece na prática.","The terms that appear in the cases, explained in plain language — without formulas. Each term points to the case where it appears in practice."],
+["Início","Home"],["Como eu trabalho","How I work"],["Docência","Teaching"],["Glossário","Glossary"],["Sobre","About"],["Contato","Contact"],
+["Ver o case de vendas e margem →","See the sales and margin case →"],["Ver o case de ruptura →","See the stockout case →"],
+["Ver o case de cobertura →","See the coverage case →"],["Ver o case de perdas →","See the shrinkage case →"],
+["Ruptura","Stockout"],["Quando um item que a loja deveria ter está com estoque zero (ou indisponível na gôndola). O cliente não encontra, não compra — e a venda se perde sem aparecer em relatório nenhum de vendas.","When an item the store should have is at zero stock (or unavailable on the shelf). The customer cannot find it, does not buy — and the sale is lost without showing up in any sales report."],
+["Cobertura de estoque","Stock coverage"],["Por quantos dias o estoque atual sustenta a venda, no ritmo recente. Cobertura curta demais vira ruptura; longa demais vira dinheiro parado e risco de validade.","How many days the current stock sustains sales at the recent pace. Coverage that is too short becomes a stockout; too long becomes tied-up money and expiry risk."],
+["Quebra (perda)","Shrinkage (loss)"],["Produto que saiu do estoque sem virar venda: validade vencida, avaria, furto ou erro de lançamento. A quebra conhecida é a registrada com causa; a desconhecida só aparece no inventário.","Product that left stock without becoming a sale: expired dates, damage, theft or posting errors. Known shrinkage is recorded with a cause; unknown shrinkage only appears at inventory count."],
+["Margem bruta","Gross margin"],["O que sobra da venda depois de descontar o custo da mercadoria. Vender muito com margem fina pode render menos que vender menos com margem saudável — por isso os dois números andam juntos.","What is left from a sale after deducting the cost of the goods. Selling a lot at a thin margin can earn less than selling less at a healthy margin — which is why the two numbers go together."],
+["Giro","Turnover"],["A velocidade com que um item vende e repõe. Item de giro alto não pode faltar; item de giro baixo pede compra menor e mais espaçada.","The speed at which an item sells and is replenished. A high-turnover item cannot run out; a low-turnover item calls for smaller, less frequent orders."],
+["Ticket médio","Average basket"],["O valor médio de cada compra no caixa. Sobe quando o cliente leva mais itens ou itens de maior valor — e ajuda a separar crescimento de movimento de crescimento de valor.","The average value of each purchase at the checkout. It rises when customers take more items or higher-value items — and helps separate growth in traffic from growth in value."],
+["Curva ABC","ABC curve"],["Uma classificação dos itens pela importância na venda: poucos itens (A) respondem pela maior parte do resultado, muitos itens (C) respondem por pouco. Serve para priorizar onde olhar primeiro.","A classification of items by their importance to sales: a few items (A) account for most of the result, many items (C) account for little. It helps prioritize where to look first."],
+["Estoque de segurança","Safety stock"],["Uma reserva mínima para absorver atraso de entrega ou pico de venda sem entrar em ruptura. É o colchão entre o pedido e a gôndola.","A minimum reserve to absorb delivery delays or sales peaks without running into a stockout. It is the cushion between ordering and the shelf."],
+["Perda conhecida × desconhecida","Known vs. unknown shrinkage"],["Conhecida: registrada no ato, com causa (validade, avaria). Desconhecida: a diferença entre o sistema e a contagem física. Cada uma pede uma ação diferente.","Known: recorded at the time, with a cause (expiry, damage). Unknown: the difference between the system and the physical count. Each calls for a different action."],
+["Inventário","Inventory count"],["A contagem física do estoque para conferir se o sistema bate com a realidade. É o momento em que a perda desconhecida aparece.","The physical count of stock to check whether the system matches reality. It is the moment when unknown shrinkage appears."],
+["Modelo em estrela","Star schema"],["Um jeito de organizar os dados para análise: uma tabela central de fatos (vendas, estoque) ligada a tabelas de contexto (produto, loja, calendário). Deixa o painel rápido e o número rastreável.","A way of organizing data for analysis: a central fact table (sales, stock) linked to context tables (product, store, calendar). It keeps the dashboard fast and the numbers traceable."],
+["DAX","DAX"],["A linguagem de fórmulas do Power BI. É nela que as medidas (margem, ruptura, cobertura) são escritas — a regra de negócio vira código revisável.","The formula language of Power BI. It is where the measures (margin, stockout, coverage) are written — the business rule becomes reviewable code."],
+["Indicador (KPI)","Indicator (KPI)"],["Um número acompanhado de forma recorrente para saber se algo está bem ou mal — sempre com definição clara do que entra e do que fica fora da conta.","A number tracked on a recurring basis to know whether something is going well or badly — always with a clear definition of what is in and out of the calculation."],
+["Dados sintéticos","Synthetic data"],["Dados fictícios, gerados para demonstrar um método sem expor informação real de nenhuma empresa. Todos os números dos cases deste portfólio são sintéticos.","Fictitious data, generated to demonstrate a method without exposing any company's real information. All the numbers in this portfolio's cases are synthetic."],
+["Eric Rocha — Analista de Dados e BI · Olímpia/SP, atuação remota.","Eric Rocha — Data and BI Analyst · Olímpia/SP, Brazil, working remotely."],
+["Voltar ao portfólio","Back to the portfolio"]];
+P.sort(function(a,b){return b[0].length-a[0].length;});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var p=n.parentNode;if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")continue;
+ var v=n.nodeValue;for(var i=0;i<P.length;i++)v=v.split(P[i][0]).join(P[i][1]);
+ if(v!==n.nodeValue)n.nodeValue=v;}
+document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
+ var h=a.getAttribute("href"),hash=h.indexOf("#")>-1?h.slice(h.indexOf("#")):"";
+ a.setAttribute("href","index.html?lang=en"+hash);});
+})();
+</script>
+<script>
+/* Glossário EN: termos por ordem (garante tradução mesmo se o texto PT mudar). */
+(function(){
+if(new URLSearchParams(location.search).get("lang")!=="en")return;
+var T=[
+["Stockout","When a product that should be on the shelf is not there: the customer cannot find it, does not buy, and the sale is lost without showing up in any sales report."],
+["Coverage","How many days the current stock sustains sales at the recent pace. Too short becomes a stockout; too long becomes tied-up money and expiry risk."],
+["Shrinkage","Product that leaves stock without becoming a sale: expiry, damage, theft or posting errors. Known shrinkage is recorded with a cause; unknown shrinkage only appears at inventory count."],
+["Margin","What is left from a sale after deducting the cost of the product. Selling a lot at a thin margin can earn less than selling less at a healthy margin — which is why sales and margin go together."],
+["Stock turnover","The speed at which a product comes in and goes out. High turnover means it sells fast and cannot run out; low turnover means tied-up capital and a risk of dead stock."],
+["Average basket","How much each purchase is worth, on average. It helps tell whether growth comes from more customers or from higher-value purchases."],
+["ABC curve","A way of separating products by the weight they carry in the result: a few items (A) account for most of it, many items (C) account for little. It helps prioritize where to look first."],
+["Safety stock","A minimum reserve kept so products do not run out when deliveries are late or sales peak. It is the cushion between ordering and the shelf."],
+["Known and unknown shrinkage","Known shrinkage is recorded at the time, with a cause (expiry, damage). Unknown shrinkage is the difference between the system and the physical count. Each calls for a different action."],
+["Inventory count","The physical count of what actually exists in the store, compared with the system balance. It is the moment when unknown shrinkage appears."],
+["Star schema","A way of organizing data for analysis: at the center, a fact table (sales, stock) linked to context tables (product, store, calendar). It keeps the dashboard fast and the numbers traceable."],
+["DAX","The formula language of Power BI, used to create measures such as margin, stockout and coverage — the business rule becomes reviewable code."],
+["Indicator (KPI)","A number chosen to track something important in the operation, always with a clear definition of what is in and out of the calculation."],
+["Synthetic data","Invented numbers for demonstration, with behavior similar to real data but exposing no company's information. All the numbers in this portfolio's cases are synthetic."]];
+var terms=document.querySelectorAll(".term");
+terms.forEach(function(el,i){if(!T[i])return;
+ var dt=el.querySelector("dt"),dd=el.querySelector("dd");
+ if(dt)dt.textContent=T[i][0];
+ if(dd){var link=dd.querySelector("a");dd.textContent=T[i][1]+" ";if(link)dd.appendChild(link);}});
+var h1=document.querySelector("h1");if(h1)h1.textContent="Glossary";
+var lead=document.querySelector(".lead");
+if(lead)lead.textContent="The terms that appear in the cases, explained in plain language — without formulas. Each term points to the case where it appears in practice.";
+})();
+</script>
