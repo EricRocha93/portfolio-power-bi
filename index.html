@@ -1869,8 +1869,8 @@ function apply(){
   if(/currículo|resume/i.test(label)&&!/resumo|summary/i.test(label)){
    if(en){if(!orig.has(a))orig.set(a,a.getAttribute("href"));
     a.setAttribute("href","assets/curriculo-eric-rocha-en.pdf");
-    a.setAttribute("download","curriculo-eric-rocha-en.pdf");}
-   else if(orig.has(a))a.setAttribute("href",orig.get(a));
+    a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
+   else{a.setAttribute("href","assets/curriculo-eric-rocha.pdf");a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
   }
  });
  if(en)document.querySelectorAll("pre").forEach(function(pre){
