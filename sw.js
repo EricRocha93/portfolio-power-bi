@@ -1,7 +1,7 @@
 /* Portfólio offline (PWA simples) — cache das páginas principais.
-   Estratégia: rede primeiro para HTML (site sempre atual quando há internet),
+   Estratégia: rede primeiro para HTML e PDF (currículo/resumo sempre atuais quando há internet),
    cache como reserva offline; estáticos em cache primeiro. */
-const CACHE = "portfolio-v1-20261222";
+const CACHE = "portfolio-v2-20261224";
 const CORE = [
   "./",
   "./index.html",
@@ -9,10 +9,10 @@ const CORE = [
   "./changelog.html",
   "./favicon.svg",
   "./manifest.webmanifest",
-  "./assets/curriculo-eric-rocha.pdf",
-  "./assets/curriculo-eric-rocha-en.pdf",
-  "./assets/resumo-eric-rocha.pdf",
-  "./assets/resumo-eric-rocha-en.pdf"
+  "./assets/curriculo-eric-rocha.pdf?v=20261224",
+  "./assets/curriculo-eric-rocha-en.pdf?v=20261224",
+  "./assets/resumo-eric-rocha.pdf?v=20261224",
+  "./assets/resumo-eric-rocha-en.pdf?v=20261224"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -33,9 +33,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const isHTML = req.mode === "navigate" ||
+  const isFresh = req.mode === "navigate" ||
     (req.headers.get("accept") || "").includes("text/html");
-  if (isHTML) {
+  if (isFresh) {
     event.respondWith(
       fetch(req).then((res) => {
         const copy = res.clone();
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
         return res;
       }).catch(() =>
         caches.match(req, { ignoreSearch: true })
-          .then((hit) => hit || caches.match("./index.html"))
+          .then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))
       )
     );
     return;
