@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const isFresh = req.mode === "navigate" ||
-    (req.headers.get("accept") || "").includes("text/html");
+    (req.headers.get("accept") || "").includes("text/html") || url.pathname.endsWith(".pdf");
   if (isFresh) {
     event.respondWith(
       fetch(req).then((res) => {
