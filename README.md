@@ -1,6 +1,6 @@
-# Eric Rocha — Portfólio Power BI
+# Eric Rocha — Portfólio de dados e BI
 
-Portfólio em formato de site com exemplos do meu trabalho com dados e Business Intelligence no varejo alimentar.
+Portfólio em formato de site com exemplos do meu trabalho com dados e Business Intelligence no varejo alimentar — hoje com BI em HTML com apoio de IA, a partir de experiência com Power BI. Entre diversos acompanhamentos que mantenho, quatro estão em destaque nos cases.
 
 **Site:** [ericvrocha](https://ericvrocha.github.io/portfolio/)
 
