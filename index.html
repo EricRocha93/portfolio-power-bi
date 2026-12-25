@@ -417,6 +417,36 @@
   }
   .exp-empty{color:var(--muted);font-size:.95rem;padding:16px 0 6px}
 
+  /* Antes x depois (ilustração sintética) */
+  .ba{border:1px solid var(--line2);border-radius:14px;padding:24px 26px;margin-bottom:26px;background:var(--panel)}
+  @media(max-width:700px){.ba{padding:20px 18px}}
+  .ba h3{font-size:1.08rem;font-weight:750;margin-bottom:6px}
+  .ba>p{color:var(--muted);font-size:.97rem;max-width:52em;margin-bottom:18px}
+  .ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+  @media(max-width:760px){.ba-grid{grid-template-columns:minmax(0,1fr);gap:20px}}
+  .ba-col{border-top:2px solid var(--line2);padding-top:13px}
+  .ba-col.antes{border-top-color:var(--coral)} .ba-col.depois{border-top-color:var(--teal)}
+  .ba-col h4{font-size:1rem;margin-bottom:8px}
+  .ba-col.antes h4{color:var(--coral)} .ba-col.depois h4{color:var(--teal)}
+  .ba-col ul{list-style:none}
+  .ba-col li{position:relative;padding:8px 0 8px 24px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+  .ba-col li:last-child{border-bottom:0}
+  .ba-col li .ic{position:absolute;left:0;font-weight:700}
+  .ba-col.antes .ic{color:var(--coral)} .ba-col.depois .ic{color:var(--teal)}
+  .ba .viz-note{margin-top:16px}
+
+  /* Simulador de margem (demonstrativo) */
+  .sim-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px;margin-bottom:16px}
+  @media(max-width:760px){.sim-controls{grid-template-columns:minmax(0,1fr)}}
+  .sim-field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+  .sim-field .row{display:flex;align-items:center;gap:12px}
+  .sim-field input[type="range"]{flex:1;min-width:0;min-height:44px;accent-color:var(--yellow-bg);cursor:pointer}
+  .sim-field input[type="number"]{width:104px;flex:none;min-height:44px;padding:9px 11px;border:1px solid var(--line2);border-radius:9px;background:var(--chip);color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.95rem}
+  .sim-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .sim-presets button{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.87rem;font-weight:500;padding:10px 15px;border-radius:999px;cursor:pointer;min-height:44px}
+  .sim-presets button:hover{color:var(--ink);background:var(--hover)}
+  #simulador-margem .mini-kpi .v{font-size:1rem;overflow-wrap:normal}
+
   /* Material baixável + docência/IA */
   .download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   @media(max-width:920px){.download-grid{grid-template-columns:minmax(0,1fr)}}
@@ -492,10 +522,10 @@
     .print-head{display:block;border-bottom:2px solid #141a22;padding-bottom:12px;margin-bottom:18px}
     .print-head b{font-size:16pt;display:block}
     .print-head span{color:#37424f;font-size:10pt;display:block;margin-top:2px}
-    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.download-card .btn,.contact .row,.seg,.copy-section,.back-top,.toast,.foot-actions,dialog.shortcuts{display:none!important}
+    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.sim-controls,.sim-presets,.download-card .btn,.contact .row,.seg,.copy-section,.back-top,.toast,.foot-actions,dialog.shortcuts{display:none!important}
     .hero{padding:8px 0 20px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.dash{box-shadow:none;break-inside:avoid-page}
     section{padding:24px 0}.case{padding:18px;break-inside:avoid-page}.case[hidden]{display:block}
-    .viz,.code,.curve-box,.explorer,.audience,.star,.download-card{background:#f4f6f8;break-inside:avoid-page}
+    .viz,.code,.curve-box,.explorer,.audience,.ba,.star,.download-card{background:#f4f6f8;break-inside:avoid-page}
     .code pre{color:#26313f}.kpi,.mini-kpi{background:#fff}
     .real-tag{background:#fff;border:1px solid var(--yellow);color:var(--yellow)}
     a{text-decoration:none}
@@ -571,7 +601,7 @@
       </p>
     </div>
 
-    <div class="dash" aria-label="Exemplo interativo de dashboard de vendas com dados demonstrativos" data-en-aria="Interactive example of a sales dashboard with demonstrative data">
+    <div class="dash" role="group" aria-label="Exemplo interativo de dashboard de vendas com dados demonstrativos" data-en-aria="Interactive example of a sales dashboard with demonstrative data">
       <div class="dash-head">
         <span class="t" data-en="Sales and margin">Vendas e margem</span>
         <span class="tag" data-en="demo">exemplo</span>
@@ -589,7 +619,7 @@
       <div class="chart-box">
         <div class="cl"><b id="chartTitle">Receita por semana (R$ mi)</b><span data-en="made-up numbers">números inventados</span></div>
         <svg class="chart" id="heroChart" viewBox="0 0 520 210" aria-hidden="true"></svg>
-        <p class="sr-only" id="heroChartSummary"></p>
+        <p class="sr-only" id="heroChartSummary" aria-live="polite"></p>
       </div>
       <p class="dash-foot" data-en="A sample of the kind of panel I build. The numbers are made up for demonstration — switch the period above and watch the indicators move, much like a published Power BI report.">Uma amostra do tipo de painel que monto. Os números são inventados para demonstração — troca o período ali em cima e vê os indicadores mudarem, parecido com um relatório publicado no Power BI.</p>
     </div>
@@ -621,7 +651,7 @@
         <div class="fact"><span class="k" data-en="Education">Formação</span><span class="v" data-en-html="Bachelor's in Computer Science — UNESP<small>MBA in Project Management (USP/Esalq) · Executive Education in Artificial Intelligence Applied to Business (ECA-USP)</small>">Bacharelado em Ciência da Computação — UNESP<small>MBA em Gestão de Projetos (USP/Esalq) · Formação Executiva em Inteligência Artificial Aplicada a Negócios (ECA-USP)</small></span></div>
         <div class="fact"><span class="k" data-en="Based in">Onde moro</span><span class="v" data-en-html="Olímpia, São Paulo<small>Brazil</small>">Olímpia, São Paulo<small>Brasil</small></span></div>
         <div class="fact"><span class="k" data-en="Languages">Idiomas</span><span class="v" data-en-html="Native Portuguese<small>Intermediate English</small>">Português nativo<small>Inglês intermediário</small></span></div>
-        <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:none">linkedin.com/in/oericrocha</a></span></div>
+        <div class="fact"><span class="k" data-en="Contact">Contato</span><span class="v"><a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px">linkedin.com/in/oericrocha</a></span></div>
       </div>
     </div>
   </div>
@@ -648,7 +678,33 @@
       </div>
     </div>
 
-    <div class="case-index" aria-label="Índice dos cases" data-en-aria="Case index">
+    <div class="ba">
+      <h3 data-en="Before × after: what changes in the reading (synthetic illustration)">Antes × depois: o que muda na leitura (ilustração sintética)</h3>
+      <p data-en="The same four questions, read two ways. This illustrates the flow of the reading — not a measured result from any operation.">As mesmas quatro perguntas, lidas de dois jeitos. Isto ilustra o fluxo da leitura — não é resultado medido de nenhuma operação.</p>
+      <div class="ba-grid">
+        <div class="ba-col antes">
+          <h4 data-en="Before">Antes</h4>
+          <ul>
+            <li><span class="ic" aria-hidden="true">✕</span><span data-en="Revenue in one place, margin only at month-end">Receita num lugar, margem só no fechamento do mês</span></li>
+            <li><span class="ic" aria-hidden="true">✕</span><span data-en="Each area with its own loose spreadsheet and its own number">Cada área com sua planilha solta e seu número</span></li>
+            <li><span class="ic" aria-hidden="true">✕</span><span data-en="The shortage found at the shelf, with no separation between supply and in-store problems">A falta descoberta na gôndola, sem separar abastecimento de problema de loja</span></li>
+            <li><span class="ic" aria-hidden="true">✕</span><span data-en="Loss seen as a single number">Perda vista como um número só</span></li>
+          </ul>
+        </div>
+        <div class="ba-col depois">
+          <h4 data-en="After">Depois</h4>
+          <ul>
+            <li><span class="ic" aria-hidden="true">✓</span><span data-en="Revenue and margin in the same cut, every day">Receita e margem no mesmo recorte, todo dia</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span data-en="One number, the same ruler to compare periods">Um número só, a mesma régua para comparar períodos</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span data-en="Zero stock separated from stock with no sale, each with its own owner">Estoque zero separado do saldo sem venda, cada um com seu dono</span></li>
+            <li><span class="ic" aria-hidden="true">✓</span><span data-en="Identified loss separated from unidentified loss">Perda identificada separada da não identificada</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="viz-note" data-en="Illustration of the reading flow with made-up content — not a measured result from any operation, and no quantified gain is being claimed here.">Ilustração do fluxo de leitura com conteúdo fictício — não é resultado medido de nenhuma operação, e nenhum ganho quantificado está sendo afirmado aqui.</p>
+    </div>
+
+    <div class="case-index" role="group" aria-label="Índice dos cases" data-en-aria="Case index">
       <a href="#case-vendas"><span class="n">01</span><b data-en="Sales and margin">Vendas e margem</b><span data-en="Revenue went up — did margin follow?">A receita subiu — e a margem, acompanhou?</span><span class="go" data-en="Open case →">Abrir case →</span></a>
       <a href="#case-ruptura"><span class="n">02 · <span data-en="featured">destaque</span></span><b data-en="Zero-stock × sales stockout">Ruptura de estoque zero × ruptura de vendas</b><span data-en="Supply problem or in-store problem? With an interactive explorer.">Problema de abastecimento ou de dentro da loja? Com explorador interativo.</span><span class="go" data-en="Open case →">Abrir case →</span></a>
       <a href="#case-cobertura"><span class="n">03</span><b data-en="Stock coverage">Cobertura de estoque</b><span data-en="How many days today's stock lasts — and where there's excess.">Quantos dias o saldo de hoje aguenta — e onde sobra estoque.</span><span class="go" data-en="Open case →">Abrir case →</span></a>
@@ -662,6 +718,7 @@
       <button type="button" data-filter="cobertura" aria-pressed="false" data-en="Stock coverage">Cobertura de estoque</button>
       <button type="button" data-filter="quebras" aria-pressed="false" data-en="Shrinkage">Quebras</button>
     </div>
+    <p class="sr-only" id="filterSummary" aria-live="polite"></p>
 
     <article class="case" id="case-vendas" data-area="vendas">
       <div class="case-top">
@@ -693,7 +750,7 @@
 <span class="kw">RETURN</span> <span class="fn2">DIVIDE</span>( Atual - Anterior, Anterior )</pre>
           </div>
         </div>
-        <div class="viz" aria-label="Miniatura demonstrativa do painel de vendas e margem" data-en-aria="Demonstrative thumbnail of the sales and margin panel">
+        <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de vendas e margem" data-en-aria="Demonstrative thumbnail of the sales and margin panel">
           <div class="vt"><b data-en="Panel: sales and margin">Painel: vendas e margem</b><span data-en="synthetic data">dados sintéticos</span></div>
           <div class="chips" aria-hidden="true">
             <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
@@ -723,6 +780,55 @@
           </table>
           <p class="viz-note" data-en="The panel is what I implemented; the percentages here are demonstrative — no real company numbers on this page.">O painel é o que implementei; os percentuais aqui são demonstrativos — nenhum número real de empresa nesta página.</p>
         </div>
+      </div>
+
+      <div class="explorer" id="simulador-margem">
+        <h4 data-en="Try it: margin simulator (demonstrative)">Experimente: simulador de margem (demonstrativo)</h4>
+        <p data-en-html="A fictional product with <strong>synthetic numbers</strong>: move the price, the cost, the discount and the monthly volume and watch what happens to the margin — and how much volume would have to grow to offset a promotion. No real product, company or operating parameter here; it's the generic arithmetic behind the reading above.">Um produto fictício com <strong>números sintéticos</strong>: mexa no preço, no custo, no desconto e no volume do mês e veja o que acontece com a margem — e quanto o volume precisaria crescer para compensar uma promoção. Nenhum produto, empresa ou parâmetro de operação real aqui; é a aritmética genérica por trás da leitura acima.</p>
+        <div class="sim-controls">
+          <div class="sim-field">
+            <label for="simPrecoRange" data-en="Selling price (R$)">Preço de venda (R$)</label>
+            <div class="row">
+              <input type="range" id="simPrecoRange" min="1" max="100" step="0.1" value="12.9">
+              <input type="number" id="simPrecoNum" min="1" max="100" step="0.1" value="12.9" inputmode="decimal" aria-label="Preço de venda em reais, valor exato" data-en-aria="Selling price in reais, exact value">
+            </div>
+          </div>
+          <div class="sim-field">
+            <label for="simCustoRange" data-en="Unit cost (R$)">Custo unitário (R$)</label>
+            <div class="row">
+              <input type="range" id="simCustoRange" min="0.1" max="100" step="0.1" value="9.4">
+              <input type="number" id="simCustoNum" min="0.1" max="100" step="0.1" value="9.4" inputmode="decimal" aria-label="Custo unitário em reais, valor exato" data-en-aria="Unit cost in reais, exact value">
+            </div>
+          </div>
+          <div class="sim-field">
+            <label for="simDescontoRange" data-en="Discount (%)">Desconto (%)</label>
+            <div class="row">
+              <input type="range" id="simDescontoRange" min="0" max="40" step="1" value="0">
+              <input type="number" id="simDescontoNum" min="0" max="40" step="1" value="0" inputmode="decimal" aria-label="Desconto em por cento, valor exato" data-en-aria="Discount in percent, exact value">
+            </div>
+          </div>
+          <div class="sim-field">
+            <label for="simQtdRange" data-en="Units per month">Quantidade no mês (un.)</label>
+            <div class="row">
+              <input type="range" id="simQtdRange" min="10" max="10000" step="10" value="1000">
+              <input type="number" id="simQtdNum" min="10" max="10000" step="10" value="1000" inputmode="decimal" aria-label="Quantidade no mês em unidades, valor exato" data-en-aria="Units per month, exact value">
+            </div>
+          </div>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Atalhos de desconto do simulador" data-en-aria="Simulator discount shortcuts">
+          <button type="button" data-sim-desconto="0" data-en="No discount">Sem desconto</button>
+          <button type="button" data-sim-desconto="5" data-en="Light promo (5%)">Promoção leve (5%)</button>
+          <button type="button" data-sim-desconto="15" data-en="Strong promo (15%)">Promoção forte (15%)</button>
+          <button type="button" id="simReset" data-en="Reset">Restaurar</button>
+        </div>
+        <div class="exp-kpis">
+          <div class="mini-kpi"><div class="l" data-en="Price after discount">Preço com desconto</div><div class="v" id="simPrecoLiq">–</div><div class="d" id="simPrecoLiqD"></div></div>
+          <div class="mini-kpi"><div class="l" data-en="Unit margin">Margem unitária</div><div class="v" id="simMargemUn">–</div><div class="d" id="simMargemUnD"></div></div>
+          <div class="mini-kpi"><div class="l" data-en="Total margin in the month">Margem total no mês</div><div class="v" id="simMargemTotal">–</div><div class="d" id="simMargemTotalD"></div></div>
+          <div class="mini-kpi"><div class="l" data-en="Volume to break even">Volume para compensar</div><div class="v" id="simVolume">–</div><div class="d" id="simVolumeD"></div></div>
+        </div>
+        <p class="exp-action" id="simAction" aria-live="polite"></p>
+        <p class="viz-note" data-en="Margin here is price minus unit cost, divided by the discounted price — the same shape as the DIVIDE measure above. The break-even volume keeps the same total margin as selling with no discount.">A margem aqui é preço menos custo unitário, dividida pelo preço com desconto — o mesmo desenho da medida com DIVIDE acima. O volume para compensar mantém a mesma margem total de vender sem desconto.</p>
       </div>
     </article>
 
@@ -805,7 +911,7 @@
         &amp;&amp; [Flag Ruptura de Vendas] = 1 ) )</pre>
           </div>
         </div>
-        <div class="viz" aria-label="Miniatura demonstrativa do painel de ruptura" data-en-aria="Demonstrative thumbnail of the stockout panel">
+        <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de ruptura" data-en-aria="Demonstrative thumbnail of the stockout panel">
           <div class="vt"><b data-en="Panel: stockout">Painel: ruptura</b><span data-en="synthetic data">dados sintéticos</span></div>
           <div class="chips" aria-hidden="true">
             <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
@@ -853,8 +959,8 @@
         <h4 data-en="Try it: stockout explorer (demonstrative)">Experimente: explorador de ruptura (demonstrativo)</h4>
         <p data-en-html="This is the featured case, so here's a small working version of the reading. Filter by <strong>store, category, curve and situation</strong> and watch the indicators and the actionable list recalculate — the same movement as slicing the real panel. Items and balances are <strong>synthetic</strong>, stores and categories are generic, and the days-without-sale criterion appears only qualitatively (<em>above the curve criterion</em>), never as an exact limit.">Este é o case em destaque, então aqui vai uma versão pequena e funcional da leitura. Filtre por <strong>loja, categoria, curva e situação</strong> e veja os indicadores e a lista acionável recalcularem — o mesmo movimento de recortar o painel real. Itens e saldos são <strong>sintéticos</strong>, lojas e categorias são genéricas, e o critério de dias sem venda aparece só de forma qualitativa (<em>acima do critério da curva</em>), nunca como limite exato.</p>
         <div class="exp-filters">
-          <div class="exp-group" data-exp="loja">
-            <div class="gl" data-en="Store">Loja</div>
+          <div class="exp-group" data-exp="loja" role="group" aria-labelledby="expGlLoja">
+            <div class="gl" id="expGlLoja" data-en="Store">Loja</div>
             <div class="opts">
               <button type="button" data-val="todas" aria-pressed="true" data-en="All">Todas</button>
               <button type="button" data-val="A" aria-pressed="false" data-en="Store A">Loja A</button>
@@ -862,8 +968,8 @@
               <button type="button" data-val="C" aria-pressed="false" data-en="Store C">Loja C</button>
             </div>
           </div>
-          <div class="exp-group" data-exp="categoria">
-            <div class="gl" data-en="Category">Categoria</div>
+          <div class="exp-group" data-exp="categoria" role="group" aria-labelledby="expGlCategoria">
+            <div class="gl" id="expGlCategoria" data-en="Category">Categoria</div>
             <div class="opts">
               <button type="button" data-val="todas" aria-pressed="true" data-en="All">Todas</button>
               <button type="button" data-val="mercearia" aria-pressed="false" data-en="Grocery">Mercearia</button>
@@ -873,8 +979,8 @@
               <button type="button" data-val="hortifruti" aria-pressed="false" data-en="Produce">Hortifrúti</button>
             </div>
           </div>
-          <div class="exp-group" data-exp="curva">
-            <div class="gl" data-en="Curve in the store">Curva na loja</div>
+          <div class="exp-group" data-exp="curva" role="group" aria-labelledby="expGlCurva">
+            <div class="gl" id="expGlCurva" data-en="Curve in the store">Curva na loja</div>
             <div class="opts">
               <button type="button" data-val="todas" aria-pressed="true" data-en="All">Todas</button>
               <button type="button" data-val="A" aria-pressed="false">A</button>
@@ -882,8 +988,8 @@
               <button type="button" data-val="C" aria-pressed="false">C</button>
             </div>
           </div>
-          <div class="exp-group" data-exp="situacao">
-            <div class="gl" data-en="Situation">Situação</div>
+          <div class="exp-group" data-exp="situacao" role="group" aria-labelledby="expGlSituacao">
+            <div class="gl" id="expGlSituacao" data-en="Situation">Situação</div>
             <div class="opts">
               <button type="button" data-val="todas" aria-pressed="true" data-en="All">Todas</button>
               <button type="button" data-val="zero" aria-pressed="false" data-en="Zero stock">Estoque zero</button>
@@ -892,7 +998,7 @@
             </div>
           </div>
         </div>
-        <div class="exp-kpis" aria-live="polite">
+        <div class="exp-kpis">
           <div class="mini-kpi"><div class="l" data-en="Items in the cut">Itens no recorte</div><div class="v" id="expTotal">–</div><div class="d" data-en="active assortment (demo)">mix ativo (demonstrativo)</div></div>
           <div class="mini-kpi"><div class="l" data-en="Zero stock">Estoque zero</div><div class="v" id="expZero">–</div><div class="d down" data-en="calls for supply">pede abastecimento</div></div>
           <div class="mini-kpi"><div class="l" data-en="Sales stockout">Ruptura de vendas</div><div class="v" id="expVendas">–</div><div class="d" data-en="stock, no sale — check in store">saldo sem venda — conferir na loja</div></div>
@@ -960,7 +1066,7 @@
         - [Lead Time Fornecedor (dias)]</pre>
           </div>
         </div>
-        <div class="viz" aria-label="Miniatura demonstrativa do painel de cobertura de estoque" data-en-aria="Demonstrative thumbnail of the stock coverage panel">
+        <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de cobertura de estoque" data-en-aria="Demonstrative thumbnail of the stock coverage panel">
           <div class="vt"><b data-en="Panel: stock coverage">Painel: cobertura de estoque</b><span data-en="synthetic data">dados sintéticos</span></div>
           <div class="chips" aria-hidden="true">
             <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
@@ -1045,7 +1151,7 @@
         + [Diferença Inventário (custo)] )</pre>
           </div>
         </div>
-        <div class="viz" aria-label="Miniatura demonstrativa do painel de quebras" data-en-aria="Demonstrative thumbnail of the shrinkage panel">
+        <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de quebras" data-en-aria="Demonstrative thumbnail of the shrinkage panel">
           <div class="vt"><b data-en="Panel: shrinkage">Painel: quebras</b><span data-en="synthetic data">dados sintéticos</span></div>
           <div class="chips" aria-hidden="true">
             <span data-en-html="Store: <b>All</b>">Loja: <b>Todas</b></span>
@@ -1622,12 +1728,130 @@
     });
   });
 
+
+  /* Simulador de margem — produto fictício, números sintéticos, estado só em memória */
+  var SIM_DEFAULTS = {preco:12.9, custo:9.4, desconto:0, qtd:1000};
+  var SIM_LIMITS = {preco:[1,100], custo:[0.1,100], desconto:[0,40], qtd:[10,10000]};
+  var simState = {preco:SIM_DEFAULTS.preco, custo:SIM_DEFAULTS.custo, desconto:SIM_DEFAULTS.desconto, qtd:SIM_DEFAULTS.qtd};
+  var SIM_FIELDS = [
+    {key:"preco", range:"simPrecoRange", num:"simPrecoNum"},
+    {key:"custo", range:"simCustoRange", num:"simCustoNum"},
+    {key:"desconto", range:"simDescontoRange", num:"simDescontoNum"},
+    {key:"qtd", range:"simQtdRange", num:"simQtdNum"}
+  ];
+  function simClamp(key, v){
+    var lim = SIM_LIMITS[key];
+    return Math.min(lim[1], Math.max(lim[0], v));
+  }
+  function simMoney(v){
+    return new Intl.NumberFormat(lang === "pt" ? "pt-BR" : "en-US",
+      {style:"currency", currency:"BRL"}).format(v);
+  }
+  function simUnits(v){
+    return new Intl.NumberFormat(lang === "pt" ? "pt-BR" : "en-US",
+      {maximumFractionDigits:0}).format(Math.round(v));
+  }
+  function simSyncInputs(exceptNumId){
+    SIM_FIELDS.forEach(function(f){
+      var r = document.getElementById(f.range), n = document.getElementById(f.num);
+      if (r) r.value = simState[f.key];
+      if (n && f.num !== exceptNumId) n.value = simState[f.key];
+    });
+  }
+  function renderSimOutputs(){
+    var precoLiq = simState.preco * (1 - simState.desconto / 100);
+    var margemUn = precoLiq - simState.custo;
+    var margemPct = precoLiq > 0 ? margemUn / precoLiq * 100 : null;
+    var margemBasePct = simState.preco > 0 ? (simState.preco - simState.custo) / simState.preco * 100 : null;
+    var receita = precoLiq * simState.qtd;
+    var margemTotal = margemUn * simState.qtd;
+    var margemTotalBase = (simState.preco - simState.custo) * simState.qtd;
+    var qtdNecessaria = margemUn > 0 ? margemTotalBase / margemUn : null;
+    var alta = (qtdNecessaria !== null && simState.qtd > 0) ? (qtdNecessaria / simState.qtd - 1) * 100 : null;
+    var pct = function(v){ return v === null ? "—" : num(v, 1) + "%"; };
+    var set = function(id, text){ var n = document.getElementById(id); if (n) n.textContent = text; };
+    set("simPrecoLiq", simMoney(precoLiq));
+    set("simPrecoLiqD", simState.desconto > 0
+      ? (lang === "pt" ? "de " + simMoney(simState.preco) + " (−" + num(simState.desconto, 0) + "%)"
+                       : "from " + simMoney(simState.preco) + " (−" + num(simState.desconto, 0) + "%)")
+      : (lang === "pt" ? "sem desconto" : "no discount"));
+    set("simMargemUn", simMoney(margemUn));
+    set("simMargemUnD", margemUn <= 0
+      ? (lang === "pt" ? "✕ abaixo do custo" : "✕ below cost")
+      : pct(margemPct) + (lang === "pt" ? " do preço" : " of the price"));
+    set("simMargemTotal", simMoney(margemTotal));
+    set("simMargemTotalD", (lang === "pt" ? "receita de " : "revenue of ") + simMoney(receita));
+    if (qtdNecessaria === null || qtdNecessaria < 0) {
+      set("simVolume", "—");
+      set("simVolumeD", lang === "pt" ? "✕ nenhum volume compensa" : "✕ no volume offsets it");
+    } else {
+      set("simVolume", simUnits(qtdNecessaria) + (lang === "pt" ? " un." : " units"));
+      set("simVolumeD", simState.desconto > 0
+        ? "+" + num(alta, 0) + "% " + (lang === "pt" ? "vs. volume atual" : "vs. current volume")
+        : (lang === "pt" ? "é o próprio volume atual" : "same as the current volume"));
+    }
+    var msg;
+    if (margemUn <= 0) {
+      msg = lang === "pt"
+        ? "<strong>Leitura:</strong> ✕ preço com desconto (" + simMoney(precoLiq) + ") abaixo do custo unitário (" + simMoney(simState.custo) + ") — cada unidade vendida perde " + simMoney(-margemUn) + ", e <strong>nenhum volume compensa</strong>: vender mais só aumenta a perda."
+        : "<strong>Reading:</strong> ✕ discounted price (" + simMoney(precoLiq) + ") below unit cost (" + simMoney(simState.custo) + ") — each unit sold loses " + simMoney(-margemUn) + ", and <strong>no volume offsets it</strong>: selling more only grows the loss.";
+    } else if (simState.desconto > 0) {
+      msg = lang === "pt"
+        ? "<strong>Leitura:</strong> com " + num(simState.desconto, 0) + "% de desconto, a margem cai de " + pct(margemBasePct) + " para " + pct(margemPct) + "; para manter a mesma margem total (" + simMoney(margemTotalBase) + "), o volume precisaria subir " + num(alta, 0) + "%, para " + simUnits(qtdNecessaria) + " unidades no mês."
+        : "<strong>Reading:</strong> with a " + num(simState.desconto, 0) + "% discount, margin falls from " + pct(margemBasePct) + " to " + pct(margemPct) + "; to keep the same total margin (" + simMoney(margemTotalBase) + "), volume would have to rise " + num(alta, 0) + "%, to " + simUnits(qtdNecessaria) + " units in the month.";
+    } else {
+      msg = lang === "pt"
+        ? "<strong>Leitura:</strong> sem desconto, a margem é de " + pct(margemPct) + " (" + simMoney(margemUn) + " por unidade) e a margem total no mês é " + simMoney(margemTotal) + ". Experimente uma promoção: o desconto sai direto dessa margem."
+        : "<strong>Reading:</strong> with no discount, margin is " + pct(margemPct) + " (" + simMoney(margemUn) + " per unit) and total margin in the month is " + simMoney(margemTotal) + ". Try a promotion: the discount comes straight out of that margin.";
+    }
+    var act = document.getElementById("simAction");
+    if (act && act.innerHTML !== msg) act.innerHTML = msg;
+  }
+  function renderSim(){ simSyncInputs(null); renderSimOutputs(); }
+  SIM_FIELDS.forEach(function(f){
+    var r = document.getElementById(f.range), n = document.getElementById(f.num);
+    if (r) r.addEventListener("input", function(){
+      var v = parseFloat(r.value);
+      if (isNaN(v)) return;
+      simState[f.key] = simClamp(f.key, v);
+      simSyncInputs(null);
+      renderSimOutputs();
+    });
+    if (n) {
+      n.addEventListener("input", function(){
+        var v = parseFloat(n.value);
+        if (isNaN(v)) return;
+        simState[f.key] = simClamp(f.key, v);
+        simSyncInputs(f.num);
+        renderSimOutputs();
+      });
+      n.addEventListener("change", function(){
+        var v = parseFloat(n.value);
+        if (!isNaN(v)) simState[f.key] = simClamp(f.key, v);
+        simSyncInputs(null);
+        renderSimOutputs();
+      });
+    }
+  });
+  document.querySelectorAll("[data-sim-desconto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      simState.desconto = simClamp("desconto", parseFloat(b.getAttribute("data-sim-desconto")));
+      renderSim();
+    });
+  });
+  var simResetBtn = document.getElementById("simReset");
+  if (simResetBtn) simResetBtn.addEventListener("click", function(){
+    simState = {preco:SIM_DEFAULTS.preco, custo:SIM_DEFAULTS.custo, desconto:SIM_DEFAULTS.desconto, qtd:SIM_DEFAULTS.qtd};
+    renderSim();
+  });
+
   function renderAll(){
     renderPeriod(currentPeriod);
     drawCategorias();
     drawRuptura();
     drawCobertura();
     renderExplorer();
+    renderSim();
   }
   renderAll();
 
@@ -1738,6 +1962,7 @@
     });
     if (pushUrl) updateUrl({lang: next});
     applyTheme(theme, false);
+    if (document.getElementById("filterSummary").textContent) updateFilterSummary();
     refreshDynamicLabels();
     };
     if (pushUrl) preservePosition(apply); else apply();
@@ -1753,6 +1978,23 @@
     if (hashTarget) setTimeout(function(){ hashTarget.scrollIntoView(); }, 0);
   }
 
+  var FILTER_NAMES = {
+    todos:{pt:"Todos os cases",en:"All cases"},
+    vendas:{pt:"Vendas e margem",en:"Sales and margin"},
+    estoque:{pt:"Ruptura",en:"Stockout"},
+    cobertura:{pt:"Cobertura de estoque",en:"Stock coverage"},
+    quebras:{pt:"Quebras",en:"Shrinkage"}
+  };
+  var currentFilter = "todos";
+  function updateFilterSummary(){
+    var el = document.getElementById("filterSummary");
+    if (!el) return;
+    var visible = 0;
+    cases.forEach(function(c){ if (!c.hidden) visible++; });
+    el.textContent = lang === "pt"
+      ? "Mostrando: " + FILTER_NAMES[currentFilter].pt + " — " + visible + " de " + cases.length + " cases."
+      : "Showing: " + FILTER_NAMES[currentFilter].en + " — " + visible + " of " + cases.length + " cases.";
+  }
   var filterBtns = document.querySelectorAll(".filters button");
   var cases = document.querySelectorAll("[data-area]");
   filterBtns.forEach(function(b){
@@ -1760,9 +2002,11 @@
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       b.setAttribute("aria-pressed","true");
       var f = b.getAttribute("data-filter");
+      currentFilter = f;
       cases.forEach(function(c){
         c.hidden = !(f === "todos" || c.getAttribute("data-area") === f);
       });
+      updateFilterSummary();
     });
   });
 
@@ -1773,6 +2017,8 @@
         x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "todos" ? "true" : "false");
       });
       cases.forEach(function(c){ c.hidden = false; });
+      currentFilter = "todos";
+      updateFilterSummary();
     });
   });
 
