@@ -2,11 +2,32 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src https://api.qrserver.com; frame-src https://maps.google.com https://www.google.com 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="metaThemeColor" content="#10151d">
+<button type="button" class="back-top" id="backTop" hidden aria-label="Voltar ao topo" title="Voltar ao topo">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <span data-en="Back to top">Voltar ao topo</span>
+</button>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<dialog class="shortcuts" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+  <h2 id="shortcutsTitle" data-en="Keyboard shortcuts">Atalhos de teclado</h2>
+  <p data-en="Desktop only, always with Alt — they don't replace your screen reader's own keys and never fire while you're typing.">Só no desktop, sempre com Alt — não substituem as teclas do seu leitor de tela e nunca disparam enquanto você digita.</p>
+  <ul>
+    <li><span data-en="Light / dark mode">Modo claro / escuro</span><kbd>Alt+T</kbd></li>
+    <li><span data-en="Portuguese / English">Português / inglês</span><kbd>Alt+L</kbd></li>
+    <li><span data-en="Larger / smaller font">Fonte maior / menor</span><kbd>Alt+A</kbd> <kbd>Alt+Shift+A</kbd></li>
+    <li><span data-en="Share / copy page link">Compartilhar / copiar link da página</span><kbd>Alt+S</kbd></li>
+    <li><span data-en="Copy link to the current section">Copiar link da seção atual</span><kbd>Alt+C</kbd></li>
+    <li><span data-en="Back to top">Voltar ao topo</span><kbd>Alt+0</kbd></li>
+    <li><span data-en="Cases · Modeling · Downloads · Contact">Cases · Modelagem · Material · Contato</span><kbd>Alt+1…4</kbd></li>
+    <li><span data-en="This help">Esta ajuda</span><kbd>Alt+?</kbd></li>
+  </ul>
+  <button type="button" class="btn btn-yellow" id="shortcutsClose" data-en="Close">Fechar</button>
+</dialog>
+
 <script>
 (function(){
   var theme = null;
@@ -15,26 +36,29 @@
     theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
   }
   document.documentElement.setAttribute("data-theme", theme);
+  var font = null;
+  try { font = new URLSearchParams(location.search).get("font"); } catch (e) {}
+  if (font === "large" || font === "xlarge") document.documentElement.setAttribute("data-font", font);
   var meta = document.getElementById("metaThemeColor");
   if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f8" : "#10151d");
 })();
 </script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"> <link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="manifest" href="manifest.webmanifest"><link rel="manifest" href="manifest.webmanifest"> <link rel="manifest" href="manifest.webmanifest"> <meta name="theme-color" content="#0b1f3a">
-<link rel="manifest" href="manifest.webmanifest"><title>Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310151d'/%3E%3Crect x='14' y='36' width='9' height='16' rx='2' fill='%23e8bd2a' fill-opacity='.5'/%3E%3Crect x='28' y='26' width='9' height='26' rx='2' fill='%23e8bd2a' fill-opacity='.75'/%3E%3Crect x='42' y='14' width='9' height='38' rx='2' fill='%23e8bd2a'/%3E%3C/svg%3E">
+<title>Eric Rocha — Analista de Dados e BI · Power BI</title>
 <meta name="description" content="Sou Eric Rocha, analista de dados e BI com 5 anos de experiência, em Olímpia (SP). Power BI, SQL e Python para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras. Também ensino Power BI.">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML">
+<meta property="og:title" content="Eric Rocha — Analista de Dados e BI · Power BI">
 <meta property="og:description" content="5 anos de BI no varejo alimentar: vendas e margem, ruptura de estoque zero × ruptura de vendas, cobertura de estoque e quebras. Do dado bruto à decisão.">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://ericvrocha.github.io/portfolio/?v=3">
-<meta property="og:image" content="https://ericvrocha.github.io/portfolio/assets/og-v3.png">
+<meta property="og:url" content="https://ericrocha93.github.io/portfolio-power-bi/">
+<meta property="og:image" content="https://ericrocha93.github.io/portfolio-power-bi/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML">
-<meta name="twitter:description" content="BI em HTML e Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras.">
-<meta name="twitter:image" content="https://ericvrocha.github.io/portfolio/assets/og-v3.png">
-<link rel="alternate" hreflang="pt-BR" href="https://ericvrocha.github.io/portfolio/?lang=pt">
-<link rel="alternate" hreflang="en" href="https://ericvrocha.github.io/portfolio/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://ericvrocha.github.io/portfolio/">
+<meta name="twitter:title" content="Eric Rocha — Analista de Dados e BI · Power BI">
+<meta name="twitter:description" content="Dashboards em Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras.">
+<meta name="twitter:image" content="https://ericrocha93.github.io/portfolio-power-bi/assets/og.png">
+<link rel="alternate" hreflang="pt-BR" href="https://ericrocha93.github.io/portfolio-power-bi/?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ericrocha93.github.io/portfolio-power-bi/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ericrocha93.github.io/portfolio-power-bi/">
 <style>
   :root{
     color-scheme:dark;
@@ -60,7 +84,7 @@
     --code-bg:#eef2f6; --code-ink:#26313f; --shadow:0 18px 44px rgba(20,35,55,.14);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}} section[id],article[id],header[id],[id^="case-"]{scroll-margin-top:84px} @media(max-width:900px){section[id],article[id],header[id],[id^="case-"]{scroll-margin-top:128px}}
+  html{scroll-behavior:smooth}
   body{background:var(--bg);transition:background-color .2s ease,color .2s ease;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--yellow-bg);color:var(--yellow-ink)}
   a{color:inherit}
@@ -84,7 +108,7 @@
   .brand .bars i:nth-child(3){height:20px}
   .brand small{display:block;font-weight:400;font-size:.72rem;color:var(--faint)}
   .nav-links{display:flex;gap:2px;margin-left:auto}
-  .nav-links a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:11px 7px;white-space:nowrap;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;padding:11px 8px;white-space:nowrap;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
   .nav-links a:hover{color:var(--ink);background:var(--hover)}
   .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 20px;border-radius:9px;min-height:47px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn:active{transform:translateY(1px)}
@@ -102,7 +126,7 @@
   .theme-btn .icon-moon{display:none}
   :root[data-theme="light"] .theme-btn .icon-sun{display:none}
   :root[data-theme="light"] .theme-btn .icon-moon{display:block}
-  @media(max-width:1100px){.nav-links a{padding:11px 5px;font-size:.86rem}} @media(max-width:900px){.nav-in{flex-wrap:wrap;height:auto;padding:8px 0 2px;gap:6px 12px}.nav-links{display:flex;order:10;flex:1 1 100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav-links::-webkit-scrollbar{display:none}.nav-links a{flex:0 0 auto;white-space:nowrap;padding:10px 7px;font-size:.9rem}.lang{margin-left:auto}}
+  @media(max-width:900px){.nav-links{display:none}.nav-in{gap:12px}.lang{margin-left:auto}}
   @media(max-width:560px){.brand{font-size:.97rem}.brand small{display:none}.btn-nav{padding:8px 12px;font-size:.86rem;white-space:nowrap}.wrap{padding:0 17px}.nav-in{gap:9px}}
   @media(max-width:430px){.btn-nav .btn-nav-text{display:none}.btn-nav{padding:9px 11px;min-width:44px;justify-content:center}.lang button{padding:8px 10px;min-width:44px}}
 
@@ -130,7 +154,7 @@
   @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
   .kpi{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
   .kpi .l{font-size:.78rem;color:var(--faint);font-weight:500}
-  .kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(1rem,2.6vw,1.36rem);font-weight:500;margin-top:2px;white-space:nowrap}
+  .kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(1rem,2.6vw,1.36rem);font-weight:500;margin-top:2px;overflow-wrap:anywhere}
   .kpi .d{font-size:.76rem;margin-top:2px}
   .up{color:var(--teal)} .down{color:var(--coral)}
   .chart-box{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:15px 13px 7px}
@@ -213,7 +237,7 @@
   @media(max-width:480px){.mini-kpis{grid-template-columns:1fr 1fr}.mini-kpi:last-child{grid-column:span 2}}
   .mini-kpi{background:var(--inset);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:0}
   .mini-kpi .l{font-size:.72rem;color:var(--faint)}
-  .mini-kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:1.08rem;margin-top:1px;white-space:nowrap}
+  .mini-kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:1.08rem;margin-top:1px;overflow-wrap:anywhere}
   .mini-kpi .d{font-size:.72rem;color:var(--muted)}
   .rank{width:100%;border-collapse:collapse;font-size:.87rem;margin-top:4px}
   .rank caption{text-align:left;font-size:.88rem;font-weight:600;padding:12px 0 6px}
@@ -349,7 +373,7 @@
   footer a{color:var(--muted);text-decoration:none;padding:12px 0;display:inline-block;min-height:44px}
   footer a:hover{color:var(--yellow)}
 
-  section[id],article[id]{scroll-margin-top:84px} @media(max-width:900px){section[id],article[id]{scroll-margin-top:128px}}
+  section[id],article[id]{scroll-margin-top:78px}
 
   /* Índice dos cases */
   .case-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
@@ -413,22 +437,78 @@
   .teach-block li::before{content:"—";position:absolute;left:0;color:var(--yellow);font-weight:700}
   .teach-block li strong{color:var(--ink);font-weight:600}
 
+
+  /* Fonte maior ajustável (?font=large|xlarge, sem armazenamento) */
+  html[data-font="large"]{font-size:112.5%}
+  html[data-font="xlarge"]{font-size:125%}
+  .font-ctl{display:flex;background:var(--inset-strong);border:1px solid var(--line);border-radius:9px;padding:3px;flex:none}
+  .font-ctl button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;border-radius:6px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 10px}
+  .font-ctl button:hover{color:var(--ink);background:var(--hover)}
+  .font-ctl button[data-font-step="-1"]{font-size:.82rem}
+  .font-ctl button[data-font-step="1"]{font-size:1.02rem}
+  .icon-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--inset-strong);color:var(--muted);cursor:pointer;font-family:inherit}
+  .icon-btn:hover{color:var(--ink);background:var(--hover)}
+  .icon-btn svg{display:block}
+  .copy-section{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--faint);font-family:inherit;font-size:.82rem;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:44px;margin:-14px 0 24px}
+  .copy-section:hover{color:var(--ink);background:var(--hover);border-color:var(--line2)}
+  .copy-section svg{flex:none}
+  .case .copy-section{margin:0 0 16px}
+  .contact .copy-section{margin:18px 0 0}
+  .back-top{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 17px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+  .back-top:hover{background:var(--panel2)}
+  .back-top[hidden]{display:none}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:var(--ink);color:var(--on-ink);font-size:.92rem;font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);max-width:min(92vw,480px);text-align:center}
+  .toast[hidden]{display:none}
+  .foot-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .foot-actions button{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-family:inherit;font-size:.88rem;font-weight:600;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+  .foot-actions button:hover{color:var(--ink);background:var(--hover)}
+  .shortcuts-btn{display:none}
+  @media(min-width:901px) and (pointer:fine){.shortcuts-btn{display:inline-flex!important}}
+  dialog.shortcuts{border:1px solid var(--line2);border-radius:14px;background:var(--panel);color:var(--ink);padding:26px;max-width:min(92vw,520px);width:520px;box-shadow:var(--shadow)}
+  dialog.shortcuts::backdrop{background:rgba(5,8,12,.62)}
+  dialog.shortcuts h2{font-size:1.25rem;margin-bottom:8px}
+  dialog.shortcuts p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+  dialog.shortcuts ul{list-style:none;margin-bottom:20px}
+  dialog.shortcuts li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.94rem}
+  dialog.shortcuts kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;background:var(--inset-strong);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:2px 8px;color:var(--ink);white-space:nowrap}
+  .print-head{display:none}
+  @media(max-width:1100px){.nav-links{display:none}.lang{margin-left:auto}}
+  html[data-font="xlarge"] .nav-links{display:none}
+  html[data-font="xlarge"] .lang{margin-left:auto}
+  @media(max-width:640px){
+    .nav-in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}
+    .btn-nav{order:2;margin-left:auto}
+    .lang{order:3;margin-left:0}
+    .font-ctl{order:4}
+    #themeBtn{order:5}
+    #shareBtn{order:6}
+    section[id],article[id]{scroll-margin-top:128px}
+  }
   @media print{
     :root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--line:#d5dbe3;--line2:#b9c2cd;--ink:#141a22;--muted:#37424f;--faint:#5a6675;--on-ink:#fff;--yellow:#8a6d00;--yellow-bg:#fff;--yellow-bg-hover:#fff;--yellow-ink:#8a6d00;--teal:#0d7a66;--blue:#2f5f94;--coral:#b34a32;--violet:#5f4a9e;--nav-bg:#fff;--hover:#f4f6f8;--chip:#f4f6f8;--inset:#f4f6f8;--inset-strong:#eef2f6;--track:#d5dbe3;--code-bg:#f4f6f8;--code-ink:#26313f;--shadow:none}
     @page{margin:14mm}
+    html{font-size:100%!important}
     body{background:#fff;color:var(--ink);font-size:10.5pt;line-height:1.5}
-    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.download-card .btn,.contact .row,.dash{display:none!important}
-    .hero{padding:8px 0 20px}.hero-grid{grid-template-columns:minmax(0,1fr)}
+    .print-head{display:block;border-bottom:2px solid #141a22;padding-bottom:12px;margin-bottom:18px}
+    .print-head b{font-size:16pt;display:block}
+    .print-head span{color:#37424f;font-size:10pt;display:block;margin-top:2px}
+    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.download-card .btn,.contact .row,.seg,.copy-section,.back-top,.toast,.foot-actions,dialog.shortcuts{display:none!important}
+    .hero{padding:8px 0 20px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.dash{box-shadow:none;break-inside:avoid-page}
     section{padding:24px 0}.case{padding:18px;break-inside:avoid-page}.case[hidden]{display:block}
     .viz,.code,.curve-box,.explorer,.audience,.star,.download-card{background:#f4f6f8;break-inside:avoid-page}
     .code pre{color:#26313f}.kpi,.mini-kpi{background:#fff}
     .real-tag{background:#fff;border:1px solid var(--yellow);color:var(--yellow)}
     a{text-decoration:none}
+    a[href^="https://"]::after,a[download]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#5a6675;overflow-wrap:anywhere}
+    h2,h3,h4{break-after:avoid-page}
+    .step,.teach-block,.download-card,.fact{break-inside:avoid-page}
+    #projetos,#modelagem,#contato{break-before:page}
+    p,li{orphans:3;widows:3}
     footer{padding-bottom:12px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eric Vinicius Reginaldo Rocha","alternateName":"Eric Rocha","jobTitle":"Analista de Dados/BI","url":"https://ericvrocha.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Olímpia","addressRegion":"SP","addressCountry":"BR"},"knowsAbout":["Power BI","SQL","Python","HTML","Inteligência Artificial","Business Intelligence"],"sameAs":["https://www.linkedin.com/in/oericrocha","https://github.com/ericvrocha"]}</script> <style>.back-top{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--yellow-bg);color:var(--yellow-ink);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}.back-top.show{opacity:1;pointer-events:auto;transform:none}.nav-links a.active{color:var(--yellow);background:var(--hover);box-shadow:inset 0 -3px 0 var(--yellow);font-weight:700}.synthetic-note{border:1px solid var(--yellow);border-radius:10px;padding:14px 16px;margin:22px 0 14px;color:var(--ink);background:var(--hover)}.site-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.site-search input{flex:1 1 180px;padding:11px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit}.site-search button{padding:11px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--yellow-bg);color:var(--yellow-ink);font:inherit;font-weight:600;cursor:pointer}mark.search-hit{background:var(--yellow-bg);color:var(--yellow-ink);padding:0 2px;border-radius:3px}.help-dialog{border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--ink);padding:22px;max-width:min(92vw,460px);margin:auto}.help-dialog li{margin:8px 0}.help-dialog kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px}.map-qr{display:flex;flex-wrap:wrap;gap:22px;align-items:center}.map-qr img{width:132px;height:132px;background:#fff;padding:8px;border-radius:10px}nav{position:fixed;top:0;left:0;right:0;z-index:999}body{padding-top:62px}@media(max-width:900px){body{padding-top:112px}}</style> <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style></head>
+</head>
 <body>
 
 <a class="skip-link" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -440,11 +520,11 @@
       <span>Eric Rocha<small data-en="data analyst · Power BI">analista de dados · Power BI</small></span>
     </a>
     <div class="nav-links">
-      <a href="#topo">Início</a>         <a href="#projetos">Cases</a>         <a href="#como-eu-trabalho">Como eu trabalho</a>          
-      <a href="#docencia">Docência</a> <a href="glossario.html" onclick="this.href='glossario.html?theme='+document.documentElement.getAttribute('data-theme')+(document.documentElement.lang.indexOf('en')===0?'&lang=en':'')">Glossário</a> <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-       
-       
+      <a href="#projetos" data-en="Cases">Cases</a>
+      <a href="#modelagem" data-en="Modeling">Modelagem</a>
+      <a href="#docencia" data-en="Teaching &amp; AI">Docência e IA</a>
+      <a href="#material" data-en="Downloads">Material</a>
+      <a href="#contato" data-en="Contact">Contato</a>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="pt" aria-pressed="true">PT</button>
@@ -454,6 +534,13 @@
       <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
+    <div class="font-ctl" role="group" aria-label="Tamanho da fonte" data-en-aria="Font size">
+      <button type="button" id="fontDown" data-font-step="-1" aria-label="Diminuir a fonte" title="Diminuir a fonte">A−</button>
+      <button type="button" id="fontUp" data-font-step="1" aria-label="Aumentar a fonte" title="Aumentar a fonte">A+</button>
+    </div>
+    <button type="button" class="icon-btn" id="shareBtn" aria-label="Compartilhar esta página" title="Compartilhar esta página">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+    </button>
     <a class="btn btn-yellow btn-nav" href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
       <span class="btn-nav-text">LinkedIn</span>
@@ -462,13 +549,18 @@
 </nav>
 
 <main id="conteudo" tabindex="-1">
+<div class="print-head" aria-hidden="true">
+  <b>Eric Rocha — <span data-en="Data and BI Analyst · Power BI">Analista de Dados e BI · Power BI</span></b>
+  <span>Olímpia, SP · linkedin.com/in/oericrocha · ericrocha93.github.io/portfolio-power-bi</span>
+  <span data-en="Last updated December 25, 2026 · Demonstrative numbers are synthetic">Atualizado em 25 de dezembro de 2026 · Números demonstrativos são sintéticos</span>
+</div>
 <header class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
       <p class="hello" data-en="Hi, I'm Eric.">Olá, eu sou o Eric.</p>
       <h1 data-en-html="Data and BI analyst for <em>grocery retail.</em>">Analista de dados e BI para o <em>varejo alimentar.</em></h1>
       <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> as a data analyst, focused on <strong>BI for retail</strong>, with advanced <strong>Power BI, SQL and Python</strong> — and AI applied to business where it actually helps. I work mainly with the <strong>commercial area</strong> of a supermarket operation, with analyses supporting <strong>buyers, management and commercial leadership</strong>: indicators followed directly by about <strong>25 people</strong>, buyers and their assistants. I also <strong>teach Power BI</strong>, since May 2024.">São <strong>5 anos de experiência</strong> como analista de dados, com foco em <strong>BI para o varejo</strong>, <strong>Power BI avançado, SQL e Python</strong> — e IA aplicada a negócios onde ela realmente ajuda. Trabalho principalmente com a <strong>área comercial</strong> de uma operação de supermercado, com análises que apoiam <strong>compradores, gerência e liderança comercial</strong>: indicadores seguidos diretamente por cerca de <strong>25 pessoas</strong>, entre compradores e assistentes. Também sou <strong>professor de Power BI</strong> desde mai/2024.</p>
-      <p class="hero-sub" data-en-html="In a supermarket operation, I maintain a range of trackers — among them, I walk through four in detail below: <strong>sales and margin</strong>, <strong>zero-stock stockout × sales stockout</strong>, <strong>stock coverage</strong> and <strong>shrinkage</strong> (identified vs. unidentified loss). It's the summary I use on LinkedIn: <em>from raw data to decision</em>.">Numa operação de supermercado, mantenho diversos acompanhamentos — entre eles, conto quatro em detalhe aqui embaixo: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras</strong> (perda identificada × não identificada). É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>.</p>
+      <p class="hero-sub" data-en-html="In a supermarket operation, I implemented four trackers I walk through below: <strong>sales and margin</strong>, <strong>zero-stock stockout × sales stockout</strong>, <strong>stock coverage</strong> and <strong>shrinkage</strong> (identified vs. unidentified loss). It's the summary I use on LinkedIn: <em>from raw data to decision</em>.">Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras</strong> (perda identificada × não identificada). É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos" data-en="See the cases">Ver cases</a>
         <a class="btn btn-ghost" href="data:application/octet-stream;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDU1MzcgPj4Kc3RyZWFtCjAuOTEgMC43NCAwLjE2IHJnIDQ4IDc0NiA0OTkgMi4yIHJlIGYKQlQgL0YyIDI2IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggODAwIFRkIChFcmljIFJvY2hhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDc3NiBUZCAoQW5hbGlzdGEgZGUgRGFkb3MgfCBQb3dlciBCSSwgU1FMIGUgUHl0aG9uIHwgSUEgYXBsaWNhZGEgYSBuZWdcMzYzY2lvcyBlIEJJIG5vIHZhcmVqbyB8IFByb2Zlc3NvciBkZSBQb3dlciBCSSkgVGogRVQKQlQgL0YxIDkuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDQ4IDc2MCBUZCAoT2xcMzU1bXBpYSwgU1AsIEJyYXNpbCBcMjY3IGxpbmtlZGluLmNvbS9pbi9vZXJpY3JvY2hhIFwyNjcgZXJpY3JvY2hhOTMuZ2l0aHViLmlvL3BvcnRmb2xpby1wb3dlci1iaSkgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA3MjAgVGQgKFJFU1VNTykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA3MDEgVGQgKEFuYWxpc3RhIGRlIGRhZG9zIGNvbSA1IGFub3MgZGUgZXhwZXJpXDM1Mm5jaWEsIGZvY28gZW0gQkkgcGFyYSBvIHZhcmVqby4gVHJhYmFsaG8gcHJpbmNpcGFsbWVudGUgY29tIGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjg1LjUgVGQgKFwzNDFyZWEgY29tZXJjaWFsIGRlIHVtYSBvcGVyYVwzNDdcMzQzbyBkZSBzdXBlcm1lcmNhZG8sIGNvbSBhblwzNDFsaXNlcyBxdWUgYXBvaWFtIGNvbXByYWRvcmVzLCBnZXJcMzUybmNpYSBlKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDY3MC4wIFRkIChsaWRlcmFuXDM0N2EgY29tZXJjaWFsIFwyMjcgaW5kaWNhZG9yZXMgc2VndWlkb3MgZGlyZXRhbWVudGUgcG9yIGNlcmNhIGRlIDI1IHBlc3NvYXMsIGVudHJlIGNvbXByYWRvcmVzIGUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjU0LjUgVGQgKGFzc2lzdGVudGVzLiBUZW1hczogY29tcHJhLCB2ZW5kYSwgZXN0b3F1ZSwgc29ydGltZW50bywgcnVwdHVyYSwgcHJvZHV0aXZpZGFkZSBkZSBXTVMsIGRlZmluaVwzNDdcMzQzbyBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA2MzkuMCBUZCAobWV0YXMgY29tZXJjaWFpcywgbmVnb2NpYVwzNDdcMzQzbyBjb20gZm9ybmVjZWRvcmVzIGUgcHJlY2lmaWNhXDM0N1wzNDNvLikgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA2MTAuNSBUZCAoQUNPTVBBTkhBTUVOVE9TIElNUExFTUVOVEFET1MgXChPUEVSQVwzMDdcMzAzTyBERSBTVVBFUk1FUkNBRE9cKSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OTEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1OTEuNSBUZCAoVmVuZGFzIGUgbWFyZ2VtIFwyMjcgcmVjZWl0YSBlIG1hcmdlbSBsYWRvIGEgbGFkbywgbm8gbWVzbW8gcmVjb3J0ZSBlIHBlclwzNTVvZG8sIGNvbW8gbWVkaWRhcyBEQVgpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTc2LjAgVGQgKGF1ZGl0XDM0MXZlaXMsIHBhcmEgYWdpciBlbnF1YW50byBhaW5kYSBkXDM0MSB0ZW1wby4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNTU3LjUgVGQgKFwyMjUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTU3LjUgVGQgKFJ1cHR1cmEgZGUgZXN0b3F1ZSB6ZXJvIHggcnVwdHVyYSBkZSB2ZW5kYXMgXDIyNyBmYWx0YSBpbnN0YWxhZGEgXChzYWxkbyB6ZXJvIGVtIGl0ZW0gYXRpdm9cKSBzZXBhcmFkYSBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1NDIuMCBUZCAoc2FsZG8gcG9zaXRpdm8gc2VtIHZlbmRhIGFsXDM1MW0gZG8gY3JpdFwzNTFyaW8gZGEgY3VydmEgZG8gaXRlbSBuYSBsb2phOyBpdGVucyBjb20gZXN0b3F1ZSB6ZXJvIGZvcmEgZGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTI2LjUgVGQgKGJhc2UgZGEgcnVwdHVyYSBkZSB2ZW5kYXMuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDUwOC4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDUwOC4wIFRkIChDb2JlcnR1cmEgZGUgZXN0b3F1ZSBcMjI3IGRpYXMgZGUgc2FsZG8gcGVsYSB2ZW5kYSBtXDM1MWRpYSBkaVwzNDFyaWEgbnVtYSBqYW5lbGEgbVwzNjN2ZWwgcmVjZW50ZSwgbGlkb3MgY29udHJhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ5Mi41IFRkIChsZWFkIHRpbWUgZSBpbnRlcnZhbG8gZGUgcGVkaWRvczsgZXhjZXNzbyBzaW5hbGl6YWRvIG5hIG91dHJhIHBvbnRhLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA0NzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0NzQuMCBUZCAoUXVlYnJhcyBcMjI3IHBlcmRhIGlkZW50aWZpY2FkYSBcKHJlZ2lzdHJhZGEsIGNvbSBjYXVzYSBjb25oZWNpZGFcKSBzZXBhcmFkYSBkYSBwZXJkYSBuXDM0M28gaWRlbnRpZmljYWRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ1OC41IFRkIChcKGRpZmVyZW5cMzQ3YSBhIG1lbm9yIGVudHJlIGVzdG9xdWUgc2lzdFwzNTJtaWNvIGUgZlwzNTVzaWNvIGFwdXJhZGEgbm8gaW52ZW50XDM0MXJpb1wpLiBRdWVicmEvdmVuZGE6IHBlcmRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ0My4wIFRkICh2YWxvcml6YWRhIGEgY3VzdG8gc29icmUgYSB2ZW5kYSBicnV0YS4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNDI0LjUgVGQgKFJvdGluYTogYXR1YWxpemFcMzQ3XDM0M28gZGlcMzQxcmlhIGRvcyBkYWRvcyBxdWUgYWxpbWVudGF2YW0gZXNzZXMgYWNvbXBhbmhhbWVudG9zLCBjb20gdHJlaW5hbWVudG8gZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0MDkuMCBUZCAoc3Vwb3J0ZSBhb3MgdXN1XDM0MXJpb3MgZG9zIGRhc2hib2FyZHMuKSBUaiBFVApCVCAvRjIgMTEuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDM4MC41IFRkIChET0NcMzEyTkNJQSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAzNjEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAzNjEuNSBUZCAoUHJvZmVzc29yIGRlIFBvd2VyIEJJIGRlc2RlIG1haS8yMDI0LiBFbSAyMDI0LCB0YW1iXDM1MW0gcHJvZmVzc29yIGRlIFBvd2VyIEJJIGUgTVMgUHJvamVjdC4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMzMwLjAgVGQgKEZPUk1BXDMwN1wzMDNPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDMxMS4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDMxMS4wIFRkICgyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gRXhlY3V0aXZhIGVtIEludGVsaWdcMzUybmNpYSBBcnRpZmljaWFsIEFwbGljYWRhIGEgTmVnXDM2M2Npb3MgXDI2NyBFQ0EtVVNQLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyOTIuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyOTIuNSBUZCAoMjAyNVwyMjYyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gUHl0aG9uICsgSUEgcGFyYSBEZXNlbnZvbHZlZG9yZXMgXDI2NyBSb2NrZXRzZWF0LikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyNzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyNzQuMCBUZCAoMjAyMlwyMjYyMDIzIFwyMjcgRGF0YSBTY2llbmNlIFwyNjcgQXdhcmkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDI1NS41IFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDI1NS41IFRkICgyMDIyXDIyNjIwMjMgXDIyNyBFc2NvbGEgRE5DIFwoZ2VzdFwzNDNvIGRlIHByb2pldG9zXCkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDIzNy4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDIzNy4wIFRkICgyMDIxXDIyNjIwMjMgXDIyNyBNQkEgZW0gR2VzdFwzNDNvIGRlIFByb2pldG9zIFwyNjcgVVNQL0VzYWxxLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyMTguNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyMTguNSBUZCAoMjAxNlwyMjYyMDIxIFwyMjcgQmFjaGFyZWxhZG8gZW0gQ2lcMzUybmNpYSBkYSBDb21wdXRhXDM0N1wzNDNvIFwyNjcgVU5FU1AuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDYyIDIwMC4wIFRkIChQdWJsaWNhXDM0N1wzNjVlczogU2NydW0gbmEgaW1wbGFudGFcMzQ3XDM0M28gZGUgZXF1aXBhbWVudG9zIGhvc3BpdGFsYXJlcyBcKE1CQSBVU1AvRVNBTFEsIDIwMjNcKTsgZGV0ZWNcMzQ3XDM0M28pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMjUgMC4zIDAuMzcgcmcgNjIgMTg0LjUgVGQgKGludGVsaWdlbnRlIGRlIHZveiBlbSBzaW5haXMgYWNcMzcyc3RpY29zIFwoVU5FU1AsIDIwMjFcKS4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMTU2LjAgVGQgKEZFUlJBTUVOVEFTIEUgTVwzMTFUT0RPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEzNy4wIFRkIChQb3dlciBCSSBhdmFuXDM0N2FkbyBcKERBWCwgUG93ZXIgUXVlcnksIG1vZGVsYWdlbVwpLCBTUUwgZSBQeXRob24gcGFyYSBjb2xldGEsIHRyYXRhbWVudG8gZSBhdXRvbWFcMzQ3XDM0M28sIEV4Y2VsKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEyMS41IFRkIChlIElBIGFwbGljYWRhIGEgbmVnXDM2M2Npb3MgXDIyNyB1c28gSUEgcGFyYSBjb25zdHJ1aXIgZSB2YWxpZGFyIGFuXDM0MWxpc2VzLCBzaW11bGFcMzQ3XDM2NWVzIGUgcmVjb21lbmRhXDM0N1wzNjVlcy4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggMTA2LjAgVGQgKE1vZGVsYWdlbSBlc3RyZWxhIGUgY29uZmVyXDM1Mm5jaWFzIGRlIHF1YWxpZGFkZSBkZSBkYWRvcy4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggNzcuNSBUZCAoSURJT01BUykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OC41IFRkIChQb3J0dWd1XDM1MnMgbmF0aXZvIFwyNjcgSW5nbFwzNTJzIGludGVybWVkaVwzNDFyaW8pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVGl0bGUgKEVyaWMgUm9jaGEgLSBDdXJyaWN1bG8pIC9BdXRob3IgKEVyaWMgUm9jaGEpID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNTEgMDAwMDAgbiAKMDAwMDAwMDM0OCAwMDAwMCBuIAowMDAwMDAwNDUwIDAwMDAwIG4gCjAwMDAwMDYwMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSIC9JbmZvIDcgMCBSID4+CnN0YXJ0eHJlZgo2MTEzCiUlRU9GCg==" download data-en="Résumé (PDF)">Currículo (PDF)</a>
@@ -510,7 +602,7 @@
   </div>
 </div>
 
-<section aria-label="Aviso e busca"><div class="wrap"><p class="synthetic-note"><strong>Dados sintéticos:</strong> todos os números, gráficos e exemplos deste portfólio são fictícios, criados para demonstração — nenhum dado real de empresa é exposto. Nos cases, o aviso aparece de forma curta.</p><form class="site-search" id="siteSearch" role="search"><label for="searchInput">Buscar nesta página</label><input id="searchInput" type="search" placeholder="Ex.: ruptura" autocomplete="off"><button type="submit">Buscar</button><button type="button" id="helpBtn" aria-haspopup="dialog">Atalhos (?)</button><span id="searchMsg" aria-live="polite"></span></form></div></section> <dialog id="helpDialog" class="help-dialog"><h2>Atalhos de teclado</h2><ul><li><kbd>?</kbd> abre/fecha esta ajuda</li><li><kbd>/</kbd> busca na página</li><li><kbd>1</kbd> Início · <kbd>2</kbd> Cases · <kbd>3</kbd> Como eu trabalho · <kbd>4</kbd> Docência · <kbd>5</kbd> Glossário · <kbd>6</kbd> Sobre · <kbd>7</kbd> Contato</li><li><kbd>Esc</kbd> fecha</li></ul><form method="dialog"><button>Fechar</button></form></dialog> <section id="perfil">
+<section id="sobre">
   <div class="wrap">
     <div class="sec-head">
       <p class="where" data-en="A bit about me">Um pouco sobre mim</p>
@@ -519,8 +611,8 @@
     <div class="about-grid">
       <div>
         <p data-en-html="I hold a bachelor's degree in <strong>Computer Science from UNESP</strong> and an <strong>MBA in Project Management from USP/Esalq</strong>, plus training in <strong>Data Science at Awari</strong>, <strong>project management at Escola DNC</strong>, executive education in <strong>Artificial Intelligence Applied to Business at ECA-USP</strong> and <strong>Python + AI for Developers at Rocketseat</strong>. For the past <strong>5 years</strong> I've worked as a data analyst, focused on BI for retail. Over time I learned the hard part is rarely the chart — it's asking the right question and making sure the number behind it is right.">Sou bacharel em <strong>Ciência da Computação pela UNESP</strong> e tenho um <strong>MBA em Gestão de Projetos pela USP/Esalq</strong>, além de formações em <strong>Data Science na Awari</strong>, <strong>gestão de projetos na Escola DNC</strong>, <strong>Inteligência Artificial Aplicada a Negócios na ECA-USP</strong> (formação executiva) e <strong>Python + IA para Desenvolvedores na Rocketseat</strong>. Nos últimos <strong>5 anos</strong>, trabalho como analista de dados, com foco em BI para o varejo. Com o tempo, percebi que a parte difícil raramente é o gráfico: é entender a pergunta certa — e garantir que o número por trás dela esteja certo.</p>
-        <p data-en-html="Today my context is <strong>grocery retail</strong>, working mainly with the <strong>commercial area</strong> — purchasing, sales, stock, assortment, stockouts, WMS productivity, commercial target setting, supplier negotiation and pricing. The questions are down to earth: revenue went up, but did margin follow? Why does an item keep missing on Saturday morning? How many days will today's stock last? And how much of it turned into loss along the way? Answering questions like these is how I implemented a range of trackers — including the four I show below — because result, installed shortage, shortage risk and loss are different problems, and blending them into a single index hides where to act.">Hoje meu contexto é o <strong>varejo alimentar</strong>, trabalhando principalmente com a <strong>área comercial</strong> — compra, venda, estoque, sortimento, ruptura, produtividade de WMS, definição de metas comerciais, negociação com fornecedores e precificação. As perguntas são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quantos dias o saldo de hoje aguenta? E quanto do estoque virou perda pelo caminho? Foi respondendo a perguntas assim que implementei diversos acompanhamentos — entre eles os quatro que mostro abaixo — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
-        <p data-en-html="I work close to the <strong>commercial area</strong> — buyers, management and commercial leadership — translating their questions into indicators, and I take care of the base before thinking about visuals: <strong>SQL</strong> for collection, treatment and automation, <strong>Power Query</strong> and careful modeling, and <strong>DAX</strong> measures someone else can audit later. Excel steps in where it fits. I also <strong>teach Power BI</strong> — since May 2024 — and in 2024 I also taught Power BI and MS Project.">Trabalho perto da <strong>área comercial</strong> — compradores, gerência e liderança comercial — traduzindo as perguntas deles em indicadores, e cuido da base antes de pensar no visual: <strong>SQL</strong> para coleta, tratamento e automação, <strong>Power Query</strong> e modelagem com calma, e medidas em <strong>DAX</strong> que outra pessoa consiga auditar depois. O Excel entra onde ele resolve. Também sou <strong>professor de Power BI</strong> desde mai/2024 — e em 2024 também dei aulas de Power BI e MS Project.</p>
+        <p data-en-html="Today my context is <strong>grocery retail</strong>, working mainly with the <strong>commercial area</strong> — purchasing, sales, stock, assortment, stockouts, WMS productivity, commercial target setting, supplier negotiation and pricing. The questions are down to earth: revenue went up, but did margin follow? Why does an item keep missing on Saturday morning? How many days will today's stock last? And how much of it turned into loss along the way? Answering questions like these is how I implemented the four trackers below — because result, installed shortage, shortage risk and loss are different problems, and blending them into a single index hides where to act.">Hoje meu contexto é o <strong>varejo alimentar</strong>, trabalhando principalmente com a <strong>área comercial</strong> — compra, venda, estoque, sortimento, ruptura, produtividade de WMS, definição de metas comerciais, negociação com fornecedores e precificação. As perguntas são bem pé no chão: a receita subiu, mas a margem acompanhou? Por que tal item vive faltando no sábado de manhã? Quantos dias o saldo de hoje aguenta? E quanto do estoque virou perda pelo caminho? Foi respondendo a perguntas assim que implementei os quatro acompanhamentos abaixo — porque resultado, falta instalada, risco de falta e perda são problemas diferentes, e misturar tudo num índice só esconde onde agir.</p>
+        <p data-en-html="I work close to the <strong>commercial area</strong> — buyers, management and commercial leadership — translating their questions into indicators, and I take care of the base before thinking about visuals: <strong>SQL</strong> and <strong>Python</strong> for collection, treatment and automation, <strong>Power Query</strong> and careful modeling, and <strong>DAX</strong> measures someone else can audit later. Excel steps in where it fits. I also <strong>teach Power BI</strong> — since May 2024 — and in 2024 I also taught Power BI and MS Project.">Trabalho perto da <strong>área comercial</strong> — compradores, gerência e liderança comercial — traduzindo as perguntas deles em indicadores, e cuido da base antes de pensar no visual: <strong>SQL</strong> e <strong>Python</strong> para coleta, tratamento e automação, <strong>Power Query</strong> e modelagem com calma, e medidas em <strong>DAX</strong> que outra pessoa consiga auditar depois. O Excel entra onde ele resolve. Também sou <strong>professor de Power BI</strong> desde mai/2024 — e em 2024 também dei aulas de Power BI e MS Project.</p>
       </div>
       <div class="fact-card">
         <div class="fact"><span class="k" data-en="Name">Nome</span><span class="v">Eric Rocha</span></div>
@@ -539,11 +631,11 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="where" data-en="My work, in practice">Meu trabalho, na prática</p>
-      <h2 data-en="Trackers I implemented in grocery retail — four featured">Acompanhamentos que implementei no varejo alimentar — quatro em destaque</h2>
-      <p data-en-html="Instead of just listing tools, I walk through four of the trackers I actually implemented in a supermarket operation — among the range I maintain day to day. Each case follows the same path: <strong>business question → data → calculation rule → how to read the screen → action it enables</strong>. Together they cover the result (margin), the installed shortage (stockout), the shortage risk (coverage) and the loss (shrinkage) — part of my work with the commercial area, supporting buyers, management and commercial leadership.">Em vez de só listar ferramentas, mostro em detalhe quatro dos acompanhamentos que implementei de verdade numa operação de supermercado — entre diversos que mantenho no dia a dia. Cada case segue o mesmo caminho: <strong>pergunta do negócio → dados → regra de cálculo → leitura da tela → ação gerada</strong>. Juntos, eles cobrem o resultado (margem), a falta instalada (ruptura), o risco de falta (cobertura) e a perda (quebras) — parte do meu trabalho com a área comercial, apoiando compradores, gerência e liderança comercial.</p>
+      <h2 data-en="Four trackers I implemented in grocery retail">Quatro acompanhamentos que implementei no varejo alimentar</h2>
+      <p data-en-html="Instead of just listing tools, I show four trackers I actually implemented in a supermarket operation. Each case follows the same path: <strong>business question → data → calculation rule → how to read the screen → action it enables</strong>. Together they cover the result (margin), the installed shortage (stockout), the shortage risk (coverage) and the loss (shrinkage) — part of my work with the commercial area, supporting buyers, management and commercial leadership.">Em vez de só listar ferramentas, mostro quatro acompanhamentos que implementei de verdade numa operação de supermercado. Cada case segue o mesmo caminho: <strong>pergunta do negócio → dados → regra de cálculo → leitura da tela → ação gerada</strong>. Juntos, eles cobrem o resultado (margem), a falta instalada (ruptura), o risco de falta (cobertura) e a perda (quebras) — parte do meu trabalho com a área comercial, apoiando compradores, gerência e liderança comercial.</p>
     </div>
 
-    <p class="demo-note" data-en-html="<strong>An honest note:</strong> every number, chart and mini-panel in these four featured cases is synthetic, from a fictional supermarket — no percentage here belongs to a real company. What's real is the method and the implementation. Each operation's internal parameters stay out: here I show the logic, not the exact ruler."><strong>Um aviso honesto:</strong> todos os números, gráficos e mini-painéis destes quatro cases em destaque são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
+    <p class="demo-note" data-en-html="<strong>An honest note:</strong> every number, chart and mini-panel in the four cases is synthetic, from a fictional supermarket — no percentage here belongs to a real company. What's real is the method and the implementation. Each operation's internal parameters stay out: here I show the logic, not the exact ruler."><strong>Um aviso honesto:</strong> todos os números, gráficos e mini-painéis dos quatro cases são sintéticos, de um supermercado fictício — nenhum percentual aqui é de uma empresa real. O que é real é o método e a implementação. Os parâmetros internos de cada operação ficam de fora: aqui eu conto a lógica, não a régua exata.</p>
 
     <div class="audience">
       <h3 data-en="Who I built these for">Para quem eu construía</h3>
@@ -1007,12 +1099,12 @@
   </div>
 </section>
 
-<section id="ferramenta"><div class="wrap"><div class="sec-head"><p class="where" data-en="Tool">Ferramenta</p><h2 data-en="PBIX Analyzer">Analisador de PBIX</h2><p data-en="Power BI report quality audit, right in your browser: a 0–100 score plus findings on design, performance, Power Query, accessibility and governance, with recommendations. Your file never leaves your computer — and the demo uses synthetic data.">Auditoria de qualidade de relatórios Power BI direto no navegador: nota de 0 a 100 e achados de design, desempenho, Power Query, acessibilidade e governança, com recomendações. O arquivo nunca sai do seu computador — e a demonstração usa dados sintéticos.</p></div><div class="audience"><ul><li data-en="BI governance and quality, with transparent rules and weights">Governança e qualidade de BI, com regras e pesos transparentes</li><li data-en="Privacy by design: 100% local processing, no server">Privacidade por desenho: processamento 100% local, sem servidor</li><li data-en="Automated tests and documentation in the repository">Testes automatizados e documentação no repositório</li></ul><div class="hero-ctas"><a class="btn btn-yellow" href="https://ericvrocha.github.io/Analisador-PBIX/" target="_blank" rel="noopener" data-en="Try the demo">Testar a demonstração</a><a class="btn btn-ghost" href="https://github.com/ericvrocha/Analisador-PBIX" target="_blank" rel="noopener" data-en="View on GitHub">Ver no GitHub</a></div></div></div></section> <section id="como-eu-trabalho"><div class="wrap"><div class="sec-head"><p class="where">Método e ferramentas</p><h2>Como eu trabalho</h2><p>Meu trabalho segue o mesmo processo, qualquer que seja a ferramenta: entender a pergunta do negócio, conferir os dados na origem, modelar com definições claras de indicador, construir a leitura visual e validar o número com quem vai usar. Abaixo, como isso aparece na minha experiência com Power BI e, hoje, no BI em HTML com ajuda da Claude.</p></div></div></section> <section id="power-bi"><div class="wrap"><div class="sec-head"><p class="where">Experiência anterior</p><h2>Power BI</h2><p>Minha experiência comprovada em Power BI vem do varejo: modelagem em estrela, medidas em DAX, tratamento de dados e painéis de vendas, margem, estoque e perdas para leitura gerencial. Os cases acima mostram esse repertório com números sintéticos declarados. Hoje o Power BI não é minha ferramenta principal de trabalho — ele segue como base de modelagem e como tema da minha docência.</p></div></div></section> <section id="bi-html"><div class="wrap"><div class="sec-head"><p class="where">Atuação atual</p><h2>BI em HTML</h2><p>Atualmente construo BI em HTML com ajuda da Claude: páginas e painéis leves, publicados como arquivos estáticos, com gráficos, tabelas e filtros escritos em HTML, CSS e JavaScript. A IA acelera a construção, mas a definição dos indicadores, a conferência dos dados e a leitura do negócio continuam sendo trabalho meu. Este portfólio é um exemplo desse formato.</p></div></div></section> <section id="modelagem">
+<section id="modelagem">
   <div class="wrap">
     <div class="sec-head">
       <p class="where" data-en="Under the hood">Por baixo do painel</p>
       <h2 data-en="Modeling and data quality">Modelagem e qualidade de dados</h2>
-      <p data-en-html="The screen is the last step. What makes these four featured cases trustworthy is what happens before: a <strong>star schema</strong> that answers correctly in any cut, and <strong>quality checks</strong> that catch the problem in the base before it becomes a wrong number in a meeting.">A tela é a última etapa. O que faz estes quatro cases em destaque serem confiáveis é o que vem antes: um <strong>modelo estrela</strong> que responde certo em qualquer recorte e <strong>conferências de qualidade</strong> que pegam o problema na base antes de ele virar número errado numa reunião.</p>
+      <p data-en-html="The screen is the last step. What makes the four cases trustworthy is what happens before: a <strong>star schema</strong> that answers correctly in any cut, and <strong>quality checks</strong> that catch the problem in the base before it becomes a wrong number in a meeting.">A tela é a última etapa. O que faz os quatro cases serem confiáveis é o que vem antes: um <strong>modelo estrela</strong> que responde certo em qualquer recorte e <strong>conferências de qualidade</strong> que pegam o problema na base antes de ele virar número errado numa reunião.</p>
     </div>
     <div class="model-grid">
       <div class="star">
@@ -1052,25 +1144,25 @@
     <div class="sec-head">
       <p class="where" data-en="Take it with you">Para levar e conferir</p>
       <h2 data-en="Downloadable proof, not just description">Prova baixável, não só descrição</h2>
-      <p data-en-html="Talking about method is easy; showing the material is better. The demo package reproduces the logic of these four featured cases on a <strong>synthetic base</strong> — no company data, no internal parameters — so anyone can open it, read the measures and judge the work with their own eyes.">Falar do método é fácil; mostrar o material é melhor. O pacote demonstrativo reproduz a lógica destes quatro cases em destaque sobre uma <strong>base sintética</strong> — sem dado de empresa e sem parâmetro interno — para qualquer pessoa abrir, ler as medidas e julgar o trabalho com os próprios olhos.</p>
+      <p data-en-html="Talking about method is easy; showing the material is better. The demo package reproduces the logic of the four cases on a <strong>synthetic base</strong> — no company data, no internal parameters — so anyone can open it, read the measures and judge the work with their own eyes.">Falar do método é fácil; mostrar o material é melhor. O pacote demonstrativo reproduz a lógica dos quatro cases sobre uma <strong>base sintética</strong> — sem dado de empresa e sem parâmetro interno — para qualquer pessoa abrir, ler as medidas e julgar o trabalho com os próprios olhos.</p>
     </div>
     <div class="download-grid">
       <div class="download-card">
         <div class="kind">ZIP</div>
         <h3 data-en="Demo package (Power BI)">Pacote demonstrativo (Power BI)</h3>
         <p data-en-html="Synthetic <strong>CSV base</strong> of a fictional supermarket, the <strong>DAX measures</strong> for sales/margin, stockout, coverage and shrinkage, the <strong>Power Query / M</strong> treatment steps and the <strong>star-schema model</strong> explained. Enough to rebuild the panels without any real data.">Base em <strong>CSV sintético</strong> de um supermercado fictício, as <strong>medidas DAX</strong> de vendas/margem, ruptura, cobertura e quebras, as etapas de tratamento em <strong>Power Query / M</strong> e o <strong>modelo estrela</strong> explicado. Dá para reconstruir os painéis sem nenhum dado real.</p>
-        <a class="btn btn-yellow" href="pacote.html" target="_blank" rel="noopener" onclick="this.href=document.documentElement.lang.indexOf('en')===0?'pacote.html?lang=en':'pacote.html'" data-en="View the demo package">Ver o pacote demonstrativo</a>
+        <a class="btn btn-yellow" href="https://ericrocha93.github.io/portfolio-power-bi/demo/pacote-demonstrativo-power-bi.zip" download data-en="Download the package (.zip)">Baixar o pacote (.zip)</a>
       </div>
       <div class="download-card">
         <div class="kind">README</div>
         <h3 data-en="How the package is organized">Como o pacote está organizado</h3>
         <p data-en-html="The package guide: what's inside each file, how the synthetic base was generated, which rule each measure implements and what was <strong>deliberately left out</strong> (exact internal parameters stay out, here too).">O guia do pacote: o que tem em cada arquivo, como a base sintética foi gerada, qual regra cada medida implementa e o que ficou <strong>de fora de propósito</strong> (parâmetro interno exato continua fora, aqui também).</p>
-        <a class="btn btn-ghost" href="https://ericvrocha.github.io/portfolio/demo/README.md" data-en="Read the package README">Ler o README do pacote</a>
+        <a class="btn btn-ghost" href="https://ericrocha93.github.io/portfolio-power-bi/demo/README.md" data-en="Read the package README">Ler o README do pacote</a>
       </div>
       <div class="download-card">
         <div class="kind">PDF</div>
         <h3 data-en="One-page résumé">Currículo de uma página</h3>
-        <p data-en-html="The same story as this site, condensed for a job application: experience, the featured trackers, teaching, education and contact. <strong>Intermediate English</strong>, stated as it is.">A mesma história deste site, condensada para candidatura: experiência, os acompanhamentos em destaque, docência, formação e contato. <strong>Inglês intermediário</strong>, dito como ele é.</p>
+        <p data-en-html="The same story as this site, condensed for a job application: experience, the four trackers, teaching, education and contact. <strong>Intermediate English</strong>, stated as it is.">A mesma história deste site, condensada para candidatura: experiência, os quatro acompanhamentos, docência, formação e contato. <strong>Inglês intermediário</strong>, dito como ele é.</p>
         <a class="btn btn-ghost" href="data:application/octet-stream;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDU1MzcgPj4Kc3RyZWFtCjAuOTEgMC43NCAwLjE2IHJnIDQ4IDc0NiA0OTkgMi4yIHJlIGYKQlQgL0YyIDI2IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggODAwIFRkIChFcmljIFJvY2hhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDc3NiBUZCAoQW5hbGlzdGEgZGUgRGFkb3MgfCBQb3dlciBCSSwgU1FMIGUgUHl0aG9uIHwgSUEgYXBsaWNhZGEgYSBuZWdcMzYzY2lvcyBlIEJJIG5vIHZhcmVqbyB8IFByb2Zlc3NvciBkZSBQb3dlciBCSSkgVGogRVQKQlQgL0YxIDkuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDQ4IDc2MCBUZCAoT2xcMzU1bXBpYSwgU1AsIEJyYXNpbCBcMjY3IGxpbmtlZGluLmNvbS9pbi9vZXJpY3JvY2hhIFwyNjcgZXJpY3JvY2hhOTMuZ2l0aHViLmlvL3BvcnRmb2xpby1wb3dlci1iaSkgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA3MjAgVGQgKFJFU1VNTykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA3MDEgVGQgKEFuYWxpc3RhIGRlIGRhZG9zIGNvbSA1IGFub3MgZGUgZXhwZXJpXDM1Mm5jaWEsIGZvY28gZW0gQkkgcGFyYSBvIHZhcmVqby4gVHJhYmFsaG8gcHJpbmNpcGFsbWVudGUgY29tIGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjg1LjUgVGQgKFwzNDFyZWEgY29tZXJjaWFsIGRlIHVtYSBvcGVyYVwzNDdcMzQzbyBkZSBzdXBlcm1lcmNhZG8sIGNvbSBhblwzNDFsaXNlcyBxdWUgYXBvaWFtIGNvbXByYWRvcmVzLCBnZXJcMzUybmNpYSBlKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDY3MC4wIFRkIChsaWRlcmFuXDM0N2EgY29tZXJjaWFsIFwyMjcgaW5kaWNhZG9yZXMgc2VndWlkb3MgZGlyZXRhbWVudGUgcG9yIGNlcmNhIGRlIDI1IHBlc3NvYXMsIGVudHJlIGNvbXByYWRvcmVzIGUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNjU0LjUgVGQgKGFzc2lzdGVudGVzLiBUZW1hczogY29tcHJhLCB2ZW5kYSwgZXN0b3F1ZSwgc29ydGltZW50bywgcnVwdHVyYSwgcHJvZHV0aXZpZGFkZSBkZSBXTVMsIGRlZmluaVwzNDdcMzQzbyBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA2MzkuMCBUZCAobWV0YXMgY29tZXJjaWFpcywgbmVnb2NpYVwzNDdcMzQzbyBjb20gZm9ybmVjZWRvcmVzIGUgcHJlY2lmaWNhXDM0N1wzNDNvLikgVGogRVQKQlQgL0YyIDExLjUgVGYgMC41NCAwLjQzIDAuMCByZyA0OCA2MTAuNSBUZCAoQUNPTVBBTkhBTUVOVE9TIElNUExFTUVOVEFET1MgXChPUEVSQVwzMDdcMzAzTyBERSBTVVBFUk1FUkNBRE9cKSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OTEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1OTEuNSBUZCAoVmVuZGFzIGUgbWFyZ2VtIFwyMjcgcmVjZWl0YSBlIG1hcmdlbSBsYWRvIGEgbGFkbywgbm8gbWVzbW8gcmVjb3J0ZSBlIHBlclwzNTVvZG8sIGNvbW8gbWVkaWRhcyBEQVgpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTc2LjAgVGQgKGF1ZGl0XDM0MXZlaXMsIHBhcmEgYWdpciBlbnF1YW50byBhaW5kYSBkXDM0MSB0ZW1wby4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggNTU3LjUgVGQgKFwyMjUpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTU3LjUgVGQgKFJ1cHR1cmEgZGUgZXN0b3F1ZSB6ZXJvIHggcnVwdHVyYSBkZSB2ZW5kYXMgXDIyNyBmYWx0YSBpbnN0YWxhZGEgXChzYWxkbyB6ZXJvIGVtIGl0ZW0gYXRpdm9cKSBzZXBhcmFkYSBkZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA1NDIuMCBUZCAoc2FsZG8gcG9zaXRpdm8gc2VtIHZlbmRhIGFsXDM1MW0gZG8gY3JpdFwzNTFyaW8gZGEgY3VydmEgZG8gaXRlbSBuYSBsb2phOyBpdGVucyBjb20gZXN0b3F1ZSB6ZXJvIGZvcmEgZGEpIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNTI2LjUgVGQgKGJhc2UgZGEgcnVwdHVyYSBkZSB2ZW5kYXMuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDUwOC4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDUwOC4wIFRkIChDb2JlcnR1cmEgZGUgZXN0b3F1ZSBcMjI3IGRpYXMgZGUgc2FsZG8gcGVsYSB2ZW5kYSBtXDM1MWRpYSBkaVwzNDFyaWEgbnVtYSBqYW5lbGEgbVwzNjN2ZWwgcmVjZW50ZSwgbGlkb3MgY29udHJhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ5Mi41IFRkIChsZWFkIHRpbWUgZSBpbnRlcnZhbG8gZGUgcGVkaWRvczsgZXhjZXNzbyBzaW5hbGl6YWRvIG5hIG91dHJhIHBvbnRhLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA0NzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0NzQuMCBUZCAoUXVlYnJhcyBcMjI3IHBlcmRhIGlkZW50aWZpY2FkYSBcKHJlZ2lzdHJhZGEsIGNvbSBjYXVzYSBjb25oZWNpZGFcKSBzZXBhcmFkYSBkYSBwZXJkYSBuXDM0M28gaWRlbnRpZmljYWRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ1OC41IFRkIChcKGRpZmVyZW5cMzQ3YSBhIG1lbm9yIGVudHJlIGVzdG9xdWUgc2lzdFwzNTJtaWNvIGUgZlwzNTVzaWNvIGFwdXJhZGEgbm8gaW52ZW50XDM0MXJpb1wpLiBRdWVicmEvdmVuZGE6IHBlcmRhKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDQ0My4wIFRkICh2YWxvcml6YWRhIGEgY3VzdG8gc29icmUgYSB2ZW5kYSBicnV0YS4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNjIgNDI0LjUgVGQgKFJvdGluYTogYXR1YWxpemFcMzQ3XDM0M28gZGlcMzQxcmlhIGRvcyBkYWRvcyBxdWUgYWxpbWVudGF2YW0gZXNzZXMgYWNvbXBhbmhhbWVudG9zLCBjb20gdHJlaW5hbWVudG8gZSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiA0MDkuMCBUZCAoc3Vwb3J0ZSBhb3MgdXN1XDM0MXJpb3MgZG9zIGRhc2hib2FyZHMuKSBUaiBFVApCVCAvRjIgMTEuNSBUZiAwLjU0IDAuNDMgMC4wIHJnIDQ4IDM4MC41IFRkIChET0NcMzEyTkNJQSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAzNjEuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAzNjEuNSBUZCAoUHJvZmVzc29yIGRlIFBvd2VyIEJJIGRlc2RlIG1haS8yMDI0LiBFbSAyMDI0LCB0YW1iXDM1MW0gcHJvZmVzc29yIGRlIFBvd2VyIEJJIGUgTVMgUHJvamVjdC4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMzMwLjAgVGQgKEZPUk1BXDMwN1wzMDNPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDMxMS4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDMxMS4wIFRkICgyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gRXhlY3V0aXZhIGVtIEludGVsaWdcMzUybmNpYSBBcnRpZmljaWFsIEFwbGljYWRhIGEgTmVnXDM2M2Npb3MgXDI2NyBFQ0EtVVNQLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyOTIuNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyOTIuNSBUZCAoMjAyNVwyMjYyMDI2IFwyMjcgRm9ybWFcMzQ3XDM0M28gUHl0aG9uICsgSUEgcGFyYSBEZXNlbnZvbHZlZG9yZXMgXDI2NyBSb2NrZXRzZWF0LikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyNzQuMCBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyNzQuMCBUZCAoMjAyMlwyMjYyMDIzIFwyMjcgRGF0YSBTY2llbmNlIFwyNjcgQXdhcmkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDI1NS41IFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDI1NS41IFRkICgyMDIyXDIyNjIwMjMgXDIyNyBFc2NvbGEgRE5DIFwoZ2VzdFwzNDNvIGRlIHByb2pldG9zXCkuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDIzNy4wIFRkIChcMjI1KSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDYyIDIzNy4wIFRkICgyMDIxXDIyNjIwMjMgXDIyNyBNQkEgZW0gR2VzdFwzNDNvIGRlIFByb2pldG9zIFwyNjcgVVNQL0VzYWxxLikgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCAyMTguNSBUZCAoXDIyNSkgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA2MiAyMTguNSBUZCAoMjAxNlwyMjYyMDIxIFwyMjcgQmFjaGFyZWxhZG8gZW0gQ2lcMzUybmNpYSBkYSBDb21wdXRhXDM0N1wzNDNvIFwyNjcgVU5FU1AuKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjI1IDAuMyAwLjM3IHJnIDYyIDIwMC4wIFRkIChQdWJsaWNhXDM0N1wzNjVlczogU2NydW0gbmEgaW1wbGFudGFcMzQ3XDM0M28gZGUgZXF1aXBhbWVudG9zIGhvc3BpdGFsYXJlcyBcKE1CQSBVU1AvRVNBTFEsIDIwMjNcKTsgZGV0ZWNcMzQ3XDM0M28pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMjUgMC4zIDAuMzcgcmcgNjIgMTg0LjUgVGQgKGludGVsaWdlbnRlIGRlIHZveiBlbSBzaW5haXMgYWNcMzcyc3RpY29zIFwoVU5FU1AsIDIwMjFcKS4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggMTU2LjAgVGQgKEZFUlJBTUVOVEFTIEUgTVwzMTFUT0RPKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEzNy4wIFRkIChQb3dlciBCSSBhdmFuXDM0N2FkbyBcKERBWCwgUG93ZXIgUXVlcnksIG1vZGVsYWdlbVwpLCBTUUwgZSBQeXRob24gcGFyYSBjb2xldGEsIHRyYXRhbWVudG8gZSBhdXRvbWFcMzQ3XDM0M28sIEV4Y2VsKSBUaiBFVApCVCAvRjEgMTAuNSBUZiAwLjA4IDAuMSAwLjEzIHJnIDQ4IDEyMS41IFRkIChlIElBIGFwbGljYWRhIGEgbmVnXDM2M2Npb3MgXDIyNyB1c28gSUEgcGFyYSBjb25zdHJ1aXIgZSB2YWxpZGFyIGFuXDM0MWxpc2VzLCBzaW11bGFcMzQ3XDM2NWVzIGUgcmVjb21lbmRhXDM0N1wzNjVlcy4pIFRqIEVUCkJUIC9GMSAxMC41IFRmIDAuMDggMC4xIDAuMTMgcmcgNDggMTA2LjAgVGQgKE1vZGVsYWdlbSBlc3RyZWxhIGUgY29uZmVyXDM1Mm5jaWFzIGRlIHF1YWxpZGFkZSBkZSBkYWRvcy4pIFRqIEVUCkJUIC9GMiAxMS41IFRmIDAuNTQgMC40MyAwLjAgcmcgNDggNzcuNSBUZCAoSURJT01BUykgVGogRVQKQlQgL0YxIDEwLjUgVGYgMC4wOCAwLjEgMC4xMyByZyA0OCA1OC41IFRkIChQb3J0dWd1XDM1MnMgbmF0aXZvIFwyNjcgSW5nbFwzNTJzIGludGVybWVkaVwzNDFyaW8pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVGl0bGUgKEVyaWMgUm9jaGEgLSBDdXJyaWN1bG8pIC9BdXRob3IgKEVyaWMgUm9jaGEpID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNTEgMDAwMDAgbiAKMDAwMDAwMDM0OCAwMDAwMCBuIAowMDAwMDAwNDUwIDAwMDAwIG4gCjAwMDAwMDYwMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSIC9JbmZvIDcgMCBSID4+CnN0YXJ0eHJlZgo2MTEzCiUlRU9GCg==" download data-en="Download résumé (PDF)">Baixar currículo (PDF)</a>
       </div>
     </div>
@@ -1080,7 +1172,7 @@
 <section id="processo" style="padding-top:8px">
   <div class="wrap">
     <div class="sec-head">
-      <p class="where">Como eu trabalho · processo em detalhes</p>
+      <p class="where" data-en="How I work">Como eu trabalho</p>
       <h2 data-en="From the messy file to the panel people actually use">Do arquivo bagunçado até o painel que o pessoal usa</h2>
       <p data-en="No mystery, but there is an order I follow — because I've seen what happens when it's skipped: a beautiful dashboard with wrong numbers is worse than an ugly spreadsheet with right ones.">Não tem muito mistério, mas tem uma ordem que eu sigo — porque já vi o que acontece quando ela é pulada: dashboard bonito com número errado é pior do que planilha feia com número certo.</p>
     </div>
@@ -1090,7 +1182,7 @@
         <div>
           <h3 data-en="First, I fix the data">Primeiro, arrumo os dados</h3>
           <p data-en="Data usually arrives with duplicate codes, master data written three ways and out-of-pattern values. I treat that at the source, in Power Query, so the problem doesn't repeat at every refresh.">Quase sempre o dado chega com código duplicado, cadastro escrito de três jeitos e valor fora do padrão. Trato isso na origem, no Power Query, para o problema não se repetir a cada atualização.</p>
-          <div class="tools">SQL · Power Query · Excel</div>
+          <div class="tools">SQL · Power Query · Excel · Python</div>
         </div>
       </div>
       <div class="step">
@@ -1184,7 +1276,7 @@
   </div>
 </section>
 
-<section id="sobre"><div class="wrap"><div class="sec-head"><p class="where">Sobre</p><h2>Eric Rocha, analista de dados e BI</h2><p>Sou analista de dados e BI em Olímpia/SP. Minha linha do tempo, em resumo: formação em Ciência da Computação na UNESP (2016–2021) → MBA em Gestão de Projetos (2021–2023) → Power BI no varejo alimentar, com modelagem, DAX e painéis gerenciais → docência de Power BI desde 2024 → hoje, BI em HTML com ajuda de IA, mantendo o mesmo cuidado com indicador, dado conferido e leitura de negócio.</p></div></div></section> <section id="faq" aria-labelledby="faq-title"><div class="wrap"><div class="sec-head"><span class="kicker">FAQ</span><h2 id="faq-title" data-en="Frequently asked questions">Perguntas frequentes</h2></div><details><summary data-en="Which tools do you use today?">Quais ferramentas você usa hoje?</summary><p data-en="Today I build BI in HTML with AI support. I also have experience with Power BI, SQL, Python and Excel.">Hoje construo BI em HTML com apoio de IA. Também tenho experiência com Power BI, SQL, Python e Excel.</p></details><details><summary data-en="What kinds of problems do you solve?">Que tipos de problema você resolve?</summary><p data-en="Sales and margin, stockouts, stock coverage and shrinkage — indicators that support commercial decisions.">Vendas e margem, ruptura, cobertura de estoque e quebras — indicadores para apoiar a decisão comercial.</p></details><details><summary data-en="How do you work with AI?">Como você trabalha com IA?</summary><p data-en="AI supports building and validation; the review and the final decisions are human.">A IA apoia a construção e a validação; a revisão e as decisões finais são humanas.</p></details><details><summary data-en="Are the case data real?">Os dados dos cases são reais?</summary><p data-en="No. The numbers shown are synthetic, as stated on the page, to protect the operation's real data.">Não. Os números mostrados são sintéticos, como declarado na página, para proteger os dados reais da operação.</p></details><details><summary data-en="Do you also teach?">Você também ensina?</summary><p data-en="Yes — I have been a Power BI teacher since 2024.">Sim — sou professor de Power BI desde 2024.</p></details></div></section><section class="contact" id="contato">
+<section class="contact" id="contato">
   <div class="wrap">
     <h2 data-en="Want to talk about data, BI or grocery retail?">Quer conversar sobre dados, BI ou varejo?</h2>
     <p data-en="If you work in grocery retail and you're tired of deciding in the dark — or just want to swap ideas about Power BI — reach me on LinkedIn. That's where I reply.">Se você trabalha com supermercado e está cansado de decidir no escuro — ou só quer trocar ideia sobre Power BI — me chama no LinkedIn. Respondo por lá.</p>
@@ -1197,18 +1289,28 @@
     </div>
   </div>
 </section>
-<section id="faq" aria-labelledby="faq-title"><div class="wrap"><div class="sec-head"><span class="kicker">FAQ</span><h2 id="faq-title" data-en="Frequently asked questions">Perguntas frequentes</h2></div><details><summary data-en="Which tools do you use today?">Quais ferramentas você usa hoje?</summary><p data-en="Today I build BI in HTML with AI support. I also have experience with Power BI, SQL, Python and Excel.">Hoje construo BI em HTML com apoio de IA. Também tenho experiência com Power BI, SQL, Python e Excel.</p></details><details><summary data-en="What kinds of problems do you solve?">Que tipos de problema você resolve?</summary><p data-en="Sales and margin, stockouts, stock coverage and shrinkage — indicators that support commercial decisions.">Vendas e margem, ruptura, cobertura de estoque e quebras — indicadores para apoiar a decisão comercial.</p></details><details><summary data-en="How do you work with AI?">Como você trabalha com IA?</summary><p data-en="AI supports building and validation; the review and the final decisions are human.">A IA apoia a construção e a validação; a revisão e as decisões finais são humanas.</p></details><details><summary data-en="Are the case data real?">Os dados dos cases são reais?</summary><p data-en="No. The numbers shown are synthetic, as stated on the page, to protect the operation's real data.">Não. Os números mostrados são sintéticos, como declarado na página, para proteger os dados reais da operação.</p></details><details><summary data-en="Do you also teach?">Você também ensina?</summary><p data-en="Yes — I have been a Power BI teacher since 2024.">Sim — sou professor de Power BI desde 2024.</p></details></div></section></main>
+</main>
 
-<section aria-label="Localização e QR code"><div class="wrap map-qr"><div><h2>Onde atuo</h2><p><strong>📍 Olímpia/SP</strong> — atuação remota para todo o Brasil.</p><iframe title="Mapa de Olímpia/SP no Google Maps" src="https://maps.google.com/maps?q=Ol%C3%ADmpia%2C%20SP&amp;z=6&amp;output=embed" width="320" height="240" style="border:0;border-radius:12px;max-width:100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ol%C3%ADmpia%2C+SP" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div> </div></section> <footer>
+<footer>
   <div class="wrap foot-in">
-    <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP</span>
+    <span>© <span id="ano">2026</span> Eric Rocha · Olímpia, SP · <time datetime="2026-12-25" data-en="Last updated December 25, 2026">Atualizado em 25 de dezembro de 2026</time></span>
     <span>
       <a href="?lang=pt" data-lang-link="pt" data-en="Portuguese version">Versão em português</a> ·
       <a href="?lang=en" data-lang-link="en" data-en="English version">English version</a> ·
       <a href="https://www.linkedin.com/in/oericrocha" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </span>
   </div>
-  <p class="wrap foot-note" data-en="A quick privacy note: this page has no form and no tracking cookies; visits are counted anonymously with GoatCounter. The charts use synthetic, demonstrative numbers, and no internal company data appears here. To talk to me, LinkedIn is the way.">Uma nota rápida de privacidade: esta página não tem formulário nem cookies de rastreamento; as visitas são contadas de forma anônima com o GoatCounter.</p>
+  <div class="wrap foot-actions">
+    <button type="button" id="shareBtnFoot">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      <span data-en="Share this page">Compartilhar esta página</span>
+    </button>
+    <button type="button" id="shortcutsBtn" class="shortcuts-btn" aria-haspopup="dialog">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      <span data-en="Keyboard shortcuts (Alt+?)">Atalhos de teclado (Alt+?)</span>
+    </button>
+  </div>
+  <p class="wrap foot-note" data-en="A quick privacy note: this page has no form, no tracking cookies and no analytics — I don't collect data from visitors. The charts use synthetic, demonstrative numbers, and no internal company data appears here. To talk to me, LinkedIn is the way.">Uma nota rápida de privacidade: esta página não tem formulário, cookies de rastreamento nem analytics — eu não coleto dados de quem visita. Os gráficos usam números sintéticos, de demonstração, e nenhum dado interno de empresa aparece aqui. Para falar comigo, é pelo LinkedIn.</p>
 </footer>
 
 <script>
@@ -1220,6 +1322,11 @@
   try { themeParam = new URLSearchParams(location.search).get("theme"); } catch (e) {}
   var themeExplicit = (themeParam === "light" || themeParam === "dark");
   var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  /* Fonte: ?font=large|xlarge (ausente = normal). Sem armazenamento. */
+  var FONT_LEVELS = [null, "large", "xlarge"];
+  var FONT_PCT = ["100%", "112%", "125%"];
+  var fontLevel = FONT_LEVELS.indexOf(document.documentElement.getAttribute("data-font"));
+  if (fontLevel < 0) fontLevel = 0;
   var printing = false;
   var PALETTES = {
     dark:  {grid:"rgba(190,205,225,.13)", axis:"rgba(190,205,225,.32)", track:"rgba(190,205,225,.09)",
@@ -1538,7 +1645,8 @@
   function syncLangLinks(){
     document.querySelectorAll("[data-lang-link]").forEach(function(a){
       a.setAttribute("href", "?lang=" + a.getAttribute("data-lang-link") +
-        (themeExplicit ? "&theme=" + theme : ""));
+        (themeExplicit ? "&theme=" + theme : "") +
+        (fontLevel > 0 ? "&font=" + FONT_LEVELS[fontLevel] : ""));
     });
   }
   var THEME_LABELS = {
@@ -1576,8 +1684,27 @@
     var onPrint = function(ev){ printing = ev.matches; renderAll(); };
     if (printMq.addEventListener) printMq.addEventListener("change", onPrint);
   }
-  window.addEventListener("beforeprint", function(){ printing = true; renderAll(); });
-  window.addEventListener("afterprint", function(){ printing = false; renderAll(); });
+  var expStateSaved = null;
+  function setExplorerPressed(){
+    document.querySelectorAll(".exp-group").forEach(function(group){
+      var key = group.getAttribute("data-exp");
+      group.querySelectorAll("button").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-val") === expState[key] ? "true" : "false");
+      });
+    });
+  }
+  window.addEventListener("beforeprint", function(){
+    printing = true;
+    expStateSaved = {loja:expState.loja, categoria:expState.categoria, curva:expState.curva, situacao:expState.situacao};
+    expState = {loja:"todas", categoria:"todas", curva:"todas", situacao:"todas"};
+    setExplorerPressed();
+    renderAll();
+  });
+  window.addEventListener("afterprint", function(){
+    printing = false;
+    if (expStateSaved) { expState = expStateSaved; expStateSaved = null; setExplorerPressed(); }
+    renderAll();
+  });
   applyTheme(theme, false);
 
   /* Alternância PT/EN — sem armazenamento; idioma vem de ?lang=pt|en (PT é o padrão) */
@@ -1588,11 +1715,12 @@
   textEls.forEach(function(n){ n.setAttribute("data-pt", n.textContent); });
   htmlEls.forEach(function(n){ n.setAttribute("data-pt-html", n.innerHTML); });
   var TITLES = {
-    pt:"Eric Rocha — Analista de Dados e BI · Power BI e BI em HTML",
+    pt:"Eric Rocha — Analista de Dados e BI · Power BI",
     en:"Eric Rocha — Data & BI Analyst · Power BI"
   };
   var langBtns = document.querySelectorAll(".lang button");
   function setLang(next, pushUrl){
+    var apply = function(){
     lang = next;
     document.documentElement.setAttribute("lang", next === "pt" ? "pt-BR" : "en");
     document.title = TITLES[next];
@@ -1610,6 +1738,9 @@
     });
     if (pushUrl) updateUrl({lang: next});
     applyTheme(theme, false);
+    refreshDynamicLabels();
+    };
+    if (pushUrl) preservePosition(apply); else apply();
   }
   langBtns.forEach(function(b){
     b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang"), true); });
@@ -1617,6 +1748,10 @@
   var langParam = null;
   try { langParam = new URLSearchParams(location.search).get("lang"); } catch (e) {}
   if (langParam === "en" || langParam === "pt") setLang(langParam, false);
+  if (location.hash) {
+    var hashTarget = document.getElementById(location.hash.slice(1));
+    if (hashTarget) setTimeout(function(){ hashTarget.scrollIntoView(); }, 0);
+  }
 
   var filterBtns = document.querySelectorAll(".filters button");
   var cases = document.querySelectorAll("[data-area]");
@@ -1641,297 +1776,239 @@
     });
   });
 
+
+  /* ===== Utilidades: posição, toast, compartilhar/copiar, fonte, topo, atalhos ===== */
+  var CANONICAL = "https://ericrocha93.github.io/portfolio-power-bi/";
+  var SECTION_NAMES = {
+    "sobre":{pt:"Sobre",en:"About"}, "projetos":{pt:"Cases",en:"Cases"},
+    "case-vendas":{pt:"Case vendas e margem",en:"Sales and margin case"},
+    "case-ruptura":{pt:"Case ruptura",en:"Stockout case"},
+    "case-cobertura":{pt:"Case cobertura de estoque",en:"Stock coverage case"},
+    "case-quebras":{pt:"Case quebras",en:"Shrinkage case"},
+    "modelagem":{pt:"Modelagem",en:"Modeling"}, "material":{pt:"Material",en:"Downloads"},
+    "processo":{pt:"Como eu trabalho",en:"How I work"}, "docencia":{pt:"Docência e IA",en:"Teaching and AI"},
+    "trajetoria":{pt:"Trajetória",en:"Background"}, "contato":{pt:"Contato",en:"Contact"}
+  };
+  var UI = {
+    pt:{share:"Compartilhar esta página", copied:"Link copiado", sectionCopied:"Link da seção copiado",
+        copyFail:"Não consegui copiar. Link: ", copySection:"Copiar link da seção",
+        fontUp:"Aumentar a fonte", fontDown:"Diminuir a fonte", fontNow:"Fonte em ",
+        fontMax:"Fonte já está no maior tamanho (125%)", fontMin:"Fonte já está no tamanho normal (100%)",
+        backTop:"Voltar ao topo", shareTitle:"Eric Rocha — Analista de Dados e BI · Power BI",
+        shareText:"Portfólio de Power BI para o varejo alimentar: vendas e margem, ruptura, cobertura de estoque e quebras."},
+    en:{share:"Share this page", copied:"Link copied", sectionCopied:"Section link copied",
+        copyFail:"Couldn't copy. Link: ", copySection:"Copy section link",
+        fontUp:"Increase font size", fontDown:"Decrease font size", fontNow:"Font size ",
+        fontMax:"Font is already at its largest (125%)", fontMin:"Font is already at normal size (100%)",
+        backTop:"Back to top", shareTitle:"Eric Rocha — Data & BI Analyst · Power BI",
+        shareText:"Power BI portfolio for grocery retail: sales and margin, stockout, stock coverage and shrinkage."}
+  };
+  function preservePosition(fn){
+    var anchor = null, oldTop = 0, y = window.scrollY || window.pageYOffset || 0;
+    if (y > 4) {
+      document.querySelectorAll("main header, main section, main article").forEach(function(n){
+        var r = n.getBoundingClientRect();
+        if (r.top <= 150 && r.bottom > 150) { anchor = n; oldTop = r.top; }
+      });
+    }
+    fn();
+    if (anchor) {
+      var delta = anchor.getBoundingClientRect().top - oldTop;
+      if (Math.abs(delta) > 1) {
+        var root = document.documentElement, prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, (window.scrollY || 0) + delta);
+        root.style.scrollBehavior = prev;
+      }
+    }
+  }
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, 3400);
+  }
+  function pageUrl(hash){
+    var params = [];
+    if (lang === "en") params.push("lang=en");
+    if (themeExplicit) params.push("theme=" + theme);
+    if (fontLevel > 0) params.push("font=" + FONT_LEVELS[fontLevel]);
+    return CANONICAL + (params.length ? "?" + params.join("&") : "") + (hash ? "#" + hash : "");
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(ok ? okMsg : UI[lang].copyFail + text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, fallback);
+    } else fallback();
+  }
+  function sharePage(){
+    var hash = location.hash ? location.hash.slice(1) : "";
+    if (!SECTION_NAMES[hash] && hash !== "topo") hash = "";
+    var url = pageUrl(hash);
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (coarse && navigator.share) {
+      navigator.share({title:UI[lang].shareTitle, text:UI[lang].shareText, url:url}).catch(function(err){
+        if (!err || err.name !== "AbortError") copyText(url, UI[lang].copied);
+      });
+    } else {
+      copyText(url, UI[lang].copied);
+    }
+  }
+  ["shareBtn","shareBtnFoot"].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", sharePage);
+  });
+
+  /* Botões "copiar link da seção" nas seções principais e nos cases */
+  var LINK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  Object.keys(SECTION_NAMES).forEach(function(id){
+    var host = document.getElementById(id);
+    if (!host) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-section";
+    btn.setAttribute("data-copy-section", id);
+    btn.innerHTML = LINK_SVG + "<span></span>";
+    btn.addEventListener("click", function(){
+      copyText(pageUrl(id), UI[lang].sectionCopied);
+    });
+    var anchorEl = host.querySelector(":scope > .wrap > .sec-head") ||
+                   host.querySelector(":scope > .case-top") ||
+                   host.querySelector(":scope > .wrap > h2");
+    if (anchorEl) anchorEl.insertAdjacentElement("afterend", btn);
+    else host.appendChild(btn);
+  });
+  function currentSectionId(){
+    var y = (window.scrollY || 0) + 170, current = "projetos";
+    Object.keys(SECTION_NAMES).forEach(function(id){
+      var n = document.getElementById(id);
+      if (n && n.getBoundingClientRect().top + (window.scrollY || 0) <= y) current = id;
+    });
+    return current;
+  }
+
+  /* Fonte maior/menor, preservando a posição */
+  function applyFont(level, announce){
+    fontLevel = Math.max(0, Math.min(2, level));
+    preservePosition(function(){
+      if (fontLevel === 0) document.documentElement.removeAttribute("data-font");
+      else document.documentElement.setAttribute("data-font", FONT_LEVELS[fontLevel]);
+    });
+    updateUrl({font: fontLevel === 0 ? null : FONT_LEVELS[fontLevel]});
+    syncLangLinks();
+    refreshDynamicLabels();
+    if (announce) showToast(UI[lang].fontNow + FONT_PCT[fontLevel]);
+  }
+  function stepFont(dir){
+    var next = fontLevel + dir;
+    if (next > 2) { showToast(UI[lang].fontMax); return; }
+    if (next < 0) { showToast(UI[lang].fontMin); return; }
+    applyFont(next, true);
+  }
+  document.getElementById("fontUp").addEventListener("click", function(){ stepFont(1); });
+  document.getElementById("fontDown").addEventListener("click", function(){ stepFont(-1); });
+
+  /* Voltar ao topo */
+  var backTop = document.getElementById("backTop");
+  function syncBackTop(){
+    backTop.hidden = (window.scrollY || window.pageYOffset || 0) < 600;
+  }
+  window.addEventListener("scroll", syncBackTop, {passive:true});
+  syncBackTop();
+  function goTop(){
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+    var main = document.getElementById("conteudo");
+    if (main) main.focus({preventScroll:true});
+  }
+  backTop.addEventListener("click", goTop);
+
+  function refreshDynamicLabels(){
+    var u = UI[lang];
+    var sb = document.getElementById("shareBtn");
+    if (sb) { sb.setAttribute("aria-label", u.share); sb.setAttribute("title", u.share); }
+    var fu = document.getElementById("fontUp"), fd = document.getElementById("fontDown");
+    if (fu) { var lu = u.fontUp + " (" + u.fontNow.toLowerCase() + FONT_PCT[fontLevel] + ")"; fu.setAttribute("aria-label", lu); fu.setAttribute("title", lu); }
+    if (fd) { var ld = u.fontDown + " (" + u.fontNow.toLowerCase() + FONT_PCT[fontLevel] + ")"; fd.setAttribute("aria-label", ld); fd.setAttribute("title", ld); }
+    if (backTop) { backTop.setAttribute("aria-label", u.backTop); backTop.setAttribute("title", u.backTop); }
+    document.querySelectorAll("[data-copy-section]").forEach(function(b){
+      var id = b.getAttribute("data-copy-section");
+      var label = u.copySection + ": " + SECTION_NAMES[id][lang];
+      b.setAttribute("aria-label", label);
+      b.setAttribute("title", label);
+      b.querySelector("span").textContent = u.copySection;
+    });
+  }
+  refreshDynamicLabels();
+
+  /* Atalhos de teclado — só desktop (ponteiro fino), sempre com Alt */
+  var dialog = document.getElementById("shortcutsDialog");
+  var lastFocus = null;
+  function openShortcuts(){
+    lastFocus = document.activeElement;
+    if (dialog && dialog.showModal) dialog.showModal();
+    var close = document.getElementById("shortcutsClose");
+    if (close) close.focus();
+  }
+  var shortcutsBtn = document.getElementById("shortcutsBtn");
+  if (shortcutsBtn) shortcutsBtn.addEventListener("click", openShortcuts);
+  var shortcutsClose = document.getElementById("shortcutsClose");
+  if (shortcutsClose) shortcutsClose.addEventListener("click", function(){ dialog.close(); });
+  if (dialog) dialog.addEventListener("close", function(){
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  });
+  function isDesktop(){
+    return window.matchMedia && window.matchMedia("(min-width: 901px) and (pointer: fine)").matches;
+  }
+  if (isDesktop()) {
+    var keys = {themeBtn:"Alt+T", shareBtn:"Alt+S", fontUp:"Alt+A", fontDown:"Alt+Shift+A",
+                backTop:"Alt+0", shortcutsBtn:"Alt+?"};
+    Object.keys(keys).forEach(function(id){
+      var n = document.getElementById(id);
+      if (n) n.setAttribute("aria-keyshortcuts", keys[id]);
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if (!isDesktop() || !e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
+    var key = (e.key || "").toLowerCase();
+    var go = function(id){
+      var n = document.getElementById(id);
+      if (n) n.scrollIntoView({behavior:"smooth"});
+    };
+    var handled = true;
+    if (key === "t") { themeExplicit = true; applyTheme(theme === "light" ? "dark" : "light", true); }
+    else if (key === "l") setLang(lang === "pt" ? "en" : "pt", true);
+    else if (key === "a") stepFont(e.shiftKey ? -1 : 1);
+    else if (key === "s") sharePage();
+    else if (key === "c") copyText(pageUrl(currentSectionId()), UI[lang].sectionCopied);
+    else if (key === "0") goTop();
+    else if (key === "1") go("projetos");
+    else if (key === "2") go("modelagem");
+    else if (key === "3") go("material");
+    else if (key === "4") go("contato");
+    else if (key === "?" || key === "/") openShortcuts();
+    else handled = false;
+    if (handled) e.preventDefault();
+  });
+
   document.getElementById("ano").textContent = new Date().getFullYear();
 })();
 </script>
-<button type="button" class="back-top" id="backTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button> <script>(function(){var b=document.getElementById('backTop');if(!b)return;function t(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script> <script>(function(){var ids=['topo','perfil','projetos','como-eu-trabalho','power-bi','bi-html','modelagem','material','processo','docencia','trajetoria','sobre','faq','contato'];var alias={perfil:'topo','power-bi':'como-eu-trabalho','bi-html':'como-eu-trabalho',modelagem:'como-eu-trabalho',material:'como-eu-trabalho',processo:'como-eu-trabalho',trajetoria:'sobre',faq:'sobre'};var links={};document.querySelectorAll('.nav-links a').forEach(function(a){var h=a.getAttribute('href');if(h&&h.charAt(0)==='#')links[h.slice(1)]=a});var menu=document.querySelector('.nav-links');var current=null;function setActive(id){id=alias[id]||id;if(id===current||!links[id])return;current=id;Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===id);if(k===id)links[k].setAttribute('aria-current','true');else links[k].removeAttribute('aria-current')});var a=links[id];if(menu&&menu.scrollWidth>menu.clientWidth){var target=a.offsetLeft-(menu.clientWidth-a.offsetWidth)/2;menu.scrollTo({left:Math.max(0,target),behavior:'smooth'})}}function onScroll(){var line=window.innerHeight*0.75;var chosen='topo';ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)chosen=id});setActive(chosen)}window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();onScroll()})();</script> <script>(function(){var form=document.getElementById('siteSearch'),input=document.getElementById('searchInput'),msg=document.getElementById('searchMsg'),dlg=document.getElementById('helpDialog');function clearMarks(){document.querySelectorAll('mark.search-hit').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))})}if(form)form.addEventListener('submit',function(ev){ev.preventDefault();clearMarks();var q=input.value.trim().toLowerCase();if(!q)return;var walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.textContent.toLowerCase().includes(q))return NodeFilter.FILTER_REJECT;var p=n.parentElement;if(!p||p.closest('script,style,form,dialog,nav'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var node=walker.nextNode();if(!node){msg.textContent='Nada encontrado para “'+input.value+'”.';return}var idx=node.textContent.toLowerCase().indexOf(q);var range=document.createRange();range.setStart(node,idx);range.setEnd(node,idx+q.length);var mark=document.createElement('mark');mark.className='search-hit';range.surroundContents(mark);msg.textContent='Encontrado: '+input.value;mark.scrollIntoView({behavior:'smooth',block:'center'})});var helpBtn=document.getElementById('helpBtn');if(helpBtn)helpBtn.addEventListener('click',function(){dlg.showModal()});var targets={'1':'#topo','2':'#projetos','3':'#como-eu-trabalho','4':'#docencia','5':'glossario.html','6':'#sobre','7':'#contato'};document.addEventListener('keydown',function(ev){var t=ev.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.key==='?'){ev.preventDefault();if(dlg.open)dlg.close();else dlg.showModal()}else if(ev.key==='/'){ev.preventDefault();input.focus();input.scrollIntoView({behavior:'smooth',block:'center'})}else if(targets[ev.key]){var dest=targets[ev.key];if(dest.charAt(0)==='#'){var el=document.querySelector(dest);if(el)el.scrollIntoView({behavior:'smooth'})}else location.href=dest}})} )();</script> <script>window.RESUME_VERSION="20261224";/* Versão do currículo: atualizar esta data a cada novo PDF para furar o cache. */(function(){function sync(){var en=document.documentElement.lang.toLowerCase().startsWith('en')||new URLSearchParams(location.search).get('lang')==='en';document.querySelectorAll('a[href^="data:application/octet-stream"],a[data-resume]').forEach(function(a){a.setAttribute('data-resume','');a.href=(en?'assets/curriculo-eric-rocha-en.pdf':'assets/curriculo-eric-rocha.pdf')+'?v='+window.RESUME_VERSION;a.removeAttribute('download');a.setAttribute('target','_blank');a.setAttribute('rel','noopener')})}sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('click',function(){setTimeout(sync,50)});setInterval(sync,1000)})();</script> <link rel="stylesheet" href="acabamento.css"><script src="acabamento.js" defer></script><script data-goatcounter="https://ericvrocha.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest("a,button,article");if(!a)return;var href=a.href||"";var name=null;function slug(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}if(/curriculo|resume|\.pdf/i.test(href))name="clique-curriculo";else if(/linkedin\.com/i.test(href))name="clique-linkedin";else{var art=a.tagName==="ARTICLE"?a:a.closest("article");if(art){var h=art.querySelector("h3,h4");if(h)name="clique-case-"+slug(h.innerText)}}if(name&&window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:name,event:true})});</script></body>
-<script>(function(){function d(){var f=document.querySelectorAll('#faq');for(var i=1;i<f.length;i++)f[i].remove();}d();var n=0,t=setInterval(function(){d();if(++n>10)clearInterval(t);},500);})();</script></html>
-
-<script>
-/* Complemento EN (2026-12-22): traduz as seções ainda em PT no modo EN, registra o service worker (offline/PWA) e liga favicon/manifest/changelog. */
-(function(){
-"use strict";
-var P=[
-["Pular para o conteúdo","Skip to content"],["Navegação principal","Main navigation"],["Alternar idioma","Switch language"],
-["Mudar para modo claro","Switch to light mode"],["Mudar para modo escuro","Switch to dark mode"],["Alternar tema claro/escuro","Toggle light/dark theme"],
-["Início","Home"],["Como eu trabalho","How I work"],["Docência","Teaching"],["Glossário","Glossary"],["Contato","Contact"],["Sobre","About"],
-["Buscar nesta página","Search this page"],["Buscar no portfólio","Search the portfolio"],["Buscar: ruptura, margem, DAX…","Search: stockout, margin, DAX…"],["ruptura, margem, DAX","stockout, margin, DAX"],
-["Aviso sobre dados sintéticos e busca","Synthetic data notice and search"],["Dados sintéticos:","Synthetic data:"],
-["todos os números, gráficos e exemplos dos cases são fictícios, gerados para demonstrar o método — nenhum dado real de empresa é exposto.","all numbers, charts and examples in the cases are fictitious, generated to demonstrate the method — no real company data is exposed."],
-["Método e ferramentas","Method and tools"],
-["Meu trabalho segue o mesmo processo, qualquer que seja a ferramenta: entender a pergunta de negócio, modelar os dados, validar os números e entregar uma leitura clara do que fazer. No dia a dia, uso","I follow the same process, whatever the tool: understand the business question, model the data, validate the numbers and deliver a clear reading of what to do. Day to day, I use"],
-["e ferramentas de IA como apoio — sempre com revisão humana dos números antes de qualquer entrega.","and AI tools as support — always with a human review of the numbers before any delivery."],
-["Experiência anterior","Previous experience"],
-["Minha experiência comprovada em Power BI vem do varejo supermercadista (Supermercados Iquegami), onde construí painéis de vendas, margem, estoque e perdas para acompanhamento da operação. O trabalho envolvia modelagem em DAX, medidas reutilizáveis e validação dos números com as áreas usuárias.","My proven Power BI experience comes from supermarket retail (Supermercados Iquegami), where I built sales, margin, stock and shrinkage dashboards to monitor operations. The work involved DAX modeling, reusable measures and validating the numbers with the business teams."],
-["Atuação atual","Current work"],
-["Atualmente construo BI em HTML com ajuda da Claude: páginas leves, rápidas e compartilháveis por link, como este portfólio e os painéis demonstrativos dos cases. O HTML permite publicar a análise sem depender de licença para quem lê, mantendo o mesmo rigor de modelagem e validação.","Today I build HTML-based BI with help from Claude: light, fast pages that can be shared by link, like this portfolio and the demo dashboards in the cases. HTML lets me publish the analysis without requiring a license for readers, keeping the same rigor in modeling and validation."],
-["Modelagem e qualidade de dados","Data modeling and quality"],
-["A tela é a última etapa. Antes do painel, o trabalho é modelar: separar fatos de dimensões, definir chaves e regras de negócio e checar a qualidade dos dados. É isso que faz o número fechar — e continuar fechando no mês seguinte.","The screen is the last step. Before the dashboard, the work is modeling: separating facts from dimensions, defining keys and business rules and checking data quality. That is what makes the numbers add up — and keep adding up the following month."],
-["Modelo em estrela","Star schema"],["Com fatos separados das dimensões, o modelo fica legível, rápido e fácil de auditar: cada medida tem uma origem clara.","With facts separated from dimensions, the model stays readable, fast and easy to audit: every measure has a clear origin."],
-["Qualidade antes do painel","Quality before the dashboard"],["Cadastro duplicado, venda sem custo, estoque negativo: trato essas exceções na origem, antes que virem número errado na tela.","Duplicate records, sales without cost, negative stock: I handle these exceptions at the source, before they become wrong numbers on screen."],
-["Regras documentadas","Documented rules"],["Cada indicador tem definição, fórmula e dono. Quem lê sabe exatamente o que o número significa — e o que ele não significa.","Every indicator has a definition, a formula and an owner. Readers know exactly what the number means — and what it does not mean."],
-["Dados sintéticos nos cases: valores fictícios gerados para demonstrar o método, sem nenhum dado real de empresa.","Synthetic data in the cases: fictitious values generated to demonstrate the method, with no real company data."],
-["Processo de trabalho · do dado bruto à decisão","Work process · from raw data to decision"],
-["Sou analista de dados e BI em Olímpia/SP, com atuação remota. Minha trajetória passa pelo varejo supermercadista, onde aprendi a olhar para vendas, margem, estoque e perdas como partes da mesma operação — e a transformar dados do dia a dia em decisão para quem está na loja e na gestão.","I am a data and BI analyst based in Olímpia/SP, Brazil, working remotely. My path runs through supermarket retail, where I learned to look at sales, margin, stock and shrinkage as parts of the same operation — and to turn day-to-day data into decisions for store and management teams."],
-["Hoje trabalho com Power BI e com BI em HTML construído com apoio da Claude, unindo modelagem de dados, qualidade e comunicação clara. Também atuo com docência, levando esse mesmo olhar prático para a sala de aula.","Today I work with Power BI and HTML-based BI built with support from Claude, combining data modeling, quality and clear communication. I also teach, bringing that same practical outlook into the classroom."],
-["Trajetória","Career path"],["Docência em dados e BI","Teaching data and BI"],["desde 2024","since 2024"],
-["Professor de disciplinas de dados e BI, levando a prática do varejo para a sala de aula.","Teacher of data and BI subjects, bringing retail practice into the classroom."],
-["Analista de dados e BI — varejo supermercadista","Data and BI analyst — supermarket retail"],
-["Painéis de vendas, margem, estoque e perdas; modelagem em DAX e validação com as áreas.","Sales, margin, stock and shrinkage dashboards; DAX modeling and validation with the business teams."],
-["BI em HTML com a Claude","HTML-based BI with Claude"],["Páginas e painéis leves publicados por link, como este portfólio.","Light pages and dashboards published by link, like this portfolio."],
-["Formação e certificações em dados e BI","Education and certifications in data and BI"],["Estudos contínuos em modelagem, Power BI e análise de dados.","Ongoing studies in modeling, Power BI and data analysis."],
-["Onde atuo","Where I work"],["Olímpia/SP — atuação remota para todo o Brasil.","Olímpia/SP, Brazil — working remotely across Brazil."],
-["Abrir no Google Maps","Open in Google Maps"],["Abrir no OpenStreetMap","Open in OpenStreetMap"],["Mapa de Olímpia/SP e região","Map of Olímpia/SP and region"],["Localização e QR code","Location"],
-["Voltar ao topo","Back to top"],["Atalhos de teclado","Keyboard shortcuts"],["Fechar atalhos","Close shortcuts"],
-["focar a busca","focus search"],["Focar a busca","Focus search"],["ir para os cases","go to the cases"],["Ir para os cases","Go to the cases"],
-["alternar tema","toggle theme"],["Alternar tema","Toggle theme"],["alternar idioma","switch language"],["Alternar idioma PT/EN","Switch PT/EN language"],
-["abrir/fechar esta ajuda","open/close this help"],["fechar esta ajuda","close this help"],
-["Modo apresentação","Presentation mode"],["Sair da apresentação","Exit presentation"],["Próximo","Next"],["Anterior","Previous"],
-["Copiar link","Copy link"],["Link copiado","Link copied"],["Nenhum resultado encontrado","No results found"],["Nenhum resultado para","No results for"],
-["resultados encontrados","results found"],["resultado encontrado","result found"],["Limpar busca","Clear search"],["Fechar busca","Close search"],
-["Ruptura de estoque zero: saldo","Zero-stock stockout: balance"],["Cobertura, e só ela: janela móvel recente.","Coverage, and only coverage: recent rolling window."],
-["A duração vem de parâmetro; o valor real","The duration comes from a parameter; the real value"],["não é exposto","is not exposed"],
-["Quebra lançada, com causa conhecida","Recorded shrinkage, with a known cause"],["Regra real: numerador a custo; denominador = venda bruta","Real rule: numerator at cost; denominator = gross sales"],
-["Receita vs. Ano Anterior","Revenue vs. Prior Year"],["[Margem]","[Margin]"],["[Receita]","[Revenue]"],["% Itens Estoque Zero","% Zero-Stock Items"],["Itens Estoque Zero","Zero-Stock Items"],
-["estoque zero","zero stock"],["saldo sem venda","balance without sales"],["girando normal","selling normally"],
-["Abastecer: revisar pedido e prazo","Replenish: review order and lead time"],["Conferir gôndola, depósito e saldo físico","Check shelf, backroom and physical stock"],
-["Acompanhar","Monitor"],["Loja A","Store A"],["Loja B","Store B"],["Loja C","Store C"],
-["Mercearia","Grocery"],["Laticínios","Dairy"],["Bebidas","Beverages"],["Limpeza","Cleaning"],["Hortifrúti","Produce"],
-["Registro de mudanças","Changelog"],["Buscar","Search"],["Atalhos","Shortcuts"],["Fechar","Close"]];
-P.sort(function(a,b){return b[0].length-a[0].length;});
-var orig=new Map(),attrOrig=new Map(),EN=false;
-function tr(s){var o=s;for(var i=0;i<P.length;i++){if(o.indexOf(P[i][0])>-1)o=o.split(P[i][0]).join(P[i][1]);}return o;}
-function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;var t=p.nodeName;if(t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA")return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}}),n;
-while(n=w.nextNode()){if(EN){var s=orig.has(n)?orig.get(n):n.nodeValue,v=tr(s);if(v!==s){orig.set(n,s);n.nodeValue=v;}}else if(orig.has(n))n.nodeValue=orig.get(n);}
-var els=root.querySelectorAll?root.querySelectorAll("[aria-label],[title],[placeholder],[alt]"):[];
-els.forEach(function(el){["aria-label","title","placeholder","alt"].forEach(function(a){if(!el.hasAttribute(a))return;var m=attrOrig.get(el);
-if(EN){var s2=(m&&(a in m))?m[a]:el.getAttribute(a),v2=tr(s2);if(v2!==s2){if(!m){m={};attrOrig.set(el,m);}m[a]=s2;el.setAttribute(a,v2);}}else if(m&&(a in m))el.setAttribute(a,m[a]);});});}
-function links(){document.querySelectorAll('a[href*="glossario.html"]').forEach(function(a){a.setAttribute("href",EN?"glossario.html?lang=en":"glossario.html");});
-var c=document.getElementById("changelogLink");if(c){c.setAttribute("href",EN?"changelog.html?lang=en":"changelog.html");c.textContent=EN?"Changelog":"Registro de mudanças";}}
-function apply(){var q=new URLSearchParams(location.search).get("lang");EN=(q==="en")||/^en/i.test(document.documentElement.lang||"");walk(document.body);links();}
-function head(){if(!document.querySelector('link[rel="manifest"]')){var m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m);}
-var ic=document.querySelector('link[rel="icon"]');if(ic)ic.setAttribute("href","favicon.svg");
-if(!document.getElementById("changelogLink")){var f=document.querySelector("footer");if(f){var a=document.createElement("a");a.id="changelogLink";a.href="changelog.html";a.textContent="Registro de mudanças";a.style.marginLeft="1rem";f.appendChild(a);}}}
-head();apply();[50,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button,a"):null;
-if(b&&/^(PT|EN|Português|English)/.test((b.textContent||"").trim()))[0,60,300].forEach(function(t){setTimeout(apply,t);});},true);
-new MutationObserver(function(ms){if(!EN)return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)walk(n);else if(n.nodeType===3){var s3=orig.has(n)?orig.get(n):n.nodeValue,v3=tr(s3);if(v3!==s3){orig.set(n,s3);n.nodeValue=v3;}}});});}).observe(document.body,{childList:true,subtree:true});
-if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
-})();
-</script>
-
-<script>
-/* Complemento EN 2: trechos restantes (avisos, Como eu trabalho, Sobre, mapa, DAX). */
-(function(){
-"use strict";
-var P=[
-["todos os números, gráficos e exemplos deste portfólio são fictícios, criados para demonstração — nenhum dado real de empresa é exposto.","all numbers, charts and examples in this portfolio are fictitious, created for demonstration — no real company data is exposed."],
-["Aviso e busca","Notice and search"],
-["Meu trabalho segue o mesmo processo em qualquer ferramenta: primeiro entender a decisão que precisa ser tomada, depois tratar e modelar os dados, e só então construir a tela. Abaixo, as ferramentas que uso — e como elas se conectam.","My work follows the same process in any tool: first understand the decision that needs to be made, then clean and model the data, and only then build the screen. Below, the tools I use — and how they connect."],
-["Minha experiência comprovada em Power BI vem do varejo supermercadista, onde construí painéis de vendas, margem, estoque e perdas para acompanhamento da operação. O trabalho envolvia modelagem em DAX, medidas reutilizáveis e validação dos números com as áreas usuárias.","My proven Power BI experience comes from supermarket retail, where I built sales, margin, stock and shrinkage dashboards to monitor operations. The work involved DAX modeling, reusable measures and validating the numbers with the business teams."],
-["Minha experiência comprovada em Power BI vem do varejo supermercadista (Supermercados Iquegami), onde construí painéis de vendas, margem, estoque e perdas para acompanhamento da operação. O trabalho envolvia modelagem em DAX, medidas reutilizáveis e validação dos números com as áreas usuárias.","My proven Power BI experience comes from supermarket retail (Supermercados Iquegami), where I built sales, margin, stock and shrinkage dashboards to monitor operations. The work involved DAX modeling, reusable measures and validating the numbers with the business teams."],
-["BI em HTML","HTML-based BI"],
-["Atualmente construo BI em HTML com ajuda da Claude: páginas leves, rápidas e compartilháveis por link, como este portfólio e os painéis demonstrativos dos cases. O HTML permite publicar a análise sem depender de licença para quem lê, mantendo o mesmo rigor de modelagem e validação.","Today I build HTML-based BI with help from Claude: light, fast pages that can be shared by link, like this portfolio and the demo dashboards in the cases. HTML lets me publish the analysis without requiring a license for readers, keeping the same rigor in modeling and validation."],
-["processo em detalhes","process in detail"],
-["Minha linha do tempo, em resumo: formação, varejo, docência e o trabalho atual com BI em HTML.","My timeline, in short: education, retail, teaching and my current work with HTML-based BI."],
-["— atuação remota para todo o Brasil.","— working remotely across Brazil."],
-["atuação remota para todo o Brasil","working remotely across Brazil"],
-["Mapa de Olímpia/SP","Map of Olímpia/SP, Brazil"],
-["Ferramentas do portfólio","Portfolio tools"],
-["Baixar resumo em PDF de uma página","Download the one-page PDF summary"],
-["Eric Rocha — início","Eric Rocha — home"],
-["Itens Ativos Estoque Zero","Active Zero-Stock Items"],
-["VARAtual","VARCurrent"],["VARAnterior","VARPrevious"],
-["Margem =","Margin ="],["Receita =","Revenue ="]];
-P.sort(function(a,b){return b[0].length-a[0].length;});
-var orig=new Map(),aOrig=new Map();
-function tr(s){var o=s;for(var i=0;i<P.length;i++)o=o.split(P[i][0]).join(P[i][1]);return o;}
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
- while(n=w.nextNode()){var p=n.parentNode;if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")continue;
-  if(en){var s=orig.has(n)?orig.get(n):n.nodeValue,v=tr(s);if(v!==s){orig.set(n,s);n.nodeValue=v;}}
-  else if(orig.has(n))n.nodeValue=orig.get(n);}
- document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(function(el){
-  ["aria-label","title","placeholder"].forEach(function(a){if(!el.hasAttribute(a))return;
-   var m=aOrig.get(el);
-   if(en){var s=(m&&(a in m))?m[a]:el.getAttribute(a),v=tr(s);
-    if(v!==s){if(!m){m={};aOrig.set(el,m);}m[a]=s;el.setAttribute(a,v);}}
-   else if(m&&(a in m))el.setAttribute(a,m[a]);});});
- var sobre=document.querySelector("#sobre h2");
- if(sobre)sobre.textContent=en?"About":"Sobre";
-}
-apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){[0,60,300].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
-
-<script>
-/* Complemento EN 3: parágrafos de Como eu trabalho/Power BI/HTML/Sobre por seção. */
-(function(){
-"use strict";
-var S=[
-["How I work","My work follows the same process, whatever the tool: understand the business question, clean and model the data, validate the numbers and only then build the screen. The tools I use day to day connect around that process, always with a human review of the numbers before any delivery."],
-["Power BI","My proven Power BI experience comes from retail: star-schema modeling, DAX measures, data treatment and validation of the numbers with the business teams, building sales, margin, stock and shrinkage dashboards to monitor operations."],
-["HTML-based BI","Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links — like this portfolio — without requiring a license for readers, keeping the same modeling and validation rigor."],
-["About","I am a data and BI analyst based in Olímpia/SP, Brazil, working remotely. My timeline, in short: education, supermarket retail, teaching, and my current work with HTML-based BI built with help from Claude."]];];];];];
-var orig=new Map();
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- S.forEach(function(pair){
-  document.querySelectorAll("h2").forEach(function(h){
-   if(h.textContent.trim()!==pair[0]&&!(pair[0]==="About"&&h.textContent.trim()==="Sobre"))return;
-   var sec=h.closest("section")||h.parentElement;
-   var p=h.nextElementSibling&&h.nextElementSibling.tagName==="P"?h.nextElementSibling:(sec?sec.querySelector(".sec-head p:not(.where)"):null);
-   if(!p||p.closest("footer"))return;
-   if(en){if(!orig.has(p))orig.set(p,p.innerHTML);p.textContent=pair[1];}
-   else if(orig.has(p))p.innerHTML=orig.get(p);
-  });});
- document.querySelectorAll("iframe[title]").forEach(function(f){
-  if(en)f.title=f.title.replace("no Google Maps","on Google Maps");});
-}
-apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){[0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
-
-<script>
-/* Complemento EN 4: parágrafos pelo início do texto PT + subtítulos das seções. */
-(function(){
-"use strict";
-var T=[
-["Meu trabalho segue","My work follows the same process, whatever the tool: understand the business question, clean and model the data, validate the numbers and only then build the screen. The tools I use day to day connect around that process, always with a human review of the numbers before any delivery."],
-["Minha experiência comprovada em Power BI","My proven Power BI experience comes from retail: star-schema modeling, DAX measures, data treatment and validation of the numbers with the business teams, building sales, margin, stock and shrinkage dashboards to monitor operations."],
-["Atualmente construo BI em HTML","Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links — like this portfolio — without requiring a license for readers, keeping the same modeling and validation rigor."],
-["Sou analista de dados e BI em Olímpia","I am a data and BI analyst based in Olímpia/SP, Brazil, working remotely. My timeline, in short: education, supermarket retail, teaching, and my current work with HTML-based BI built with help from Claude."]];];];];
-var E=[["How I work","Method and tools"],["Power BI","Previous experience"],["HTML-based BI","Current work"],["About","Background"]];
-var orig=new Map();
-function setP(p,enText,en){
- if(en){if(!orig.has(p))orig.set(p,p.innerHTML);p.textContent=enText;}
- else if(orig.has(p))p.innerHTML=orig.get(p);}
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- document.querySelectorAll("p").forEach(function(p){
-  var t=(orig.get(p)||p.textContent).trim();
-  T.forEach(function(pair){if(t.indexOf(pair[0])===0)setP(p,pair[1],en);});});
- if(en)E.forEach(function(pair){
-  document.querySelectorAll("h2").forEach(function(h){
-   if(h.textContent.trim()!==pair[0])return;
-   var prev=h.previousElementSibling;
-   if(prev&&prev.tagName==="P")setP(prev,pair[1],true);});});
- else E.forEach(function(pair){
-  document.querySelectorAll("h2").forEach(function(h){
-   var prev=h.previousElementSibling;
-   if(prev&&prev.tagName==="P"&&orig.has(prev))prev.innerHTML=orig.get(prev);});});
- document.querySelectorAll("pre").forEach(function(pre){
-  if(en)pre.textContent=pre.textContent.replace(/Margem %/g,"Margin %").replace(/VARAtual/g,"VARCurrent");});
-}
-apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){[0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
-
-<script>
-/* Complemento EN final: parágrafos, subtítulos, DAX e currículo EN. */
-(function(){
-"use strict";
-var T=[
-["Meu trabalho segue","My work follows the same process, whatever the tool: understand the business question, clean and model the data, validate the numbers and only then build the screen. The tools I use day to day connect around that process, always with a human review of the numbers before any delivery."],
-["Minha experiência comprovada em Power BI","My proven Power BI experience comes from retail: star-schema modeling, DAX measures, data treatment and validation of the numbers with the business teams, building sales, margin, stock and shrinkage dashboards to monitor operations."],
-["Atualmente construo BI em HTML","Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links, without requiring a license for readers, keeping the same modeling and validation rigor."],
-["Sou analista de dados e BI em Olímpia","I am a data and BI analyst based in Olímpia/SP, Brazil, working remotely. My timeline, in short: education, supermarket retail, teaching, and my current work with HTML-based BI built with help from Claude."]
-];
-var E=[
-["How I work","Method and tools"],
-["Power BI","Previous experience"],
-["HTML-based BI","Current work"],
-["About","Background"]
-];
-var orig=new Map();
-function setP(p,text,en){
- if(en){if(!orig.has(p))orig.set(p,p.innerHTML);p.textContent=text;}
- else if(orig.has(p))p.innerHTML=orig.get(p);
-}
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- document.querySelectorAll("p").forEach(function(p){
-  var t=(orig.get(p)||p.textContent).trim();
-  T.forEach(function(pair){if(t.indexOf(pair[0])===0)setP(p,pair[1],en);});
- });
- document.querySelectorAll("h2").forEach(function(h){
-  var prev=h.previousElementSibling;
-  if(!prev||prev.tagName!=="P")return;
-  if(en){E.forEach(function(pair){if(h.textContent.trim()===pair[0])setP(prev,pair[1],true);});}
-  else if(orig.has(prev))prev.innerHTML=orig.get(prev);
- });
- document.querySelectorAll("a").forEach(function(a){
-  var label=(a.textContent||"").trim();
-  if(/currículo|resume/i.test(label)&&!/resumo|summary/i.test(label)){
-   if(en){if(!orig.has(a))orig.set(a,a.getAttribute("href"));
-    a.setAttribute("href","assets/curriculo-eric-rocha-en.pdf?v="+(window.RESUME_VERSION||"20261224"));
-    a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
-   else{a.setAttribute("href","assets/curriculo-eric-rocha.pdf?v="+(window.RESUME_VERSION||"20261224"));a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
-  }
- });
- if(en)document.querySelectorAll("pre").forEach(function(pre){
-  pre.textContent=pre.textContent.replace(/Margem %/g,"Margin %").replace(/VARAtual/g,"VARCurrent");});
-}
-apply();
-[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){
- [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
-
-<script>
-(function(){
-"use strict";
-var orig=new Map();
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- document.querySelectorAll("p,div,li").forEach(function(el){
-  if(el.children.length>2)return;
-  var t=(orig.get(el)||el.textContent).trim();
-  if(t.indexOf("Atualmente construo")===0){
-   if(en){if(!orig.has(el))orig.set(el,el.innerHTML);
-    el.textContent="Today I build HTML-based BI with help from Claude: light pages and dashboards, published as shareable links, without requiring a license for readers, keeping the same modeling and validation rigor.";}
-   else if(orig.has(el))el.innerHTML=orig.get(el);
-  }});
- if(en)document.querySelectorAll("iframe[title]").forEach(function(f){
-  f.title=f.title.replace("no Google Maps","on Google Maps");});
-}
-apply();[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){
- [0,60,300,800].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
-
-<script>
-(function(){
-"use strict";
-var PT={
-"Method and tools":"Método e ferramentas",
-"Previous experience":"Experiência anterior",
-"Current work":"Atuação atual",
-"Background":"Sobre",
-"How I work · process in detail":"Como eu trabalho · processo em detalhes",
-"About":"Sobre"
-};
-function apply(){
- var en=new URLSearchParams(location.search).get("lang")==="en";
- if(en)return;
- document.querySelectorAll("p,h2").forEach(function(el){
-  var t=el.textContent.trim();
-  if(PT[t])el.textContent=PT[t];
- });
- document.querySelectorAll("[aria-label]").forEach(function(el){
-  if(el.getAttribute("aria-label")==="Portfolio tools")
-   el.setAttribute("aria-label","Ferramentas do portfólio");
- });
-}
-apply();
-[60,300,1000].forEach(function(t){setTimeout(apply,t);});
-document.addEventListener("click",function(){
- [0,60,300,800,1500].forEach(function(t){setTimeout(apply,t);});},true);
-})();
-</script>
+</body>
+</html>
