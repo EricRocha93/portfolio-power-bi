@@ -29,7 +29,7 @@ dt{font-weight:700;font-size:1.05rem;margin-bottom:6px}
 dd{color:var(--muted)}dd a{display:inline-block;margin-top:8px;font-size:.92rem}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.92rem}
 footer a{color:var(--muted)}
-</style>
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}html[data-theme=light]{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--line:rgba(20,40,70,.16);--ink:#14243a;--muted:#4c5d72}html[data-theme=light] nav{background:rgba(244,246,249,.95)}</style><script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
 <nav><div class="wrap nav-in">
