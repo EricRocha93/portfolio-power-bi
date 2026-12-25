@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacote demonstrativo — Eric Rocha</title>
+<meta name="description" content="Conteúdo do pacote demonstrativo do portfólio de Eric Rocha: base sintética, medidas DAX, Power Query e modelo estrela, para ver no navegador.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07182e;color:#eef3f8;line-height:1.6}
+a{color:#f5b301}header{position:sticky;top:0;background:#0a2540;padding:.8rem 1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}header .brand{font-weight:700;color:#fff;text-decoration:none}nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{color:#dbe6f2;text-decoration:none}nav a[aria-current]{color:#f5b301;font-weight:700}.lang{margin-left:auto}.wrap{max-width:860px;margin:0 auto;padding:2rem 1rem 3rem}h1{line-height:1.2}.note{border:1px solid #f5b301;border-radius:10px;padding:.8rem 1rem;background:rgba(245,179,1,.08)}ul.files{list-style:none;padding:0}ul.files li{border-top:1px solid #24405f;padding:.7rem 0}ul.files a{font-weight:600}.desc{color:#b9c9da}.zip{margin-top:2rem;border-top:1px solid #24405f;padding-top:1rem}:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Eric Rocha</a><nav aria-label="Menu"><a href="index.html#cases" data-en="Cases">Cases</a><a href="index.html#como-trabalho" aria-current="page" data-en="How I work">Como eu trabalho</a><a href="index.html#sobre" data-en="About">Sobre</a><a href="index.html#contato" data-en="Contact">Contato</a></nav><span class="lang"><a href="pacote.html">PT</a> · <a href="pacote.html?lang=en">EN</a></span></header>
+<main class="wrap">
+<h1 data-en="Demo package (Power BI)">Pacote demonstrativo (Power BI)</h1>
+<p data-en="The logic of the four featured cases on a synthetic base — no company data and no internal parameters. Open each file right in your browser; no download needed.">A lógica destes quatro cases em destaque sobre uma base sintética — sem dado de empresa e sem parâmetro interno. Abra cada arquivo direto no navegador, sem precisar baixar.</p>
+<p class="note" data-en="Synthetic data: every number in this package is fictional, created for demonstration.">Dados sintéticos: todos os números deste pacote são fictícios, criados para demonstração.</p>
+<h2 data-en="Package contents">Conteúdo do pacote</h2>
+<ul class="files">
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/README.md">README.md</a> — <span class="desc" data-en="how the package is organized">como o pacote está organizado</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/modelo-estrela.md">modelo-estrela.md</a> — <span class="desc" data-en="the star schema explained">o modelo estrela explicado</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/medidas-dax.dax">medidas-dax.dax</a> — <span class="desc" data-en="DAX measures for sales/margin, stockouts, coverage and shrinkage">medidas DAX de vendas/margem, ruptura, cobertura e quebras</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/power-query.m">power-query.m</a> — <span class="desc" data-en="data preparation steps in Power Query / M">etapas de tratamento em Power Query / M</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/dim_loja.csv">dados/dim_loja.csv</a> — <span class="desc" data-en="store dimension (synthetic)">dimensão de lojas (sintética)</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/dim_produto.csv">dados/dim_produto.csv</a> — <span class="desc" data-en="product dimension (synthetic)">dimensão de produtos (sintética)</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/dim_calendario.csv">dados/dim_calendario.csv</a> — <span class="desc" data-en="calendar dimension">dimensão de calendário</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/fato_vendas.csv">dados/fato_vendas.csv</a> — <span class="desc" data-en="sales fact (synthetic)">fato de vendas (sintético)</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/fato_estoque.csv">dados/fato_estoque.csv</a> — <span class="desc" data-en="stock fact (synthetic)">fato de estoque (sintético)</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/fato_quebras.csv">dados/fato_quebras.csv</a> — <span class="desc" data-en="shrinkage fact (synthetic)">fato de quebras (sintético)</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ericvrocha/portfolio/blob/main/demo/dados/parametros.csv">dados/parametros.csv</a> — <span class="desc" data-en="illustrative parameters">parâmetros ilustrativos</span></li>
+</ul>
+<p class="zip"><span data-en="Prefer everything at once, in a regular browser?">Prefere tudo de uma vez, num navegador normal?</span> <a href="demo/pacote-demonstrativo-power-bi.zip" download data-en="Download the package (.zip)">Baixar o pacote (.zip)</a></p>
+<p><a href="index.html" data-en="Back to the portfolio">Voltar ao portfólio</a></p>
+</main>
+<script>
+(function(){var en=new URLSearchParams(location.search).get('lang')==='en';if(!en)return;document.documentElement.lang='en';document.title='Demo package — Eric Rocha';document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-en');});document.querySelectorAll('nav a,header .brand,.wrap a[href^="index.html"]').forEach(function(a){var h=a.getAttribute('href');if(h&&h.indexOf('index.html')===0)a.setAttribute('href',h.replace('index.html','index.html?lang=en'));});})();
+</script>
+</body>
+</html>
